@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>03. DUMMY PAGE — Navigation Bar</title>
+  <title>03. Digital Treadmill Console</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -16,11 +16,13 @@
     <header class="card-shell">
       <div class="spec-heading" aria-hidden="true">
         <span class="spec-num">03.</span>
-        <span class="spec-title">DUMMY PAGE</span>
+        <span class="spec-title">DIGITAL TREADMILL CONSOLE</span>
       </div>
 
+      <!-- Molded Curved Treadmill Dashboard -->
       <div class="console-shell">
         <div class="console-inner">
+          <!-- Left 3-button physical strip (^, ≡, v) -->
           <div class="side-cluster" role="group" aria-label="Incline and speed adjustment">
             <button type="button" class="side-key" id="speedUpBtn" aria-label="Increase incline">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15" /></svg>
@@ -33,6 +35,7 @@
             </button>
           </div>
 
+          <!-- Center Stack: Upper LCD Strip + Lower 6 Membrane Nav Buttons -->
           <div class="console-center">
             <div class="lcd-strip" aria-live="polite">
               <div class="lcd-icons-left" aria-hidden="true">
