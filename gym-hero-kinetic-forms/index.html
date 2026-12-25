@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kinetix Lab — Experimental Geometric Gym Hero</title>
+  <meta name="description" content="Bold, experimental gym hero exploring organic blobs, spirals, parabolas, triangles, and 3D-shaded spheres, toruses, and cylinders." />
+  <meta name="theme-color" content="#F4F2EC" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#hero" class="brand" aria-label="Kinetix Lab home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2" />
+          <polygon points="14,5 22,20 6,20" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="14" cy="15" r="2.8" fill="var(--color-accent)" />
+        </svg>
+        <span class="brand-name">Kinetix Lab</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#forms" class="nav-link">Forms</a>
+        <a href="#disciplines" class="nav-link">Disciplines</a>
+        <a href="#visit" class="nav-link">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#visit" class="btn btn--accent nav-cta">Start trial</a>
+        <button
+          type="button"
+          id="menuToggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <div class="wrap drawer-inner">
+        <a href="#forms" class="drawer-link">Forms</a>
+        <a href="#disciplines" class="drawer-link">Disciplines</a>
+        <a href="#visit" class="drawer-link">Visit</a>
+        <a href="#visit" class="btn btn--accent drawer-cta">Start trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="hero" class="hero">
+      <div class="wrap hero-grid">
+        <!-- Left Copy Column -->
+        <div class="hero-copy">
+          <p class="eyebrow">Force &middot; Torque &middot; Motion</p>
+          <h1 class="hero-title">Train every angle of human motion.</h1>
+          <p class="hero-lead">
+            An experimental athletic lab where rotational spirals, curved arches, organic tension, and weighted geometry come together in one bold training space.
+          </p>
+
+          <div class="cta-row">
+            <a href="#visit" class="btn btn--accent">Book movement lab</a>
+            <a href="#disciplines" class="btn btn--ghost">Explore sessions</a>
+          </div>
+
+          <div class="shape-legend" aria-label="Featured geometric forms">
+            <span class="legend-chip">Sphere</span>
+            <span class="legend-chip">Torus</span>
+            <span class="legend-chip">Cylinder</span>
+            <span class="legend-chip">Spiral</span>
+            <span class="legend-chip">Blob</span>
+            <span class="legend-chip">Parabola</span>
+            <span class="legend-chip">Triangle</span>
+            <span class="legend-chip">Ellipse</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D-Style Geometric Sculpture Stage -->
+        <div class="hero-visual" id="forms">
+          <div class="stage-frame" id="sculptureStage" data-mode="sculpture">
+            <div class="stage-topbar">
+              <span class="stage-title">Kinetic Sculpture 01</span>
+              <div class="mode-switch" role="group" aria-label="Sculpture view mode">
+                <button type="button" class="mode-btn is-active" data-mode="sculpture" aria-pressed="true">Sculpture</button>
+                <button type="button" class="mode-btn" data-mode="explode" aria-pressed="false">Explode</button>
+                <button type="button" class="mode-btn" data-mode="wireframe" aria-pressed="false">Wireframe</button>
+              </div>
+            </div>
+
+            <div class="canvas-box">
+              <svg
+                id="kineticSvg"
+                class="kinetic-svg"
+                viewBox="0 0 600 500"
+                role="img"
+                aria-label="Interactive composition of a morphing organic blob, shaded 3D torus, sphere, cylinder, golden spiral, parabolic curve, elliptical orbits, and accent triangle"
+              >
+                <defs>
+                  <!-- Organic Blob Gradient (Secondary Stone/Obsidian) -->
+                  <radialGradient id="blobGrad" cx="38%" cy="32%" r="72%">
+                    <stop offset="0%" stop-color="#2E323B" />
+                    <stop offset="55%" stop-color="#191B20" />
+                    <stop offset="100%" stop-color="#0E0F12" />
+                  </radialGradient>
+
+                  <!-- 3D Sphere Gradient (Medicine Ball) -->
+                  <radialGradient id="sphereGrad" cx="32%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#FF9A7A" />
+                    <stop offset="28%" stop-color="#E84A27" />
+                    <stop offset="72%" stop-color="#A62A10" />
+                    <stop offset="100%" stop-color="#4A1106" />
+                  </radialGradient>
+
+                  <!-- 3D Torus Outer Gradient -->
+                  <radialGradient id="torusBody" cx="36%" cy="30%" r="66%">
+                    <stop offset="0%" stop-color="#5B616E" />
+                    <stop offset="40%" stop-color="#262930" />
+                    <stop offset="82%" stop-color="#121316" />
+                    <stop offset="100%" stop-color="#090A0C" />
+                  </radialGradient>
+
+                  <!-- 3D Torus Specular Rim -->
+                  <linearGradient id="torusRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
+                    <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06" />
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0.35" />
+                  </linearGradient>
+
+                  <!-- 3D Cylinder Barrel Gradient -->
+                  <linearGradient id="cylSide" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ECEAE3" />
+                    <stop offset="24%" stop-color="#FFFFFF" />
+                    <stop offset="55%" stop-color="#B9B5AA" />
+                    <stop offset="86%" stop-color="#6B6860" />
+                    <stop offset="100%" stop-color="#47453F" />
+                  </linearGradient>
+                  <linearGradient id="cylCap" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F7F6F2" />
+                    <stop offset="100%" stop-color="#B0ACA1" />
+                  </linearGradient>
+
+                  <!-- Ground shadow filter -->
+                  <filter id="softDrop" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#121316" flood-opacity="0.22" />
+                  </filter>
+                  <filter id="accentShadow" x="-35%" y="-35%" width="170%" height="170%">
+                    <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#E84A27" flood-opacity="0.35" />
+                  </filter>
+                </defs>
+
+                <!-- 1. Tilted Elliptical Orbit Paths (Background) -->
+                <g class="layer layer-orbits" data-explode-x="0" data-explode-y="-28">
+                  <ellipse
+                    class="shape-stroke orbit-1"
+                    cx="305"
+                    cy="252"
+                    rx="236"
+                    ry="92"
+                    transform="rotate(-18 305 252)"
+                    fill="none"
+                    stroke="#121316"
+                    stroke-width="1.5"
+                    stroke-dasharray="7 7"
+                    opacity="0.34"
+                  />
+                  <ellipse
+                    class="shape-stroke orbit-2"
+                    cx="305"
+                    cy="252"
+                    rx="192"
+                    ry="138"
+                    transform="rotate(24 305 252)"
+                    fill="none"
+                    stroke="#E84A27"
+                    stroke-width="1.4"
+                    opacity="0.52"
+                  />
+                </g>
+
+                <!-- 2. Morphing Organic Freeform Blob -->
+                <g class="layer layer-blob" data-explode-x="-42" data-explode-y="-18" filter="url(#softDrop)">
+                  <path
+                    id="morphBlob"
+                    class="shape-solid blob-path"
+                    d="M300,92 C368,84 434,122 454,186 C474,250 444,328 386,368 C328,408 240,404 186,356 C132,308 118,224 152,164 C186,104 232,100 300,92 Z"
+                    fill="url(#blobGrad)"
+                  />
+                </g>
+
+                <!-- 3. Parabolic Tension Curve -->
+                <g class="layer layer-parabola" data-explode-x="20" data-explode-y="44">
+                  <path
+                    class="shape-stroke parabola-path"
+                    d="M 52 406 Q 295 40 554 390"
+                    fill="none"
+                    stroke="#121316"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <circle class="shape-node" cx="298" cy="218" r="5" fill="#E84A27" />
+                </g>
+
+                <!-- 4. 3D Shaded Torus (Sculpted Bumper Ring) -->
+                <g class="layer layer-torus" data-explode-x="-72" data-explode-y="32" filter="url(#softDrop)">
+                  <g class="torus-spin">
+                    <!-- Outer torus ring via even-odd compound path -->
+                    <path
+                      class="shape-solid torus-path"
+                      fill="url(#torusBody)"
+                      fill-rule="evenodd"
+                      d="M 222 152 A 96 96 0 1 0 222 344 A 96 96 0 1 0 222 152 Z M 222 204 A 44 44 0 1 1 222 292 A 44 44 0 1 1 222 204 Z"
+                    />
+                    <path
+                      class="shape-rim"
+                      fill="none"
+                      stroke="url(#torusRim)"
+                      stroke-width="5"
+                      d="M 150 212 A 80 80 0 0 1 286 196"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+
+                <!-- 5. 3D Tilted Cylinder (Weighted Roller / Sleeve) -->
+                <g class="layer layer-cylinder" data-explode-x="78" data-explode-y="48" filter="url(#softDrop)">
+                  <g transform="translate(366 306) rotate(-26)">
+                    <!-- Barrel body -->
+                    <path
+                      class="shape-solid cyl-path"
+                      d="M -78 -30 L 78 -30 A 18 30 0 0 1 78 30 L -78 30 A 18 30 0 0 1 -78 -30 Z"
+                      fill="url(#cylSide)"
+                      stroke="#121316"
+                      stroke-width="1.5"
+                    />
+                    <!-- Left visible elliptical end-cap -->
+                    <ellipse
+                      class="shape-solid cyl-cap"
+                      cx="-78"
+                      cy="0"
+                      rx="18"
+                      ry="30"
+                      fill="url(#cylCap)"
+                      stroke="#121316"
+                      stroke-width="1.5"
+                    />
+                    <ellipse
+                      class="shape-stroke"
+                      cx="-78"
+                      cy="0"
+                      rx="7"
+                      ry="12"
+                      fill="none"
+                      stroke="#E84A27"
+                      stroke-width="2"
+                    />
+                  </g>
+                </g>
+
+                <!-- 6. 3D Glossy Sphere (Weighted Medicine Ball) -->
+                <g class="layer layer-sphere" data-explode-x="68" data-explode-y="-44" filter="url(#accentShadow)">
+                  <circle class="shape-solid sphere-path" cx="408" cy="156" r="56" fill="url(#sphereGrad)" />
+                  <ellipse
+                    class="shape-glint"
+                    cx="388"
+                    cy="132"
+                    rx="18"
+                    ry="10"
+                    transform="rotate(-32 388 132)"
+                    fill="#FFFFFF"
+                    opacity="0.42"
+                  />
+                </g>
+
+                <!-- 7. Sharp Accent Triangle (Directional Wedge) -->
+                <g class="layer layer-triangle" data-explode-x="-96" data-explode-y="-52">
+                  <polygon
+                    class="shape-solid tri-path"
+                    points="134,88 192,166 96,154"
+                    fill="#E84A27"
+                    stroke="#121316"
+                    stroke-width="2"
+                  />
+                </g>
+
+                <!-- 8. Torque Spiral (Logarithmic Curve) -->
+                <g class="layer layer-spiral" data-explode-x="0" data-explode-y="0">
+                  <path
+                    id="spiralPath"
+                    class="shape-stroke spiral-path"
+                    fill="none"
+                    stroke="#E84A27"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                  />
+                </g>
+
+                <!-- 9. Accent Floating Micro-Forms (Lightning Bolt & Starburst) -->
+                <g class="layer layer-bolt" data-explode-x="110" data-explode-y="-12">
+                  <polygon
+                    class="shape-solid bolt-path"
+                    points="496,216 474,254 494,254 484,292 518,244 498,244"
+                    fill="#121316"
+                    stroke="#F4F2EC"
+                    stroke-width="1.5"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            <div class="stage-footer">
+              <span id="modeCaption" aria-live="polite">Move pointer or switch modes to inspect every curved, organic, and 3D form.</span>
+              <span class="palette-dots" aria-label="60-30-10 color palette">
+                <i style="background:#F4F2EC" title="60% Canvas #F4F2EC"></i>
+                <i style="background:#121316" title="30% Secondary #121316"></i>
+                <i style="background:#E84A27" title="10% Accent #E84A27"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="disciplines" class="band band--dark">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Geometry of the floor</h2>
+          <p>Every sculptural form maps to a real movement pattern inside the lab.</p>
+        </div>
+
+        <div class="disc-grid">
+          <article class="disc-card">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+              <circle cx="17" cy="17" r="13" fill="none" stroke="#E84A27" stroke-width="5" />
+            </svg>
+            <h3>Rotational Torque</h3>
+            <p>Torus and spiral mechanics — landmine rotations, kettlebell arcs, and club swings.</p>
+          </article>
+
+          <article class="disc-card">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+              <path d="M17 4 C25 4 30 10 29 19 C28 27 21 31 13 29 C6 27 3 20 6 12 C8 6 12 4 17 4 Z" fill="#F4F2EC" opacity="0.9" />
+            </svg>
+            <h3>Organic Fluidity</h3>
+            <p>Blob-inspired mobility flow — loaded end-range control, spine waves, and floor work.</p>
+          </article>
+
+          <article class="disc-card">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+              <polygon points="17,4 30,28 4,28" fill="#E84A27" />
+            </svg>
+            <h3>Linear Power</h3>
+            <p>Triangle and parabola force vectors — sled drives, Olympic lifts, and vertical jumps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="band band--visit">
+      <div class="wrap visit-row">
+        <div>
+          <h2>Step inside Kinetix Lab.</h2>
+          <p class="visit-sub">Open daily 06:00–22:00 · Trial lab session $32.</p>
+        </div>
+        <a href="mailto:hello@kinetixlab.example?subject=Movement%20Lab%20Trial" class="btn btn--accent">Reserve session</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Kinetix Lab</span>
+      <span>60% #F4F2EC &middot; 30% #121316 &middot; 10% #E84A27</span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

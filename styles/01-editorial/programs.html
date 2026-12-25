@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs — Mercer Athletic Club | Training Anthology</title>
+  <meta name="description" content="Browse the Mercer Athletic Club training anthology: Barbell, Conditioning, Thermal Recovery, and Open Platform session schedules.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="masthead-meta" aria-label="Edition metadata">
+        <span class="issue-dot" aria-hidden="true"></span>
+        <span class="masthead-meta__issue">Issue 04</span>
+        <span class="masthead-meta__sep" aria-hidden="true">/</span>
+        <span class="masthead-meta__city">SoHo District</span>
+      </div>
+
+      <a class="brand-mark" href="index.html">Mercer</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link" href="programs.html" aria-current="page">Programs</a>
+        <a class="site-nav__link" href="visit.html">Visit</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+        data-drawer-toggle
+      >
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside
+    class="mobile-drawer"
+    id="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="mobile-drawer__head">
+      <span class="mobile-drawer__label">Issue 04 — Index</span>
+      <button class="drawer-close" type="button" data-drawer-close>Close</button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <a class="mobile-drawer__link" href="index.html">
+        <span>Home</span>
+        <span class="mobile-drawer__num">01</span>
+      </a>
+      <a class="mobile-drawer__link" href="programs.html" aria-current="page">
+        <span>Programs</span>
+        <span class="mobile-drawer__num">02</span>
+      </a>
+      <a class="mobile-drawer__link" href="visit.html">
+        <span>Visit</span>
+        <span class="mobile-drawer__num">03</span>
+      </a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <p>Mercer Street, SoHo District<br>Mon–Fri 06:00–21:30 · Sat–Sun 08:00–18:00</p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="chapter-opener" aria-labelledby="anthology-heading">
+      <div class="wrap">
+        <div class="chapter-opener__grid">
+          <div class="chapter-opener__main">
+            <span class="eyebrow">
+              <span class="issue-dot" aria-hidden="true"></span>
+              <span class="eyebrow__italic">Chapter II</span>
+              <span>Issue 04 Curriculum</span>
+            </span>
+            <h1 class="chapter-title" id="anthology-heading">The training anthology.</h1>
+          </div>
+          <p class="chapter-opener__lead">
+            Four disciplined tracks structured across the week. Filter by focus to compare duration, floor cap, and intended effort.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Program directory">
+      <div class="wrap">
+        <div class="filter-bar">
+          <div
+            class="filter-tabs"
+            role="tablist"
+            aria-label="Filter training disciplines"
+            data-filter-tabs
+          >
+            <button
+              class="filter-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-filter="all"
+            >All</button>
+            <button
+              class="filter-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-filter="strength"
+            >Strength</button>
+            <button
+              class="filter-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-filter="engine"
+            >Engine</button>
+            <button
+              class="filter-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-filter="recovery"
+            >Recovery</button>
+          </div>
+          <p class="filter-count" aria-live="polite" data-filter-count>Showing 4 disciplines</p>
+        </div>
+
+        <div class="anthology-list">
+          <article class="spread" id="barbell" data-category="strength">
+            <div class="spread__prose">
+              <div class="spread__header">
+                <span class="spread__num">01</span>
+                <span class="spread__category">Strength</span>
+              </div>
+              <h2 class="spread__title">Barbell</h2>
+              <p class="spread__copy">
+                Structured twelve-week cycles centering on the squat, press, hinge, and weighted pull. Lifters work in pairs per oak bay so bar speed, range, and rest intervals stay honest.
+              </p>
+              <p class="spread__note">
+                Recommended cadence: three days per week alongside one recovery session.
+              </p>
+            </div>
+            <div class="spread__data">
+              <div class="session-table-wrap">
+                <table class="session-table">
+                  <caption>Weekly Barbell Sessions</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Session</th>
+                      <th scope="col">Duration</th>
+                      <th scope="col">Capacity</th>
+                      <th scope="col">Intensity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Tempo Squat A</th>
+                      <td>60 min</td>
+                      <td>8 lifters</td>
+                      <td>RPE 7–8</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Press &amp; Pull</th>
+                      <td>55 min</td>
+                      <td>8 lifters</td>
+                      <td>RPE 7</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Hinge Progression</th>
+                      <td>60 min</td>
+                      <td>8 lifters</td>
+                      <td>RPE 8</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="spread spread--alt" id="conditioning" data-category="engine">
+            <div class="spread__prose">
+              <div class="spread__header">
+                <span class="spread__num">02</span>
+                <span class="spread__category">Engine</span>
+              </div>
+              <h2 class="spread__title">Conditioning</h2>
+              <p class="spread__copy">
+                Sustained aerobic work and crisp interval blocks on Concept2 rowers, air bikes, and 20-meter turf lanes. Pacing targets are posted on chalkboards by split rather than hype.
+              </p>
+              <p class="spread__note">
+                Designed to build work capacity without eroding barbell recovery.
+              </p>
+            </div>
+            <div class="spread__data">
+              <div class="session-table-wrap">
+                <table class="session-table">
+                  <caption>Weekly Conditioning Sessions</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Session</th>
+                      <th scope="col">Duration</th>
+                      <th scope="col">Capacity</th>
+                      <th scope="col">Intensity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Aerobic Base 45</th>
+                      <td>45 min</td>
+                      <td>12 members</td>
+                      <td>Zone 2</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Threshold Repeats</th>
+                      <td>45 min</td>
+                      <td>10 members</td>
+                      <td>Zone 4</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sled &amp; Carry</th>
+                      <td>50 min</td>
+                      <td>10 members</td>
+                      <td>Moderate–High</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="spread" id="thermal-recovery" data-category="recovery">
+            <div class="spread__prose">
+              <div class="spread__header">
+                <span class="spread__num">03</span>
+                <span class="spread__category">Recovery</span>
+              </div>
+              <h2 class="spread__title">Thermal Recovery</h2>
+              <p class="spread__copy">
+                Unhurried contrast therapy in our sunken cedar sauna and cold plunge basin, paired with guided breath down-regulation and end-range joint mobility on mat floors.
+              </p>
+              <p class="spread__note">
+                Quiet zone policy: no phones or loud conversation inside the thermal suite.
+              </p>
+            </div>
+            <div class="spread__data">
+              <div class="session-table-wrap">
+                <table class="session-table">
+                  <caption>Weekly Recovery Sessions</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Session</th>
+                      <th scope="col">Duration</th>
+                      <th scope="col">Capacity</th>
+                      <th scope="col">Intensity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Sauna &amp; Cold</th>
+                      <td>45 min</td>
+                      <td>6 members</td>
+                      <td>Restorative</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Joint Mobility</th>
+                      <td>40 min</td>
+                      <td>10 members</td>
+                      <td>Low</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Evening Reset</th>
+                      <td>50 min</td>
+                      <td>8 members</td>
+                      <td>Restorative</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="spread spread--alt" id="open-platform" data-category="strength">
+            <div class="spread__prose">
+              <div class="spread__header">
+                <span class="spread__num">04</span>
+                <span class="spread__category">Strength</span>
+              </div>
+              <h2 class="spread__title">Open Platform</h2>
+              <p class="spread__copy">
+                Dedicated independent training blocks for lifters running their own written program. A floor coach remains on duty for safety checks, video form notes, and bar spotting.
+              </p>
+              <p class="spread__note">
+                Available daily across morning, midday, and early evening windows.
+              </p>
+            </div>
+            <div class="spread__data">
+              <div class="session-table-wrap">
+                <table class="session-table">
+                  <caption>Open Platform Windows</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Window</th>
+                      <th scope="col">Duration</th>
+                      <th scope="col">Capacity</th>
+                      <th scope="col">Intensity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Early Light</th>
+                      <td>90 min</td>
+                      <td>10 lifters</td>
+                      <td>Self-paced</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Midday Floor</th>
+                      <td>90 min</td>
+                      <td>10 lifters</td>
+                      <td>Self-paced</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Weekend Open</th>
+                      <td>120 min</td>
+                      <td>12 lifters</td>
+                      <td>Self-paced</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="programs-cta-title">
+      <div class="wrap cta-band__inner">
+        <div>
+          <h2 class="cta-band__title" id="programs-cta-title">Step onto the floor this week.</h2>
+          <p class="cta-band__sub">
+            Reserve a single $35 trial visit to walk the room, meet a coach, and test one session.
+          </p>
+        </div>
+        <a class="btn btn--primary" href="visit.html">Book a visit</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Mercer</p>
+          <p class="footer-tagline">
+            An architectural strength, conditioning, and thermal recovery club on Mercer Street in the SoHo District.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Directory</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="visit.html">Visit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Hours</p>
+          <ul class="footer-links">
+            <li><a href="visit.html">Mon–Fri · 06:00–21:30</a></li>
+            <li><a href="visit.html">Sat–Sun · 08:00–18:00</a></li>
+            <li><a href="visit.html">desk@mercerclub.example</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-bottom__italic">Issue 04 — Strength as Architecture</span>
+        <span>Mercer Athletic Club · Sample Editorial Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

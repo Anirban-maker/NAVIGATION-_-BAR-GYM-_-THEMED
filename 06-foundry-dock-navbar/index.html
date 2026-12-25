@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Foundry 24 — Dual Desktop Rail &amp; Mobile Dock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../shared/touch-motion.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Command Header (Desktop + Compact Mobile Header) -->
+  <header class="fd-header">
+    <nav class="fd-nav" aria-label="Primary">
+      <div class="fd-left">
+        <a href="#home" class="fd-brand">
+          <svg class="fd-logo" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <path d="M3 7L13 2L23 7V19L13 24L3 19V7Z" stroke="currentColor" stroke-width="2" />
+            <path d="M9 17V9H17M9 13H15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="fd-wordmark">Foundry 24</span>
+        </a>
+
+        <div class="fd-modes" role="group" aria-label="Training focus">
+          <button type="button" class="fd-mode-btn is-active" aria-pressed="true" data-mode="Strength" data-detail="Squat racks, deadlift platforms, calibrated kg plates">Strength</button>
+          <button type="button" class="fd-mode-btn" aria-pressed="false" data-mode="Conditioning" data-detail="Assault bikes, sled lane, timed interval blocks">Conditioning</button>
+          <button type="button" class="fd-mode-btn" aria-pressed="false" data-mode="Combat" data-detail="Heavy bags, ring sessions, sparring schedule">Combat</button>
+        </div>
+      </div>
+
+      <div class="fd-right">
+        <ul class="fd-links">
+          <li><a href="#classes" class="fd-link is-active" aria-current="page">Classes</a></li>
+          <li><a href="#floor" class="fd-link">Floor</a></li>
+          <li><a href="#logs" class="fd-link">PR Log</a></li>
+        </ul>
+
+        <!-- Built-in Rest Timer Utility (tabular-nums, fixed width -> zero CLS) -->
+        <button
+          type="button"
+          class="fd-timer-btn"
+          id="restTimerBtn"
+          aria-label="Start 60 second rest timer"
+          data-state="idle"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2.5 2.5" />
+            <path d="M9 2h6" />
+          </svg>
+          <span class="fd-timer-text" id="restTimerText">Rest 60s</span>
+        </button>
+
+        <a href="#join" class="fd-cta">Start pass</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Bottom Navigation Dock (<=5 items, >=48px targets, safe-area inset aware) -->
+  <nav class="fd-bottom-dock" aria-label="Mobile quick navigation">
+    <a href="#home" class="fd-dock-item is-active" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="#classes" class="fd-dock-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="17" rx="2" />
+        <path d="M16 2v4M8 2v4M3 10h18" />
+      </svg>
+      <span>Classes</span>
+    </a>
+    <button type="button" class="fd-dock-item fd-dock-timer" id="mobileTimerBtn" aria-label="Start 60 second rest timer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="8" />
+        <path d="M12 9v4l2.5 2.5" />
+        <path d="M9 2h6" />
+      </svg>
+      <span id="mobileTimerText">60s</span>
+    </button>
+    <a href="#floor" class="fd-dock-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" />
+      </svg>
+      <span>Floor</span>
+    </a>
+    <a href="#logs" class="fd-dock-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20c1.8-4 14.2-4 16 0" />
+      </svg>
+      <span>Log</span>
+    </a>
+  </nav>
+
+  <main id="main-content" class="fd-main">
+    <section class="fd-hero" id="home">
+      <h1 id="modeTitle">Strength floor open around the clock.</h1>
+      <p id="modeDetail">Squat racks, deadlift platforms, calibrated kg plates. Try switching training modes, running the built-in 60s rest timer, or shrinking below 768px to reveal the thumb-friendly mobile bottom dock.</p>
+      <div class="fd-callout">
+        <span>Active timer status:</span>
+        <strong id="timerReadout">Ready (60 seconds)</strong>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="../shared/touch-motion.js" defer></script>
+</body>
+</html>

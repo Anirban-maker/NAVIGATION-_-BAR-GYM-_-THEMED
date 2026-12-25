@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-type="place" data-radius="square" data-buttons="block">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alder Strength: strength and conditioning gym, West Loop</title>
+  <meta name="description" content="Barbell strength, turf conditioning, and joint mobility training on Fulton Street in the West Loop.">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <meta name="theme-color" content="#F7F6F2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' stroke='%23181A1C' stroke-width='2'/%3E%3Cpath d='M7 17V7h10v10' stroke='%23181A1C' stroke-width='2'/%3E%3Crect x='10' y='11' width='4' height='4' fill='%23B83F1B'/%3E%3C/svg%3E">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('m-enter');
+      window.setTimeout(function () {
+        document.documentElement.classList.remove('m-enter');
+      }, 700);
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+
+      <a class="nav-brand" href="#hero">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--color-ink)" stroke-width="1.75"/>
+          <path d="M7 17V7h10v10" fill="none" stroke="var(--color-ink)" stroke-width="1.75"/>
+          <rect x="10" y="11" width="4" height="4" fill="var(--color-accent)"/>
+        </svg>
+        <span class="nav-wordmark">Alder Strength</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#disciplines">Disciplines</a>
+        <a class="nav-link" href="#schedule">Schedule</a>
+        <a class="nav-link" href="#visit">Visit</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary nav-cta" href="#visit">Book trial session</a>
+        <button
+          type="button"
+          id="menu-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="var(--color-ink)" stroke-width="1.75"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="var(--color-ink)" stroke-width="1.75"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="var(--color-ink)" stroke-width="1.75"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="nav-drawer" hidden>
+      <div class="wrap nav-drawer-inner">
+        <nav class="drawer-links" aria-label="Mobile navigation">
+          <a class="drawer-link" href="#disciplines">Disciplines</a>
+          <a class="drawer-link" href="#schedule">Schedule</a>
+          <a class="drawer-link" href="#visit">Visit</a>
+        </nav>
+        <p class="drawer-meta" data-assumed>Fulton Street, West Loop · Mon–Fri 06:00–22:00, Sat–Sun 07:00–20:00</p>
+        <a class="btn btn--primary drawer-cta" href="#visit">Book trial session</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="hero" class="hero" data-enter>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-enter-item>Fulton Street, West Loop</p>
+          <h1 class="hero-title" data-enter-item>Strength gym, Fulton Street, West Loop.</h1>
+          <p class="hero-lead" data-enter-item>
+            <span data-assumed>Mon–Fri 06:00–22:00, Sat–Sun 07:00–20:00</span> · 14 platforms · <span data-assumed>Day pass $28</span>.
+          </p>
+          <div class="btn-row" data-enter-item>
+            <a class="btn btn--primary" href="#visit">Book trial session</a>
+            <a class="link" href="#schedule">View daily schedule</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-enter-item>
+          <div class="hero-visual-card">
+            <div class="schematic-header">
+              <span class="schematic-header-title">Training floor plan</span>
+              <span class="schematic-header-meta">Fulton Street · 3 bays</span>
+            </div>
+
+            <div class="zone-toolbar" role="group" aria-label="Preview training floor zone">
+              <button type="button" class="mode-btn" data-zone="strength" aria-pressed="true">Strength</button>
+              <button type="button" class="mode-btn" data-zone="conditioning" aria-pressed="false">Conditioning</button>
+              <button type="button" class="mode-btn" data-zone="mobility" aria-pressed="false">Mobility</button>
+            </div>
+
+            <div class="schematic-stage">
+              <svg
+                id="floor-schematic"
+                class="floor-schematic"
+                viewBox="0 0 640 340"
+                role="img"
+                aria-label="Architectural floor schematic of Alder Strength training bays"
+                data-active-zone="strength"
+              >
+                <!-- Outer architectural shell & grid -->
+                <rect x="20" y="16" width="600" height="308" fill="var(--color-surface-secondary)" stroke="var(--color-ink)" stroke-width="1.5"/>
+                <line x1="20" y1="94" x2="620" y2="94" stroke="var(--color-border)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="20" y1="170" x2="620" y2="170" stroke="var(--color-border)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="20" y1="246" x2="620" y2="246" stroke="var(--color-border)" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="318" y1="16" x2="318" y2="324" stroke="var(--color-border-strong)" stroke-width="1"/>
+                <line x1="454" y1="16" x2="454" y2="324" stroke="var(--color-border-strong)" stroke-width="1"/>
+
+                <!-- Fulton Street entrance threshold -->
+                <rect x="20" y="280" width="64" height="44" fill="var(--color-surface)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                <line x1="34" y1="324" x2="70" y2="324" stroke="var(--color-surface)" stroke-width="3"/>
+                <text x="52" y="307" text-anchor="middle" class="svg-label-muted">Entry</text>
+
+                <!-- Bay A: Strength (14 platforms across 2 rows of 7) -->
+                <g class="zone-group zone-strength">
+                  <rect class="zone-bounds" x="32" y="28" width="274" height="238" fill="var(--color-surface)" stroke="var(--color-border-strong)" stroke-width="1.25"/>
+                  <text x="44" y="52" class="svg-label-title">Bay A · Strength</text>
+                  <text x="294" y="52" text-anchor="end" class="svg-label-meta">14 platforms</text>
+
+                  <!-- Row 1: 7 platforms -->
+                  <rect class="zone-unit" x="46" y="70" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="51" y1="84" x2="71" y2="84" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="82" y="70" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="87" y1="84" x2="107" y2="84" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="118" y="70" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="123" y1="84" x2="143" y2="84" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="154" y="70" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="159" y1="84" x2="179" y2="84" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="190" y="70" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="195" y1="84" x2="215" y2="84" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="226" y="70" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="231" y1="84" x2="251" y2="84" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="262" y="70" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="267" y1="84" x2="287" y2="84" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+
+                  <!-- Row 2: 7 platforms -->
+                  <rect class="zone-unit" x="46" y="176" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="51" y1="230" x2="71" y2="230" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="82" y="176" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="87" y1="230" x2="107" y2="230" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="118" y="176" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="123" y1="230" x2="143" y2="230" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="154" y="176" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="159" y1="230" x2="179" y2="230" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="190" y="176" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="195" y1="230" x2="215" y2="230" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="226" y="176" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="231" y1="230" x2="251" y2="230" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                  <rect class="zone-unit" x="262" y="176" width="30" height="68" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line class="zone-accent-detail" x1="267" y1="230" x2="287" y2="230" stroke="var(--color-ink-muted)" stroke-width="2.5"/>
+                </g>
+
+                <!-- Turf Lane: Conditioning (25m sled track) -->
+                <g class="zone-group zone-conditioning">
+                  <rect class="zone-bounds" x="330" y="28" width="112" height="282" fill="var(--color-surface)" stroke="var(--color-border-strong)" stroke-width="1.25"/>
+                  <text x="386" y="52" text-anchor="middle" class="svg-label-title">Turf lane</text>
+                  <text x="386" y="70" text-anchor="middle" class="svg-label-meta">25m track</text>
+
+                  <rect class="zone-unit" x="346" y="86" width="80" height="208" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <line x1="386" y1="86" x2="386" y2="294" stroke="var(--color-border)" stroke-width="1" stroke-dasharray="3 5"/>
+                  <line x1="346" y1="128" x2="426" y2="128" stroke="var(--color-border)" stroke-width="1"/>
+                  <line x1="346" y1="170" x2="426" y2="170" stroke="var(--color-border)" stroke-width="1"/>
+                  <line x1="346" y1="212" x2="426" y2="212" stroke="var(--color-border)" stroke-width="1"/>
+                  <line x1="346" y1="254" x2="426" y2="254" stroke="var(--color-border)" stroke-width="1"/>
+                  <!-- Sled markers -->
+                  <rect class="zone-accent-detail" x="358" y="224" width="20" height="22" fill="var(--color-surface-secondary)" stroke="var(--color-ink-muted)" stroke-width="1.25"/>
+                  <rect class="zone-accent-detail" x="394" y="140" width="20" height="22" fill="var(--color-surface-secondary)" stroke="var(--color-ink-muted)" stroke-width="1.25"/>
+                </g>
+
+                <!-- Bay B: Mobility (8 recovery stations) -->
+                <g class="zone-group zone-mobility">
+                  <rect class="zone-bounds" x="466" y="28" width="142" height="282" fill="var(--color-surface)" stroke="var(--color-border-strong)" stroke-width="1.25"/>
+                  <text x="537" y="52" text-anchor="middle" class="svg-label-title">Bay B · Mobility</text>
+                  <text x="537" y="70" text-anchor="middle" class="svg-label-meta">8 stations</text>
+
+                  <!-- 4 rows x 2 columns = 8 stations -->
+                  <rect class="zone-unit" x="482" y="88" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <rect class="zone-unit" x="542" y="88" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <rect class="zone-unit" x="482" y="140" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <rect class="zone-unit" x="542" y="140" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <rect class="zone-unit" x="482" y="192" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <rect class="zone-unit" x="542" y="192" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <rect class="zone-unit" x="482" y="244" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+                  <rect class="zone-unit" x="542" y="244" width="50" height="44" fill="var(--color-canvas)" stroke="var(--color-border-strong)" stroke-width="1"/>
+
+                  <circle class="zone-accent-detail" cx="507" cy="110" r="6" fill="none" stroke="var(--color-ink-muted)" stroke-width="1.5"/>
+                  <circle class="zone-accent-detail" cx="567" cy="110" r="6" fill="none" stroke="var(--color-ink-muted)" stroke-width="1.5"/>
+                  <circle class="zone-accent-detail" cx="507" cy="162" r="6" fill="none" stroke="var(--color-ink-muted)" stroke-width="1.5"/>
+                  <circle class="zone-accent-detail" cx="567" cy="162" r="6" fill="none" stroke="var(--color-ink-muted)" stroke-width="1.5"/>
+                </g>
+
+                <!-- Architectural scale bar (kept strictly left of x=318) -->
+                <line x1="98" y1="302" x2="178" y2="302" stroke="var(--color-ink-muted)" stroke-width="1.25"/>
+                <line x1="98" y1="297" x2="98" y2="307" stroke="var(--color-ink-muted)" stroke-width="1.25"/>
+                <line x1="178" y1="297" x2="178" y2="307" stroke="var(--color-ink-muted)" stroke-width="1.25"/>
+                <text x="188" y="307" class="svg-label-muted">10m scale</text>
+              </svg>
+            </div>
+
+            <div class="telemetry-bar">
+              <span class="telemetry-dot" aria-hidden="true"></span>
+              <p id="zone-telemetry" class="zone-telemetry" aria-live="polite">Bay A · 14 platforms · Next block 06:30 (60 min)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="disciplines" class="section section--secondary">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Training disciplines</h2>
+          <p class="section-intro">Three coached formats structured around barbell work, turf capacity, and joint longevity.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <p class="card-meta">60 min · Bay A</p>
+            <h3>Barbell Strength</h3>
+            <p class="card-body">Progressive compound lifts on calibrated Eleiko-spec platforms, capped at 8 lifters per coach.</p>
+            <a class="link discipline-filter-link" href="#schedule" data-filter-zone="strength">Filter schedule</a>
+          </article>
+
+          <article class="card">
+            <p class="card-meta">45 min · Turf lane</p>
+            <h3>Metabolic Conditioning</h3>
+            <p class="card-body">Sled drives, ergometer intervals, and kettlebell work paced by clear work-rest blocks.</p>
+            <a class="link discipline-filter-link" href="#schedule" data-filter-zone="conditioning">Filter schedule</a>
+          </article>
+
+          <article class="card">
+            <p class="card-meta">50 min · Bay B</p>
+            <h3>Joint Mobility</h3>
+            <p class="card-body">Loaded end-range control, thoracic rotation, and breathing drills between heavy training days.</p>
+            <a class="link discipline-filter-link" href="#schedule" data-filter-zone="mobility">Filter schedule</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule-visit" class="section section--canvas">
+      <div class="wrap split-grid">
+        <div id="schedule" class="schedule-col">
+          <div class="section-head">
+            <h2>Daily schedule</h2>
+            <p class="section-intro">Select a training block to prepare your trial session request.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter schedule by discipline">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="strength" aria-pressed="false">Strength</button>
+            <button type="button" class="filter-btn" data-filter="conditioning" aria-pressed="false">Conditioning</button>
+            <button type="button" class="filter-btn" data-filter="mobility" aria-pressed="false">Mobility</button>
+          </div>
+
+          <div class="schedule-list" role="group" aria-label="Daily class blocks">
+            <button
+              type="button"
+              class="schedule-row"
+              data-discipline="strength"
+              data-time="06:30"
+              data-title="Barbell Strength"
+              data-duration="60 min"
+              data-bay="Bay A"
+              aria-pressed="true"
+            >
+              <span class="row-time">06:30</span>
+              <span class="row-title">Barbell Strength</span>
+              <span class="row-duration">60 min</span>
+              <span class="row-bay">Bay A · 4 open</span>
+            </button>
+
+            <button
+              type="button"
+              class="schedule-row"
+              data-discipline="conditioning"
+              data-time="08:00"
+              data-title="Metabolic Conditioning"
+              data-duration="45 min"
+              data-bay="Turf lane"
+              aria-pressed="false"
+            >
+              <span class="row-time">08:00</span>
+              <span class="row-title">Metabolic Conditioning</span>
+              <span class="row-duration">45 min</span>
+              <span class="row-bay">Turf lane · 6 open</span>
+            </button>
+
+            <button
+              type="button"
+              class="schedule-row"
+              data-discipline="mobility"
+              data-time="12:15"
+              data-title="Joint Mobility"
+              data-duration="50 min"
+              data-bay="Bay B"
+              aria-pressed="false"
+            >
+              <span class="row-time">12:15</span>
+              <span class="row-title">Joint Mobility</span>
+              <span class="row-duration">50 min</span>
+              <span class="row-bay">Bay B · 5 open</span>
+            </button>
+
+            <button
+              type="button"
+              class="schedule-row"
+              data-discipline="strength"
+              data-time="17:30"
+              data-title="Barbell Strength"
+              data-duration="60 min"
+              data-bay="Bay A"
+              aria-pressed="false"
+            >
+              <span class="row-time">17:30</span>
+              <span class="row-title">Barbell Strength</span>
+              <span class="row-duration">60 min</span>
+              <span class="row-bay">Bay A · 3 open</span>
+            </button>
+
+            <button
+              type="button"
+              class="schedule-row"
+              data-discipline="conditioning"
+              data-time="18:45"
+              data-title="Metabolic Conditioning"
+              data-duration="45 min"
+              data-bay="Turf lane"
+              aria-pressed="false"
+            >
+              <span class="row-time">18:45</span>
+              <span class="row-title">Metabolic Conditioning</span>
+              <span class="row-duration">45 min</span>
+              <span class="row-bay">Turf lane · 2 open</span>
+            </button>
+
+            <button
+              type="button"
+              class="schedule-row"
+              data-discipline="mobility"
+              data-time="19:45"
+              data-title="Joint Mobility"
+              data-duration="50 min"
+              data-bay="Bay B"
+              aria-pressed="false"
+            >
+              <span class="row-time">19:45</span>
+              <span class="row-title">Joint Mobility</span>
+              <span class="row-duration">50 min</span>
+              <span class="row-bay">Bay B · 7 open</span>
+            </button>
+          </div>
+        </div>
+
+        <aside id="visit" class="visit-panel" aria-labelledby="visit-heading">
+          <h2 id="visit-heading">Studio access</h2>
+          <p class="visit-address">
+            Fulton Street, West Loop
+            <a class="link" href="https://www.openstreetmap.org/search?query=Fulton+Street+West+Loop" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </p>
+
+          <dl class="hours" data-assumed>
+            <div class="hours-row">
+              <dt>Mon–Fri</dt>
+              <dd>06:00–22:00</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Sat–Sun</dt>
+              <dd>07:00–20:00</dd>
+            </div>
+          </dl>
+
+          <p class="visit-pass" data-assumed>Trial day pass $28</p>
+
+          <div class="visit-booking">
+            <p id="selected-slot-summary" class="slot-summary" aria-live="polite">Selected trial slot: 06:30 Barbell Strength (60 min, Bay A)</p>
+            <a
+              id="visit-book-cta"
+              class="btn btn--primary"
+              href="mailto:hello@alderstrength.example?subject=Trial%20session%20%E2%80%94%2006%3A30%20Barbell%20Strength"
+            >Book trial session</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <div class="wrap footer-row">
+      <a class="nav-brand" href="#hero">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--color-ink)" stroke-width="1.75"/>
+          <path d="M7 17V7h10v10" fill="none" stroke="var(--color-ink)" stroke-width="1.75"/>
+          <rect x="10" y="11" width="4" height="4" fill="var(--color-accent)"/>
+        </svg>
+        <span class="nav-wordmark">Alder Strength</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a class="nav-link" href="#disciplines">Disciplines</a>
+        <a class="nav-link" href="#schedule">Schedule</a>
+        <a class="nav-link" href="#visit">Visit</a>
+      </nav>
+
+      <div class="footer-meta">
+        <span>Fulton Street, West Loop</span>
+        <span>© 2026 Alder Strength</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

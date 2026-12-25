@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 | Heart-Rate / EKG Pulse Line — Navigation Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../shared/touch-motion.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="stage">
+    <header class="card-shell">
+      <div class="spec-heading" aria-hidden="true">
+        <span class="spec-num">12 |</span>
+        <span class="spec-title">HEART-RATE / EKG PULSE LINE</span>
+      </div>
+
+      <!-- Smoked Obsidian Glass Capsule -->
+      <div class="ekg-capsule" id="ekgCapsule">
+        <!-- Diagonal Glossy Specular Reflection Plane -->
+        <div class="glass-glare" aria-hidden="true"></div>
+
+        <!-- Pure Typography Navigation Row (upper-middle third) -->
+        <nav class="ekg-nav" aria-label="Primary gym navigation">
+          <a href="#home" class="ekg-link is-active" aria-current="page" data-label="HOME" data-desc="Live cardio telemetry — resting pulse baseline aligned under Home.">HOME</a>
+          <a href="#programs" class="ekg-link" data-label="PROGRAMS" data-desc="Heart-rate zone intervals, Zone 2 endurance, and VO2 peak blocks.">PROGRAMS</a>
+          <a href="#trainers" class="ekg-link" data-label="TRAINERS" data-desc="Performance coaches specializing in pacing and recovery metrics.">TRAINERS</a>
+          <a href="#plans" class="ekg-link" data-label="PLANS" data-desc="All-access conditioning memberships and biometric lab add-ons.">PLANS</a>
+          <a href="#gallery" class="ekg-link" data-label="GALLERY" data-desc="Smoked-glass studios, rowers, ski-ergs, and recovery suites.">GALLERY</a>
+          <a href="#contact" class="ekg-link" data-label="CONTACT" data-desc="Book a metabolic zone test or studio walkthrough.">CONTACT</a>
+        </nav>
+
+        <!-- Dynamic Full-Width Glowing Amber-Orange EKG Pulse Line -->
+        <div class="ekg-trace-wrap" aria-hidden="true">
+          <svg class="ekg-svg" id="ekgSvg" viewBox="0 0 1000 72" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ekgStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f9a97a" stop-opacity="0.55" />
+                <stop offset="18%" stop-color="#fad9a5" stop-opacity="1" />
+                <stop offset="52%" stop-color="#f9a97a" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#f9a97a" stop-opacity="0.2" />
+              </linearGradient>
+              <filter id="ekgBloom" x="-20%" y="-120%" width="140%" height="340%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Soft lower orange glow reflection -->
+            <path id="ekgGlowPath" fill="none" stroke="#f9a97a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" filter="url(#ekgBloom)" />
+            <!-- Crisp white-hot core pulse line -->
+            <path id="ekgCorePath" fill="none" stroke="url(#ekgStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#ekgBloom)" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="demo-readout">
+      <p class="readout-status" id="activeLabel">HOME</p>
+      <p class="readout-desc" id="activeDesc">Live cardio telemetry — resting pulse baseline aligned under Home.</p>
+      <p class="readout-hint">Click any link inside the smoked obsidian glass capsule to move the EKG R-wave spike directly beneath it.</p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="../shared/touch-motion.js" defer></script>
+</body>
+</html>

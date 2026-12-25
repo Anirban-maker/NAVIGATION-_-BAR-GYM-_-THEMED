@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOCK 24 — 24/7 Powerlifting Warehouse</title>
+  <meta name="description" content="BLOCK 24 is a raw 24/7 powerlifting warehouse and strength cooperative with 18 competition racks, calibrated plates, and flat monthly access.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">SKIP TO CONTENT</a>
+
+  <div class="site-shell">
+    <!-- Persistent Header -->
+    <header class="site-header">
+      <div class="header-grid">
+        <a class="brand-cell" href="index.html">
+          <span class="brand-mark" aria-hidden="true">24</span>
+          <span>BLOCK 24</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-cell" href="index.html" aria-current="page">HOME</a>
+          <a class="nav-cell" href="programs.html">PROGRAMS</a>
+          <a class="nav-cell" href="visit.html">VISIT</a>
+        </nav>
+
+        <a class="header-cta" href="visit.html#booking-form">JOIN NOW</a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >MENU [=]</button>
+      </div>
+
+      <nav class="mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation" aria-hidden="true">
+        <div class="mobile-nav-list">
+          <a class="mobile-nav-link" href="index.html" aria-current="page">HOME <span>[01]</span></a>
+          <a class="mobile-nav-link" href="programs.html">PROGRAMS <span>[02]</span></a>
+          <a class="mobile-nav-link" href="visit.html">VISIT <span>[03]</span></a>
+          <a class="mobile-nav-link mobile-nav-link--accent" href="visit.html#booking-form">JOIN NOW <span>-&gt;</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="site-main">
+      <!-- Top Inverted Status Ticker -->
+      <div class="ticker-strip" role="status" aria-label="Warehouse status">
+        <div class="ticker-track">
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>OPEN 24/7</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>18 RACKS</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>NO CONTRACT</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>DROP IN $20</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>CALIBRATED KG PLATES</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>CHALK PROVIDED</span>
+          <!-- Duplicate track for seamless marquee loop -->
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>OPEN 24/7</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>18 RACKS</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>NO CONTRACT</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>DROP IN $20</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>CALIBRATED KG PLATES</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>CHALK PROVIDED</span>
+        </div>
+      </div>
+
+      <!-- Full-Bleed 2-Cell Brutalist Hero Grid -->
+      <section class="hero-grid" aria-labelledby="hero-heading">
+        <!-- Left Cell (70%) -->
+        <div class="hero-left">
+          <div class="hero-meta-row">
+            <span class="stamp stamp--inv">EST. 2019 // BAY 24</span>
+            <span class="hero-coords">412 DOCKYARD AVE</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            LIFT HEAVY.<br>
+            <span class="hero-title-accent">ZERO NOISE.</span>
+          </h1>
+
+          <p class="hero-deck">
+            Raw 24/7 powerlifting warehouse and strength cooperative. Competition racks, steel kilo plates, and keycard entry with no contract and no front-desk pitch.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="visit.html#booking-form">BOOK DAY PASS</a>
+            <a class="btn btn-secondary" href="programs.html">VIEW PROGRAMS</a>
+          </div>
+        </div>
+
+        <!-- Right Cell (30%): Interactive Plate Weight Calculator -->
+        <aside class="hero-right" aria-labelledby="calc-heading" data-plate-calc>
+          <div class="calc-header">
+            <span id="calc-heading">PLATE CALC</span>
+            <span class="stamp stamp--acid">20KG BAR</span>
+          </div>
+
+          <div class="calc-body">
+            <div>
+              <label class="sr-only" for="target-kg">Target barbell weight in kilograms</label>
+              <div class="calc-control-row">
+                <button class="calc-step-btn" type="button" data-calc-step="-5" aria-label="Decrease target weight by 5 kg">-</button>
+                <input
+                  id="target-kg"
+                  class="calc-weight-input"
+                  type="number"
+                  min="20"
+                  max="400"
+                  step="2.5"
+                  value="140"
+                  inputmode="decimal"
+                  data-calc-input
+                >
+                <button class="calc-step-btn" type="button" data-calc-step="5" aria-label="Increase target weight by 5 kg">+</button>
+              </div>
+            </div>
+
+            <div class="calc-preset-grid" role="group" aria-label="Quick target weights">
+              <button class="calc-preset-btn" type="button" data-calc-preset="60" aria-pressed="false">60</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="100" aria-pressed="false">100</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="140" aria-pressed="true">140</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="180" aria-pressed="false">180</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="200" aria-pressed="false">200</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="220" aria-pressed="false">220</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="260" aria-pressed="false">260</button>
+              <button class="calc-preset-btn" type="button" data-calc-preset="300" aria-pressed="false">300</button>
+            </div>
+
+            <div class="calc-collar-row">
+              <label class="calc-collar-label" for="use-collars">
+                <input id="use-collars" class="calc-collar-checkbox" type="checkbox" data-calc-collars>
+                <span>+5KG COLLARS</span>
+              </label>
+              <span>PER SIDE</span>
+            </div>
+
+            <div class="barbell-stage" aria-label="Calibrated barbell sleeve schematic">
+              <div class="barbell-graphic">
+                <div class="barbell-shaft" aria-hidden="true"></div>
+                <div class="barbell-flange" aria-hidden="true"></div>
+                <div class="plate-stack" data-plate-stack aria-label="Plates loaded on one sleeve"></div>
+                <div class="barbell-sleeve-end" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="calc-readout" aria-live="polite">
+              <div class="calc-readout-cell calc-readout-cell--wide">
+                <span class="calc-readout-label">LOAD PER SIDE</span>
+                <span class="calc-readout-mono" data-readout-perside>2x25KG + 1x10KG</span>
+              </div>
+              <div class="calc-readout-cell">
+                <span class="calc-readout-label">TOTAL</span>
+                <span class="calc-readout-val" data-readout-total>140 KG (308.6 LB)</span>
+              </div>
+              <div class="calc-readout-cell">
+                <span class="calc-readout-label">TARE</span>
+                <span class="calc-readout-mono" data-readout-bar>20KG BAR ONLY</span>
+              </div>
+            </div>
+
+            <p class="calc-note" data-calc-note hidden></p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Bottom Strip: 3 Equal Bordered Stat Cells -->
+      <section class="stat-strip" aria-label="Warehouse specifications">
+        <div class="stat-cell">
+          <span class="stamp">SPEC 01</span>
+          <span class="stat-number">18</span>
+          <span class="stat-label">COMPETITION RACKS</span>
+          <p class="stat-detail">Combo racks, power cages, and calibrated deadlift platforms bolted straight to slab.</p>
+        </div>
+
+        <div class="stat-cell stat-cell--alt">
+          <span class="stamp">SPEC 02</span>
+          <span class="stat-number">24H</span>
+          <span class="stat-label">KEYCARD ACCESS</span>
+          <p class="stat-detail">365 days a year. Roll-up door entry on your own schedule with keypad backup.</p>
+        </div>
+
+        <div class="stat-cell">
+          <span class="stamp stamp--acid">SPEC 03</span>
+          <span class="stat-number">$65</span>
+          <span class="stat-label">FLAT MONTHLY</span>
+          <p class="stat-detail">One price for every lifter. No initiation fees, no annual contract, cancel anytime.</p>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Band -->
+      <section class="cta-band" aria-labelledby="cta-heading">
+        <div>
+          <h2 id="cta-heading" class="cta-band-title">READY TO PULL?</h2>
+          <p class="cta-band-copy">
+            Grab a $20 day pass for instant keypad access, or check the weekly Squat, Bench, Deadlift, and Sled timetable before you show up.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="visit.html#booking-form">GET ACCESS</a>
+          <a class="btn btn-secondary" href="programs.html">TIMETABLE</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-cell">
+          <span class="footer-brand">BLOCK 24</span>
+          <p class="footer-text">412 Dockyard Ave, Bay 24<br>Industrial North</p>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">HOURS</span>
+          <p class="footer-text">OPEN 24/7 / KEYCARD ACCESS<br>COACHED BLOCKS: MON-SAT</p>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">NAVIGATION</span>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a class="footer-link" href="index.html" aria-current="page">HOME</a>
+            <a class="footer-link" href="programs.html">PROGRAMS</a>
+            <a class="footer-link" href="visit.html">VISIT</a>
+          </nav>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">ACCESS</span>
+          <p class="footer-text">DAY PASS: $20<br>MONTHLY: $65 FLAT</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>NO CONTRACT. NO NOISE.</span>
+        <span>BLOCK 24 STRENGTH CO-OP</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

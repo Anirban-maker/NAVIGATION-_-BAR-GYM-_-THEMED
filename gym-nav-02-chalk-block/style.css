@@ -1,0 +1,293 @@
+/* =========================================================
+   02. Chalk Block — 3-Layer Tokens
+   Source: design-specs/02-chalk-block.md
+   ========================================================= */
+:root {
+  --prim-canvas: #12161a;
+  --prim-card-bg: #15191c;
+  --prim-card-border: #262b30;
+  --prim-card-highlight: #3f444a;
+  --prim-card-shadow: #0e0e13;
+
+  --prim-title-gold: #e3b886;
+  --prim-title-white: #ffffff;
+
+  --prim-chalk-hi: #fefefe;
+  --prim-chalk-mid: #eceee9;
+  --prim-chalk-shade: #d1d3cd;
+  --prim-chalk-deep: #9ea19a;
+  --prim-crevice: #5b5c59;
+
+  --prim-brass-hi: #f5da8b;
+  --prim-brass-mid: #edca74;
+  --prim-brass-low: #c99d43;
+  --prim-brass-deep: #8b661d;
+
+  --prim-text-dark: #393835;
+  --prim-ink-muted: #9aa6b4;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--prim-canvas);
+  color: var(--prim-title-white);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--prim-brass-mid);
+  color: var(--prim-canvas);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid var(--prim-title-white);
+  outline-offset: 2px;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--prim-brass-hi);
+  outline-offset: 3px;
+}
+
+.stage {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.card-shell {
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 4vw, 2.75rem);
+  border-radius: 26px;
+  background: var(--prim-card-bg);
+  border: 1px solid var(--prim-card-border);
+  box-shadow:
+    inset 0 1px 0 var(--prim-card-highlight),
+    0 24px 60px var(--prim-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+}
+
+.spec-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.spec-num { color: var(--prim-title-gold); }
+.spec-title { color: var(--prim-title-white); }
+
+/* Chalk Scene + Dust Burst */
+.chalk-scene {
+  position: relative;
+  width: 100%;
+  padding: clamp(32px, 5vw, 52px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chalk-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Horizontal Row of 6 Pressed Chalk Blocks */
+.chalk-bar {
+  position: relative;
+  z-index: 1;
+  width: min(860px, 100%);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-radius: 16px;
+  background: var(--prim-crevice);
+  gap: 3px;
+  padding: 2px;
+  box-shadow:
+    0 22px 38px rgba(0, 0, 0, 0.72),
+    0 4px 10px rgba(0, 0, 0, 0.55);
+}
+
+.chalk-block {
+  position: relative;
+  min-height: clamp(86px, 12vw, 126px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--prim-text-dark);
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 80% 78%, rgba(160, 162, 156, 0.32) 0%, transparent 50%),
+    repeating-radial-gradient(circle at 12% 35%, rgba(91, 92, 89, 0.06) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, var(--prim-chalk-hi) 0%, var(--prim-chalk-mid) 58%, var(--prim-chalk-shade) 88%, var(--prim-chalk-deep) 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -8px 12px rgba(91, 92, 89, 0.25),
+    inset 2px 0 3px rgba(255, 255, 255, 0.5),
+    inset -2px 0 4px rgba(91, 92, 89, 0.34);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 140ms var(--ease-out-strong), filter 160ms ease;
+}
+
+/* Chipped dry texture & subtle diagonal hairline cracks */
+.chalk-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background:
+    linear-gradient(132deg, transparent 42%, rgba(91, 92, 89, 0.22) 42.6%, transparent 43.2%),
+    linear-gradient(24deg, transparent 74%, rgba(91, 92, 89, 0.16) 74.5%, transparent 75.2%);
+}
+
+.chalk-block:nth-child(even)::before {
+  background:
+    linear-gradient(158deg, transparent 28%, rgba(91, 92, 89, 0.18) 28.5%, transparent 29.1%),
+    linear-gradient(-18deg, transparent 68%, rgba(91, 92, 89, 0.2) 68.5%, transparent 69.2%);
+}
+
+.chalk-block:first-child {
+  border-radius: 14px 3px 3px 14px;
+}
+
+.chalk-block:last-child {
+  border-radius: 3px 14px 14px 3px;
+}
+
+.chalk-block:not(:first-child):not(:last-child) {
+  border-radius: 3px;
+}
+
+.chalk-block:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chalk-block:hover:not(.is-active) {
+    filter: brightness(1.04);
+    transform: translateY(-2px);
+  }
+}
+
+.chalk-face {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 3px;
+  border: 2px solid transparent;
+  transition: background 180ms var(--ease-out-strong), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.chalk-label {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2.05vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--prim-text-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+}
+
+/* Active Recessed Metallic Gold / Brass Double-Border Plaque */
+.chalk-block.is-active .chalk-face {
+  min-width: 72%;
+  padding: clamp(8px, 1.2vw, 12px) clamp(8px, 1.3vw, 14px);
+  background: linear-gradient(180deg, var(--prim-brass-hi) 0%, var(--prim-brass-mid) 46%, var(--prim-brass-low) 100%);
+  border-color: var(--prim-brass-deep);
+  box-shadow:
+    0 0 0 2px var(--prim-brass-mid),
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(139, 102, 29, 0.45);
+}
+
+.chalk-block.is-active .chalk-label {
+  color: var(--prim-text-dark);
+  text-shadow: 0 1px 0 rgba(255, 240, 195, 0.7);
+}
+
+/* Readout */
+.demo-readout {
+  max-width: 58ch;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.readout-status {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--prim-brass-mid);
+}
+
+.readout-desc { color: var(--prim-title-white); font-size: 1rem; }
+.readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
+
+@media (max-width: 640px) {
+  .chalk-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chalk-block:first-child { border-radius: 14px 3px 3px 3px; }
+  .chalk-block:nth-child(3) { border-radius: 3px 14px 3px 3px; }
+  .chalk-block:nth-child(4) { border-radius: 3px 3px 3px 14px; }
+  .chalk-block:last-child { border-radius: 3px 3px 14px 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chalk-block,
+  .chalk-face {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

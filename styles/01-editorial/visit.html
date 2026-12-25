@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit — Mercer Athletic Club | Hours, Rates &amp; Trial Inquiry</title>
+  <meta name="description" content="Visit Mercer Athletic Club in the SoHo District. Check opening hours, day-pass rates, and submit a trial inquiry.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="masthead-meta" aria-label="Edition metadata">
+        <span class="issue-dot" aria-hidden="true"></span>
+        <span class="masthead-meta__issue">Issue 04</span>
+        <span class="masthead-meta__sep" aria-hidden="true">/</span>
+        <span class="masthead-meta__city">SoHo District</span>
+      </div>
+
+      <a class="brand-mark" href="index.html">Mercer</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav__link" href="index.html">Home</a>
+        <a class="site-nav__link" href="programs.html">Programs</a>
+        <a class="site-nav__link" href="visit.html" aria-current="page">Visit</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+        data-drawer-toggle
+      >
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+  <aside
+    class="mobile-drawer"
+    id="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="mobile-drawer__head">
+      <span class="mobile-drawer__label">Issue 04 — Index</span>
+      <button class="drawer-close" type="button" data-drawer-close>Close</button>
+    </div>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <a class="mobile-drawer__link" href="index.html">
+        <span>Home</span>
+        <span class="mobile-drawer__num">01</span>
+      </a>
+      <a class="mobile-drawer__link" href="programs.html">
+        <span>Programs</span>
+        <span class="mobile-drawer__num">02</span>
+      </a>
+      <a class="mobile-drawer__link" href="visit.html" aria-current="page">
+        <span>Visit</span>
+        <span class="mobile-drawer__num">03</span>
+      </a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <p>Mercer Street, SoHo District<br>Mon–Fri 06:00–21:30 · Sat–Sun 08:00–18:00</p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="chapter-opener" aria-labelledby="visit-heading">
+      <div class="wrap">
+        <div class="chapter-opener__grid">
+          <div class="chapter-opener__main">
+            <span class="eyebrow">
+              <span class="issue-dot" aria-hidden="true"></span>
+              <span class="eyebrow__italic">Chapter III</span>
+              <span>Location &amp; Hours</span>
+            </span>
+            <h1 class="chapter-title" id="visit-heading">Visit Mercer.</h1>
+          </div>
+          <p class="chapter-opener__lead">
+            First-time guests are welcomed by appointment so we can reserve a platform and introduce the thermal suite properly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-layout" aria-label="Club details and trial inquiry form">
+      <div class="wrap">
+        <div class="visit-grid">
+          <div class="visit-info">
+            <h2 class="visit-section-title">Club Information</h2>
+            <dl class="info-dl">
+              <div class="info-dl__row">
+                <dt>Address</dt>
+                <dd>
+                  Mercer Street, SoHo District
+                  <span class="info-dl__sub">Ground floor timber loft, north entrance</span>
+                </dd>
+              </div>
+              <div class="info-dl__row">
+                <dt>Mon–Fri</dt>
+                <dd>06:00–21:30</dd>
+              </div>
+              <div class="info-dl__row">
+                <dt>Sat–Sun</dt>
+                <dd>08:00–18:00</dd>
+              </div>
+              <div class="info-dl__row">
+                <dt>Desk Email</dt>
+                <dd>desk@mercerclub.example</dd>
+              </div>
+            </dl>
+
+            <h2 class="visit-section-title">Rates &amp; Passes</h2>
+            <dl class="info-dl">
+              <div class="info-dl__row">
+                <dt>Trial Visit</dt>
+                <dd>
+                  $35
+                  <span class="info-dl__sub">One coached session plus thermal suite access</span>
+                </dd>
+              </div>
+              <div class="info-dl__row">
+                <dt>Day Pass</dt>
+                <dd>
+                  $45
+                  <span class="info-dl__sub">Open platform window for visiting lifters</span>
+                </dd>
+              </div>
+              <div class="info-dl__row">
+                <dt>Monthly</dt>
+                <dd>
+                  $210 / month
+                  <span class="info-dl__sub">All four disciplines, rolling 30-day notice</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="visit-form-col">
+            <h2 class="visit-section-title">Request a Trial Visit</h2>
+            <p class="form-hint" style="margin-bottom: 1.5rem;">
+              Complete the form below to preview our desk inquiry workflow. No payment is collected online.
+            </p>
+
+            <form class="inquiry-form" id="trial-form" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="full-name">Full name</label>
+                <input
+                  class="form-input"
+                  id="full-name"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Alex Rivera"
+                  aria-describedby="error-name"
+                  aria-invalid="false"
+                  required
+                >
+                <p class="form-error" id="error-name" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="email">Email address</label>
+                <input
+                  class="form-input"
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="alex@domain.example"
+                  aria-describedby="error-email"
+                  aria-invalid="false"
+                  required
+                >
+                <p class="form-error" id="error-email" role="alert"></p>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="discipline">Preferred discipline</label>
+                  <select
+                    class="form-select"
+                    id="discipline"
+                    name="discipline"
+                    aria-describedby="error-discipline"
+                    aria-invalid="false"
+                    required
+                  >
+                    <option value="">Select a track</option>
+                    <option value="barbell">Barbell</option>
+                    <option value="conditioning">Conditioning</option>
+                    <option value="thermal-recovery">Thermal Recovery</option>
+                    <option value="open-platform">Open Platform</option>
+                  </select>
+                  <p class="form-error" id="error-discipline" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="time-slot">Time slot</label>
+                  <select
+                    class="form-select"
+                    id="time-slot"
+                    name="timeSlot"
+                    aria-describedby="error-slot"
+                    aria-invalid="false"
+                    required
+                  >
+                    <option value="">Choose a window</option>
+                    <option value="morning">Early Morning (06:00–09:00)</option>
+                    <option value="midday">Midday (11:30–14:30)</option>
+                    <option value="evening">Evening (17:00–20:00)</option>
+                    <option value="weekend">Weekend Morning (08:30–12:00)</option>
+                  </select>
+                  <p class="form-error" id="error-slot" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="notes">
+                  Training notes <span class="form-label__opt">(Optional)</span>
+                </label>
+                <textarea
+                  class="form-textarea"
+                  id="notes"
+                  name="notes"
+                  placeholder="Share current lifting experience or any injury considerations."
+                ></textarea>
+              </div>
+
+              <div>
+                <button class="btn btn--primary" type="submit">Send inquiry</button>
+              </div>
+            </form>
+
+            <div
+              class="form-confirmation"
+              id="form-confirmation"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              hidden
+            >
+              <p class="form-confirmation__title">Inquiry received</p>
+              <p class="form-confirmation__body" id="form-confirmation-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Mercer</p>
+          <p class="footer-tagline">
+            An architectural strength, conditioning, and thermal recovery club on Mercer Street in the SoHo District.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Directory</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="visit.html">Visit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Hours</p>
+          <ul class="footer-links">
+            <li><a href="visit.html">Mon–Fri · 06:00–21:30</a></li>
+            <li><a href="visit.html">Sat–Sun · 08:00–18:00</a></li>
+            <li><a href="visit.html">desk@mercerclub.example</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-bottom__italic">Issue 04 — Strength as Architecture</span>
+        <span>Mercer Athletic Club · Sample Editorial Prototype</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

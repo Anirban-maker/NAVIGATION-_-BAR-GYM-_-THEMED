@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05. Weight Stack Pin Selector — Navigation Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../shared/touch-motion.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="stage">
+    <header class="card-shell">
+      <div class="spec-heading" aria-hidden="true">
+        <span class="spec-num">05.</span>
+        <span class="spec-title">WEIGHT STACK PIN SELECTOR</span>
+      </div>
+
+      <div class="stack-diagram">
+        <!-- Top Engineering Callout -->
+        <div class="callout callout-top" aria-hidden="true">
+          <span class="callout-title">SELECTOR PIN HOLES</span>
+          <span class="callout-sub">(CENTERED ALONG PULLEY AXIS)</span>
+          <span class="callout-line line-top"></span>
+        </div>
+
+        <div class="stack-rig" id="stackRig">
+          <!-- Left Steel Flanged Bracket -->
+          <div class="end-bracket bracket-left" aria-hidden="true">
+            <span class="bolt b1"></span><span class="bolt b2"></span>
+            <span class="lanyard-anchor"></span>
+          </div>
+
+          <!-- Twin Chrome Guide Rods + Tension Cable behind Plates -->
+          <div class="guide-rod rod-top" aria-hidden="true"></div>
+          <div class="guide-rod rod-bot" aria-hidden="true"></div>
+          <div class="tension-cable" aria-hidden="true"></div>
+
+          <!-- 6 Cast-Iron Weight Stack Plates -->
+          <nav class="plates-row" id="platesRow" aria-label="Primary gym navigation">
+            <div class="axis-dash" aria-hidden="true"></div>
+
+            <a href="#home" class="plate-btn is-active" aria-current="page" data-index="0" data-label="HOME" data-desc="Selector pin locked into Home — overview of selectorized floor equipment.">
+              <span class="plate-top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2.5 11.4a.8.8 0 0 0 .52 1.4H5v7.4c0 .44.36.8.8.8H10v-5.5h4V21h4.2c.44 0 .8-.36.8-.8v-7.4h1.98a.8.8 0 0 0 .52-1.4L12 3Z" /></svg>
+                <span>HOME</span>
+              </span>
+              <span class="pin-hole" aria-hidden="true"></span>
+            </a>
+
+            <a href="#programs" class="plate-btn" data-index="1" data-label="PROGRAMS" data-desc="Hypertrophy splits, progressive overload plans, and machine circuits.">
+              <span class="plate-top">
+                <svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M2 9v6M5.5 6.5v11M20.5 6.5v11M24 9v6M5.5 12h15" /></svg>
+                <span>PROGRAMS</span>
+              </span>
+              <span class="pin-hole" aria-hidden="true"></span>
+            </a>
+
+            <a href="#trainers" class="plate-btn" data-index="2" data-label="TRAINERS" data-desc="Floor coaches ready to dial in form, pins, and tempo.">
+              <span class="plate-top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.4 2.9-5.8 6.5-5.8s6.5 2.4 6.5 5.8H2.5Z" /><circle cx="16.5" cy="9.5" r="2.6" opacity="0.82" /><path d="M14.8 14.3c3 0 6.2 1.8 6.7 5.2h-4.6c-.2-2-.9-3.9-2.1-5.2Z" opacity="0.82" /></svg>
+                <span>TRAINERS</span>
+              </span>
+              <span class="pin-hole" aria-hidden="true"></span>
+            </a>
+
+            <a href="#plans" class="plate-btn" data-index="3" data-label="PLANS" data-desc="Flexible tiered access for machines, cables, and recovery suites.">
+              <span class="plate-top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h4" /></svg>
+                <span>PLANS</span>
+              </span>
+              <span class="pin-hole" aria-hidden="true"></span>
+            </a>
+
+            <a href="#gallery" class="plate-btn" data-index="4" data-label="GALLERY" data-desc="Inside the cable towers, pin-loaded rigs, and strength floor.">
+              <span class="plate-top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="13" rx="2" /><path d="M7 6V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3" /><path d="m4 16 4-4 3 3 2-2 3 3" /></svg>
+                <span>GALLERY</span>
+              </span>
+              <span class="pin-hole" aria-hidden="true"></span>
+            </a>
+
+            <a href="#contact" class="plate-btn" data-index="5" data-label="CONTACT" data-desc="Front desk hours, machine tours, and intro coaching bookings.">
+              <span class="plate-top">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+                <span>CONTACT</span>
+              </span>
+              <span class="pin-hole" aria-hidden="true"></span>
+            </a>
+          </nav>
+
+          <!-- Right Steel Flanged Bracket + Central Pulley Hub -->
+          <div class="end-bracket bracket-right" aria-hidden="true">
+            <span class="bolt b1"></span><span class="bolt b2"></span>
+            <span class="pulley-hub"></span>
+          </div>
+
+          <!-- Dynamic Yellow Selector Pin & Looping Steel Lanyard -->
+          <svg class="lanyard-svg" id="lanyardSvg" aria-hidden="true">
+            <path id="lanyardPath" d="" fill="none" stroke="#8e949a" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          <span class="selector-pin" id="selectorPin" aria-hidden="true"></span>
+        </div>
+
+        <!-- Bottom Engineering Callouts -->
+        <div class="callouts-bottom" aria-hidden="true">
+          <div class="callout">
+            <span class="callout-title">SELECTOR PIN</span>
+            <span class="callout-sub" id="pinCalloutSub">(INSERTED INTO HOME)</span>
+          </div>
+          <div class="callout callout-right">
+            <span class="callout-title">CENTRAL PULLEY ASSEMBLY</span>
+            <span class="callout-sub">(CENTERED AXIS)</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="demo-readout">
+      <p class="readout-status" id="activeLabel">HOME</p>
+      <p class="readout-desc" id="activeDesc">Selector pin locked into Home — overview of selectorized floor equipment.</p>
+      <p class="readout-hint">Click any cast-iron plate to physically move the yellow selector pin and wire lanyard to that slot.</p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="../shared/touch-motion.js" defer></script>
+</body>
+</html>

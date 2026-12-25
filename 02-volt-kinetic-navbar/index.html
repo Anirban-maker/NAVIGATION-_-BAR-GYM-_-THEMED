@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volt Kinetic — Cyber-Gym Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="floating-header">
+    <nav class="volt-nav" aria-label="Main Navigation">
+      <!-- Brand -->
+      <a href="#" class="volt-brand">
+        <span class="volt-bolt" aria-hidden="true">⚡</span>
+        <span>VOLT<span class="volt-accent">LAB</span></span>
+      </a>
+
+      <!-- Center Links -->
+      <ul class="volt-links">
+        <li class="has-dropdown">
+          <button class="volt-link dropdown-trigger" id="programsBtn" aria-expanded="false" aria-haspopup="true">
+            Programs
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="volt-dropdown" id="programsMenu" role="menu">
+            <a href="#hiit" role="menuitem">
+              <strong>Cyber HIIT</strong>
+              <span>45-min metabolic conditioning</span>
+            </a>
+            <a href="#strength" role="menuitem">
+              <strong>Exo-Strength</strong>
+              <span>Velocity-based barbell training</span>
+            </a>
+            <a href="#cryo" role="menuitem">
+              <strong>Cryo &amp; Recovery</strong>
+              <span>Infrared sauna + cold plunge</span>
+            </a>
+          </div>
+        </li>
+        <li><a href="#schedule" class="volt-link">Schedule</a></li>
+        <li><a href="#gear" class="volt-link">Tech &amp; Gear</a></li>
+        <li><a href="#pricing" class="volt-link">Passes</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="volt-actions">
+        <a href="#login" class="login-link">Member Login</a>
+        <a href="#join" class="chamfer-btn">Join Grid</a>
+        <button class="volt-hamburger" id="voltHamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Panel -->
+    <div class="volt-mobile-panel" id="voltMobilePanel" aria-hidden="true">
+      <a href="#hiit" class="mobile-item">Cyber HIIT</a>
+      <a href="#strength" class="mobile-item">Exo-Strength</a>
+      <a href="#cryo" class="mobile-item">Cryo &amp; Recovery</a>
+      <a href="#schedule" class="mobile-item">Schedule</a>
+      <a href="#gear" class="mobile-item">Tech &amp; Gear</a>
+      <a href="#pricing" class="mobile-item">Passes</a>
+      <div class="mobile-cta-row">
+        <a href="#login" class="login-link">Member Login</a>
+        <a href="#join" class="chamfer-btn">Join Grid</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="volt-hero">
+    <p class="volt-tag">02 / VOLT KINETIC NAVBAR</p>
+    <h1>HIGH VOLTAGE <span class="volt-highlight">PERFORMANCE</span></h1>
+    <p class="volt-sub">Floating pill-shaped glassmorphic bar with acid-volt accents, chamfered CTA, and interactive dropdown.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

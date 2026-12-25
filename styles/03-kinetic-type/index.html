@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEMPO — Sprint, Power &amp; Interval Studio</title>
+  <meta name="description" content="TEMPO is a high-velocity interval, sprint, and movement studio. Adjust your tempo, train in focused BPM zones, and book your next session.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="TEMPO home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="10" width="20" height="4" fill="currentColor"></rect>
+          <rect x="10" y="2" width="4" height="20" fill="var(--color-accent)"></rect>
+        </svg>
+        <span>TEMPO</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="programs.html">Programs</a>
+        <a class="nav-link" href="visit.html">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-pill header-cta" href="visit.html">Book class</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          data-drawer-toggle
+        >
+          <span class="menu-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+  <nav
+    id="mobile-drawer"
+    class="mobile-drawer"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    data-drawer
+  >
+    <div>
+      <div class="drawer-top">
+        <span class="brand">TEMPO</span>
+        <button class="drawer-close" type="button" aria-label="Close navigation menu" data-drawer-close>&times;</button>
+      </div>
+      <div class="drawer-nav">
+        <a class="drawer-link" href="index.html" aria-current="page">Home <span>01</span></a>
+        <a class="drawer-link" href="programs.html">Programs <span>02</span></a>
+        <a class="drawer-link" href="visit.html">Visit <span>03</span></a>
+      </div>
+    </div>
+    <div class="drawer-meta">
+      <span>Daily 06:00 — 22:00</span>
+      <span>142 Crosby St, New York</span>
+      <a class="btn btn-primary" href="visit.html">Book class</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero-stage" aria-label="TEMPO kinetic stage">
+      <div class="container stage-top-meta">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Live Interval Studio</span>
+        </span>
+        <div class="tick-ruler" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span class="stage-coords">40.7233° N — 06:22</span>
+      </div>
+
+      <div class="container kinetic-words" aria-label="Move faster further">
+        <h1 class="sr-only">TEMPO — Move faster, further.</h1>
+        <p class="kinetic-line kinetic-line--solid" data-kinetic-dir="1" aria-hidden="true">MOVE</p>
+        <p class="kinetic-line kinetic-line--outline kinetic-line--indent" data-kinetic-dir="-1.15" aria-hidden="true">FASTER</p>
+        <p class="kinetic-line kinetic-line--solid kinetic-line--right" data-kinetic-dir="0.85" aria-hidden="true">FURTHER<span class="kinetic-accent">.</span></p>
+      </div>
+
+      <div class="container stage-controls">
+        <div class="bpm-widget">
+          <div class="bpm-header">
+            <label class="bpm-label-group" for="bpm-slider">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Tempo Dial</span>
+            </label>
+            <div class="bpm-readout" aria-live="polite">
+              <span class="bpm-value" data-bpm-value>128</span>
+              <span class="bpm-unit">BPM</span>
+            </div>
+          </div>
+          <input
+            id="bpm-slider"
+            class="bpm-slider"
+            type="range"
+            min="60"
+            max="180"
+            step="1"
+            value="128"
+            data-bpm-slider
+          >
+          <div class="bpm-footer">
+            <span>60</span>
+            <span class="bpm-zone" data-bpm-zone>Threshold</span>
+            <span>180</span>
+          </div>
+        </div>
+
+        <div class="stage-summary">
+          <p>Precision interval sessions built around controlled pacing, sprint mechanics, and active recovery. No distractions—just measured output from warm-up to final block.</p>
+          <div class="stage-cta-row">
+            <a class="btn btn-primary" href="visit.html">Start session</a>
+            <a class="text-link" href="programs.html">View programs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker-strip" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Sprint Intervals</span><span class="ticker-sep"></span>
+          <span>Threshold Output</span><span class="ticker-sep"></span>
+          <span>Power Cycling</span><span class="ticker-sep"></span>
+          <span>Active Recovery</span><span class="ticker-sep"></span>
+          <span>60–180 BPM Zones</span><span class="ticker-sep"></span>
+          <span>Sprint Intervals</span><span class="ticker-sep"></span>
+          <span>Threshold Output</span><span class="ticker-sep"></span>
+          <span>Power Cycling</span><span class="ticker-sep"></span>
+          <span>Active Recovery</span><span class="ticker-sep"></span>
+          <span>60–180 BPM Zones</span><span class="ticker-sep"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="formats-section" aria-labelledby="formats-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Core Formats</span>
+            <h2 id="formats-heading" class="section-title">Three speeds of training</h2>
+          </div>
+          <a class="text-link" href="programs.html">Full index</a>
+        </div>
+
+        <ul class="format-list">
+          <li class="format-item">
+            <a class="format-link" href="programs.html#sprint-lab">
+              <span class="format-index">01</span>
+              <span class="format-content">
+                <span class="format-word">SPRINT</span>
+                <span class="format-desc">Short-burst curved treadmill blocks targeting top-end speed and rapid heart-rate recovery.</span>
+              </span>
+              <span class="format-meta">
+                <span>155–180 BPM</span>
+                <span class="format-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+          <li class="format-item">
+            <a class="format-link" href="programs.html#power-cycle">
+              <span class="format-index">02</span>
+              <span class="format-content">
+                <span class="format-word">POWER</span>
+                <span class="format-desc">Sustained wattage intervals on air bikes and ergs paired with loaded sled drives.</span>
+              </span>
+              <span class="format-meta">
+                <span>130–155 BPM</span>
+                <span class="format-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+          <li class="format-item">
+            <a class="format-link" href="programs.html#reset-flow">
+              <span class="format-index">03</span>
+              <span class="format-content">
+                <span class="format-word">FLOW</span>
+                <span class="format-desc">Guided mobility, nasal breathwork, and joint articulation to restore stride mechanics.</span>
+              </span>
+              <span class="format-meta">
+                <span>60–100 BPM</span>
+                <span class="format-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">TEMPO</a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="programs.html">Programs</a>
+        <a class="footer-link" href="visit.html">Visit</a>
+      </nav>
+      <span class="footer-meta">142 Crosby St &middot; Open 06—22</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

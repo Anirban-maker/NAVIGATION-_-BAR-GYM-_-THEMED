@@ -1,0 +1,256 @@
+/* =========================================================
+   11 | Kettlebell Handle Arch — 3-Layer Tokens
+   Source: design-specs/11-kettlebell-handle-arch.md
+   ========================================================= */
+:root {
+  --prim-canvas: #12161a;
+  --prim-card-bg: #15191c;
+  --prim-card-border: #262b30;
+  --prim-card-highlight: #3f444a;
+  --prim-card-shadow: #0e0e13;
+
+  --prim-title-gold: #e3b886;
+  --prim-title-white: #ffffff;
+
+  --prim-handle-top: #343433;
+  --prim-handle-dark: #0f1113;
+  --prim-band-red: #b23c37;
+  --prim-band-green: #116328;
+
+  --prim-amber: #f8e393;
+  --prim-amber-deep: #e3b13d;
+  --prim-amber-glow: rgba(248, 227, 147, 0.72);
+  --prim-label-light: #d5dae0;
+  --prim-ink-muted: #9aa6b4;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--prim-canvas);
+  color: var(--prim-title-white);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--prim-amber-deep);
+  color: var(--prim-canvas);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid var(--prim-title-white);
+  outline-offset: 2px;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--prim-amber);
+  outline-offset: 3px;
+}
+
+.stage {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.card-shell {
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 2.75rem);
+  border-radius: 26px;
+  background: var(--prim-card-bg);
+  border: 1px solid var(--prim-card-border);
+  box-shadow:
+    inset 0 1px 0 var(--prim-card-highlight),
+    0 24px 60px var(--prim-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.spec-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.spec-num { color: var(--prim-title-gold); }
+.spec-title { color: var(--prim-title-white); }
+
+/* Kettlebell Arch Stage */
+.kb-scene {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  aspect-ratio: 920 / 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kb-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 6 Curved Pill Tactile Bezel Buttons positioned tangent along arch */
+.kb-nav {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+  align-items: center;
+  margin-top: -12%;
+}
+
+.kb-btn {
+  position: relative;
+  min-height: 44px;
+  padding: clamp(8px, 1vw, 11px) 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #27292b 0%, #16181a 60%, #0d0f11 100%);
+  border: 1px solid #35383c;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.72),
+    0 5px 12px rgba(0, 0, 0, 0.65);
+  color: var(--prim-label-light);
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.35vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: color 160ms ease, border-color 160ms ease, text-shadow 160ms ease;
+}
+
+/* Follow the parabolic kettlebell arch */
+.kb-btn:nth-child(1) { transform: translateY(34px) rotate(-18deg); }
+.kb-btn:nth-child(2) { transform: translateY(10px) rotate(-10deg); }
+.kb-btn:nth-child(3) { transform: translateY(-2px) rotate(-3deg); }
+.kb-btn:nth-child(4) { transform: translateY(-2px) rotate(3deg); }
+.kb-btn:nth-child(5) { transform: translateY(10px) rotate(10deg); }
+.kb-btn:nth-child(6) { transform: translateY(34px) rotate(18deg); }
+
+.kb-btn.is-active {
+  color: var(--prim-amber);
+  border-color: rgba(248, 227, 147, 0.42);
+  text-shadow: 0 0 12px var(--prim-amber-glow);
+}
+
+/* Glowing Horizontal Amber LED Slit directly beneath active button */
+.led-slit {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: -10px;
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 180ms var(--ease-out-strong), box-shadow 180ms ease;
+}
+
+.kb-btn.is-active .led-slit {
+  background: var(--prim-amber);
+  box-shadow:
+    0 0 10px var(--prim-amber),
+    0 0 20px rgba(227, 177, 61, 0.85);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kb-btn:hover:not(.is-active) {
+    color: var(--prim-title-white);
+    border-color: #4f5358;
+  }
+}
+
+/* Readout */
+.demo-readout {
+  max-width: 58ch;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.readout-status {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--prim-amber);
+}
+
+.readout-desc { color: var(--prim-title-white); font-size: 1rem; }
+.readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
+
+@media (max-width: 720px) {
+  .kb-scene {
+    aspect-ratio: auto;
+    padding: 16px 0;
+  }
+
+  .kb-arch-svg {
+    display: none;
+  }
+
+  .kb-nav {
+    width: 100%;
+    margin-top: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+
+  .kb-btn {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-btn,
+  .led-slit {
+    transition-duration: 0.01ms !important;
+  }
+}

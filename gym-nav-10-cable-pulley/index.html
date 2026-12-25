@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Cable Pulley Track — Navigation Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../shared/touch-motion.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="stage">
+    <header class="card-shell">
+      <div class="spec-heading" aria-hidden="true">
+        <span class="spec-num">10.</span>
+        <span class="spec-title">CABLE PULLEY TRACK</span>
+      </div>
+
+      <!-- Brushed Dark Steel Mounting Track -->
+      <div class="track-plate" id="trackPlate">
+        <span class="plate-bolt b-tl" aria-hidden="true"></span>
+        <span class="plate-bolt b-tr" aria-hidden="true"></span>
+        <span class="plate-bolt b-bl" aria-hidden="true"></span>
+        <span class="plate-bolt b-br" aria-hidden="true"></span>
+
+        <!-- Upper & Lower Braided Steel Gym Cables -->
+        <div class="steel-cable cable-top" aria-hidden="true"></div>
+        <div class="steel-cable cable-bot" aria-hidden="true"></div>
+
+        <!-- Left 5-Spoke Aluminum Pulley Wheel -->
+        <svg class="pulley-wheel wheel-left" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="pGradL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f4f6f5" />
+              <stop offset="50%" stop-color="#9ca1a5" />
+              <stop offset="100%" stop-color="#4e5256" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="url(#pGradL)" stroke="#232629" stroke-width="2" />
+          <circle cx="60" cy="60" r="46" fill="#181a1d" />
+          <circle cx="60" cy="60" r="42" fill="url(#pGradL)" />
+          <!-- 5 machined spokes cutouts -->
+          <g fill="#16181a">
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(0 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(72 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(144 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(216 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(288 60 60)" />
+          </g>
+          <circle cx="60" cy="60" r="18" fill="url(#pGradL)" stroke="#25282c" stroke-width="2" />
+          <circle cx="60" cy="60" r="8" fill="#5e6266" stroke="#181a1d" stroke-width="2" />
+        </svg>
+
+        <!-- 6 Suspended Plus/Cross-Shaped Metal Dog-Tag Charms (Pure text, zero icons) -->
+        <nav class="tags-row" id="tagsRow" aria-label="Primary gym navigation">
+          <a href="#home" class="tag-item is-active" aria-current="page" data-label="HOME" data-desc="Cable tower station — carabiner clipped to Home attachment.">
+            <span class="shackle-clip" aria-hidden="true"></span>
+            <span class="tag-body">
+              <span class="tag-hole-top" aria-hidden="true"></span>
+              <span class="tag-bar"><span class="tag-text">HOME</span></span>
+              <span class="tag-hole-bot" aria-hidden="true"></span>
+            </span>
+          </a>
+
+          <a href="#programs" class="tag-item" data-label="PROGRAMS" data-desc="Push-pull-legs cable programming, core rotations, and upper-body blocks.">
+            <span class="shackle-clip" aria-hidden="true"></span>
+            <span class="tag-body">
+              <span class="tag-hole-top" aria-hidden="true"></span>
+              <span class="tag-bar"><span class="tag-text">PROGRAMS</span></span>
+              <span class="tag-hole-bot" aria-hidden="true"></span>
+            </span>
+          </a>
+
+          <a href="#trainers" class="tag-item" data-label="TRAINERS" data-desc="Coached cable biomechanics and functional strength sessions.">
+            <span class="shackle-clip" aria-hidden="true"></span>
+            <span class="tag-body">
+              <span class="tag-hole-top" aria-hidden="true"></span>
+              <span class="tag-bar"><span class="tag-text">TRAINERS</span></span>
+              <span class="tag-hole-bot" aria-hidden="true"></span>
+            </span>
+          </a>
+
+          <a href="#plans" class="tag-item" data-label="PLANS" data-desc="Flexible monthly memberships and small-group tower passes.">
+            <span class="shackle-clip" aria-hidden="true"></span>
+            <span class="tag-body">
+              <span class="tag-hole-top" aria-hidden="true"></span>
+              <span class="tag-bar"><span class="tag-text">PLANS</span></span>
+              <span class="tag-hole-bot" aria-hidden="true"></span>
+            </span>
+          </a>
+
+          <a href="#gallery" class="tag-item" data-label="GALLERY" data-desc="Dual adjustable pulleys, machined aluminum wheels, and attachments.">
+            <span class="shackle-clip" aria-hidden="true"></span>
+            <span class="tag-body">
+              <span class="tag-hole-top" aria-hidden="true"></span>
+              <span class="tag-bar"><span class="tag-text">GALLERY</span></span>
+              <span class="tag-hole-bot" aria-hidden="true"></span>
+            </span>
+          </a>
+
+          <a href="#contact" class="tag-item" data-label="CONTACT" data-desc="Gym desk hours, phone line, and complimentary walkthroughs.">
+            <span class="shackle-clip" aria-hidden="true"></span>
+            <span class="tag-body">
+              <span class="tag-hole-top" aria-hidden="true"></span>
+              <span class="tag-bar"><span class="tag-text">CONTACT</span></span>
+              <span class="tag-hole-bot" aria-hidden="true"></span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Right 5-Spoke Aluminum Pulley Wheel -->
+        <svg class="pulley-wheel wheel-right" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="pGradR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f4f6f5" />
+              <stop offset="50%" stop-color="#9ca1a5" />
+              <stop offset="100%" stop-color="#4e5256" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="url(#pGradR)" stroke="#232629" stroke-width="2" />
+          <circle cx="60" cy="60" r="46" fill="#181a1d" />
+          <circle cx="60" cy="60" r="42" fill="url(#pGradR)" />
+          <g fill="#16181a">
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(0 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(72 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(144 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(216 60 60)" />
+            <ellipse cx="60" cy="34" rx="10" ry="12" transform="rotate(288 60 60)" />
+          </g>
+          <circle cx="60" cy="60" r="18" fill="url(#pGradR)" stroke="#25282c" stroke-width="2" />
+          <circle cx="60" cy="60" r="8" fill="#5e6266" stroke="#181a1d" stroke-width="2" />
+        </svg>
+
+        <!-- Moving Teardrop Spring-Gate Carabiner Clip hanging beneath active gold tag -->
+        <svg class="carabiner-clip" id="carabinerClip" viewBox="0 0 46 84" fill="none" aria-hidden="true">
+          <path d="M23 6 C14 6 10 22 7 44 C3 68 12 78 24 78 C36 78 41 68 38 46 C36 28 32 6 23 6 Z" stroke="#cfd4d8" stroke-width="7" stroke-linecap="round" />
+          <path d="M23 6 C14 6 10 22 7 44 C3 68 12 78 24 78 C36 78 41 68 38 46 C36 28 32 6 23 6 Z" stroke="#5b6065" stroke-width="1.5" />
+          <line x1="34" y1="26" x2="38" y2="54" stroke="#858a90" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+    </header>
+
+    <main id="main-content" class="demo-readout">
+      <p class="readout-status" id="activeLabel">HOME</p>
+      <p class="readout-desc" id="activeDesc">Cable tower station — carabiner clipped to Home attachment.</p>
+      <p class="readout-hint">Click any metal dog-tag charm to turn it anodized gold and unclip/move the teardrop carabiner.</p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="../shared/touch-motion.js" defer></script>
+</body>
+</html>

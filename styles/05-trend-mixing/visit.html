@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit &amp; Reserve — Form &amp; Force</title>
+  <meta name="description" content="Hours, transparent rates, studio floor plan, and instant trial booking for Form & Force.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-cell" href="index.html" aria-label="Form and Force home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-wordmark">Form <span class="brand-amp">&amp;</span> Force</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="programs.html">Programs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="visit.html" aria-current="page">Visit</a>
+          </li>
+        </ul>
+      </nav>
+
+      <a class="header-cta" href="visit.html" aria-current="page">Book trial</a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        data-drawer-toggle
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <span>Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true">
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="drawer-backdrop" data-drawer-backdrop></div>
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <span class="drawer-label">Navigation</span>
+        <button class="drawer-close" type="button" data-drawer-close aria-label="Close navigation menu">Close</button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile primary">
+        <a class="drawer-link" href="index.html">
+          <span>Home</span>
+          <span aria-hidden="true">01</span>
+        </a>
+        <a class="drawer-link" href="programs.html">
+          <span>Programs</span>
+          <span aria-hidden="true">02</span>
+        </a>
+        <a class="drawer-link" href="visit.html" aria-current="page">
+          <span>Visit</span>
+          <span aria-hidden="true">03</span>
+        </a>
+      </nav>
+      <a class="drawer-cta" href="visit.html">Book trial — $28</a>
+      <div class="drawer-meta">
+        412 Mercer St, Suite B<br>
+        Open daily 06:00—22:00<br>
+        hello@formandforce.club
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="page-shell">
+    <section class="masthead" aria-label="Visit and access header">
+      <div>
+        <span class="mono-label"><span class="eyebrow-dot" aria-hidden="true"></span>Access / 412 Mercer St</span>
+        <h1 class="masthead-title">Reserve &amp; <em>access.</em></h1>
+      </div>
+      <p class="masthead-lead">
+        Drop in for a single session, test a coached block, or book a floor walkthrough. You get a confirmation code immediately on submit.
+      </p>
+    </section>
+
+    <section class="visit-grid" aria-label="Studio information and reservation form">
+      <!-- Left Cell: Editorial Welcome + Mono Hours/Rates + Minimal Floor Mark -->
+      <div class="visit-info">
+        <div class="visit-quote-cell">
+          <blockquote class="visit-quote">
+            “Come lift in a room built for focus. No sales tour, no contract lock-in—just clear coaching and calibrated steel.”
+            <cite class="visit-quote-cite">— Head Coach, Form &amp; Force</cite>
+          </blockquote>
+        </div>
+
+        <div class="info-matrix">
+          <div class="matrix-block">
+            <h2 class="matrix-title">Hours</h2>
+            <dl class="matrix-list">
+              <div class="matrix-row">
+                <dt class="matrix-key">Mon – Fri</dt>
+                <dd class="matrix-val">06:00—22:00</dd>
+              </div>
+              <div class="matrix-row">
+                <dt class="matrix-key">Saturday</dt>
+                <dd class="matrix-val">07:00—20:00</dd>
+              </div>
+              <div class="matrix-row">
+                <dt class="matrix-key">Sunday</dt>
+                <dd class="matrix-val">08:00—19:00</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="matrix-block">
+            <h2 class="matrix-title">Rates</h2>
+            <dl class="matrix-list">
+              <div class="matrix-row">
+                <dt class="matrix-key">First Trial</dt>
+                <dd class="matrix-val">$28</dd>
+              </div>
+              <div class="matrix-row">
+                <dt class="matrix-key">Day Drop-In</dt>
+                <dd class="matrix-val">$32</dd>
+              </div>
+              <div class="matrix-row">
+                <dt class="matrix-key">Monthly Open</dt>
+                <dd class="matrix-val">$155</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="floor-plan-cell">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span class="mono-label">Studio Floor Mark</span>
+            <span class="mono-label mono-muted">6,400 SQ FT</span>
+          </div>
+
+          <div class="floor-svg-wrap">
+            <svg class="floor-svg" viewBox="0 0 420 190" role="img" aria-label="Minimal architectural floor plan showing 14 lifting platforms, 25 meter turf lane, mobility bay, and entry">
+              <!-- Outer shell -->
+              <rect x="6" y="6" width="408" height="178" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <!-- 14 Platforms grid -->
+              <rect x="18" y="18" width="210" height="92" fill="none" stroke="currentColor" stroke-width="1"/>
+              <line x1="88" y1="18" x2="88" y2="110" stroke="currentColor" stroke-width="1"/>
+              <line x1="158" y1="18" x2="158" y2="110" stroke="currentColor" stroke-width="1"/>
+              <line x1="18" y1="64" x2="228" y2="64" stroke="currentColor" stroke-width="1"/>
+              <text x="28" y="45" class="floor-svg-text">RACKS 01–07</text>
+              <text x="28" y="91" class="floor-svg-text">RACKS 08–14</text>
+
+              <!-- Mobility bay -->
+              <rect x="242" y="18" width="160" height="92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="256" y="60" class="floor-svg-text">MOBILITY BAY</text>
+              <text x="256" y="78" class="floor-svg-text" opacity="0.7">RINGS / MATS</text>
+
+              <!-- 25m Turf lane (vermilion accent) -->
+              <rect class="floor-svg-accent" x="18" y="124" width="320" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <line class="floor-svg-accent" x1="98" y1="124" x2="98" y2="170" stroke="currentColor" stroke-width="0.75"/>
+              <line class="floor-svg-accent" x1="178" y1="124" x2="178" y2="170" stroke="currentColor" stroke-width="0.75"/>
+              <line class="floor-svg-accent" x1="258" y1="124" x2="258" y2="170" stroke="currentColor" stroke-width="0.75"/>
+              <text class="floor-svg-accent floor-svg-text" x="28" y="151">25M TURF LANE / SLED RUN</text>
+
+              <!-- Desk / Entry -->
+              <rect x="352" y="124" width="50" height="46" fill="none" stroke="currentColor" stroke-width="1"/>
+              <text x="359" y="151" class="floor-svg-text">ENTRY</text>
+            </svg>
+          </div>
+
+          <p class="address-line">
+            412 Mercer St, Suite B — Freight entrance off Spring Alley.<br>
+            Subway: 3 min from Spring St station. Bike racks inside courtyard.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Cell: Sharp-Edged Zero-Radius Booking Form -->
+      <div class="visit-form-cell">
+        <div>
+          <span class="mono-label mono-muted">Instant Trial Request</span>
+          <h2 class="form-heading">Reserve your session.</h2>
+        </div>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="full-name">Full name</label>
+            <input
+              class="field-input"
+              id="full-name"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              placeholder="Jordan Patel"
+              aria-describedby="full-name-error"
+              required
+            >
+            <span class="field-error" id="full-name-error" role="alert"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="email">Email address</label>
+            <input
+              class="field-input"
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="jordan@example.com"
+              aria-describedby="email-error"
+              required
+            >
+            <span class="field-error" id="email-error" role="alert"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="program">Discipline</label>
+              <select class="field-select" id="program" name="program" aria-describedby="program-error" required>
+                <option value="">Select track</option>
+                <option value="strength">01 — Strength</option>
+                <option value="engine">02 — Engine</option>
+                <option value="mobility">03 — Mobility</option>
+              </select>
+              <span class="field-error" id="program-error" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="time-slot">Window</label>
+              <select class="field-select" id="time-slot" name="timeSlot" aria-describedby="time-slot-error" required>
+                <option value="">Select time</option>
+                <option value="morning">Morning (06:30–10:00)</option>
+                <option value="midday">Midday (12:00–14:00)</option>
+                <option value="evening">Evening (17:30–20:00)</option>
+              </select>
+              <span class="field-error" id="time-slot-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="notes">Training notes <span class="mono-muted" style="font-weight: 400;">(optional)</span></label>
+            <textarea
+              class="field-textarea"
+              id="notes"
+              name="notes"
+              placeholder="Past lifting experience, injuries, or equipment preferences."
+            ></textarea>
+          </div>
+
+          <button class="btn btn-primary form-submit" type="submit">
+            <span>Confirm trial request</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+
+          <p class="form-note">Payment ($28) is collected at the front desk on arrival. No card required online.</p>
+        </form>
+
+        <!-- Instant Mono Receipt Confirmation -->
+        <div class="receipt-panel" id="booking-receipt" tabindex="-1" aria-live="polite" hidden>
+          <div class="receipt-head">
+            <span>Receipt / Trial Hold</span>
+            <span class="receipt-status">Confirmed</span>
+          </div>
+          <h3 class="receipt-title">Your platform is reserved.</h3>
+          <dl class="receipt-grid">
+            <dt class="receipt-key">Ref Code</dt>
+            <dd class="receipt-val" id="receipt-ref">FF-0000</dd>
+            <dt class="receipt-key">Member</dt>
+            <dd class="receipt-val" id="receipt-name"></dd>
+            <dt class="receipt-key">Email</dt>
+            <dd class="receipt-val" id="receipt-email"></dd>
+            <dt class="receipt-key">Track</dt>
+            <dd class="receipt-val" id="receipt-program"></dd>
+            <dt class="receipt-key">Window</dt>
+            <dd class="receipt-val" id="receipt-slot"></dd>
+            <dt class="receipt-key">Notes</dt>
+            <dd class="receipt-val" id="receipt-notes"></dd>
+          </dl>
+          <p class="mono-label" style="opacity: 0.85;">Arrive 10 minutes early for check-in at 412 Mercer St, Suite B.</p>
+          <button class="receipt-reset" id="receipt-reset" type="button">Submit another request</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-cell">
+        <div class="footer-brand">Form <span class="brand-amp">&amp;</span> Force</div>
+        <p class="footer-tagline">
+          Barbell training, conditioning lanes, and coached mobility in a calm architectural warehouse.
+        </p>
+      </div>
+
+      <div class="footer-cell">
+        <h2 class="footer-heading">Routes</h2>
+        <nav class="footer-links" aria-label="Footer">
+          <a class="footer-link" href="index.html">Home</a>
+          <a class="footer-link" href="programs.html">Programs</a>
+          <a class="footer-link" href="visit.html" aria-current="page">Visit &amp; Reserve</a>
+        </nav>
+      </div>
+
+      <div class="footer-cell">
+        <h2 class="footer-heading">Location &amp; Hours</h2>
+        <p class="mono-label" style="line-height: 1.8;">
+          412 Mercer St, Suite B<br>
+          Mon–Fri: 06:00—22:00<br>
+          Sat–Sun: 07:00—20:00<br>
+          hello@formandforce.club
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Form &amp; Force Athletic Club</span>
+      <span>No contract lock-in &middot; Drop-in friendly</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

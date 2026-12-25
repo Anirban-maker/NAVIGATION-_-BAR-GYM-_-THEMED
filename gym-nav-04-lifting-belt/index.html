@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04. Lifting Belt &amp; Lever Buckle — Navigation Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../shared/touch-motion.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="stage">
+    <header class="card-shell">
+      <div class="spec-heading" aria-hidden="true">
+        <span class="spec-num">04.</span>
+        <span class="spec-title">LIFTING BELT &amp; LEVER BUCKLE</span>
+      </div>
+
+      <div class="belt-wrap">
+        <!-- Rear dark concave leather ring behind front strap -->
+        <div class="belt-back" aria-hidden="true"></div>
+
+        <!-- Front Thick Full-Grain Leather Belt Strap -->
+        <div class="belt-front">
+          <!-- Far-left sizing holes -->
+          <div class="belt-holes" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+
+          <nav class="belt-nav" aria-label="Primary gym navigation">
+            <!-- Brushed Satin-Steel Lever Buckle containing engraved HOME -->
+            <a href="#home" class="buckle-link is-active" aria-current="page" data-label="HOME" data-desc="Powerlifting floor HQ — lever locked, check today's heavy singles.">
+              <span class="buckle-fork" aria-hidden="true"></span>
+              <span class="buckle-plate">
+                <span class="buckle-content">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2.5 11.4a.8.8 0 0 0 .52 1.4H5v7.4c0 .44.36.8.8.8H10v-5.5h4V21h4.2c.44 0 .8-.36.8-.8v-7.4h1.98a.8.8 0 0 0 .52-1.4L12 3Z" /></svg>
+                  <span>HOME</span>
+                </span>
+                <span class="buckle-arm" aria-hidden="true"><i class="arm-recess"></i></span>
+              </span>
+            </a>
+
+            <!-- 5 Metallic Brass/Gold Foil Stamped Items along Right Leather Curve -->
+            <div class="belt-stamps">
+              <a href="#programs" class="stamp-link" data-label="PROGRAMS" data-desc="12-week squat, bench, and deadlift peaking blocks.">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2M14 18h2" /></svg>
+                <span>PROGRAMS</span>
+              </a>
+              <a href="#trainers" class="stamp-link" data-label="TRAINERS" data-desc="IPF and strongman coaches for technical lift reviews.">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.4 2.9-5.8 6.5-5.8s6.5 2.4 6.5 5.8H2.5Z" /><circle cx="16.5" cy="9.5" r="2.6" opacity="0.88" /><path d="M14.8 14.3c3 0 6.2 1.8 6.7 5.2h-4.6c-.2-2-.9-3.9-2.1-5.2Z" opacity="0.88" /></svg>
+                <span>TRAINERS</span>
+              </a>
+              <a href="#plans" class="stamp-link" data-label="PLANS" data-desc="24/7 barbell club memberships and locker rentals.">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h4" /></svg>
+                <span>PLANS</span>
+              </a>
+              <a href="#gallery" class="stamp-link" data-label="GALLERY" data-desc="Meet day photography, PR chalk clouds, and custom racks.">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="13" rx="2" /><path d="M7 6V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3" /><path d="m4 16 4-4 3 3 2-2 3 3" /></svg>
+                <span>GALLERY</span>
+              </a>
+              <a href="#contact" class="stamp-link" data-label="CONTACT" data-desc="Drop-in lifting passes, gym hours, and front desk line.">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+                <span>CONTACT</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="demo-readout">
+      <p class="readout-status" id="activeLabel">HOME</p>
+      <p class="readout-desc" id="activeDesc">Powerlifting floor HQ — lever locked, check today's heavy singles.</p>
+      <p class="readout-hint">Engraved brushed-steel lever buckle anchors HOME; gold-foil stamps curve across double-stitched full-grain leather.</p>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="../shared/touch-motion.js" defer></script>
+</body>
+</html>

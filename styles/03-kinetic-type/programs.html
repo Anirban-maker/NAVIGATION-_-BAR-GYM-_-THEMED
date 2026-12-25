@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs — TEMPO</title>
+  <meta name="description" content="Explore TEMPO interval, power, engine, and recovery classes indexed by intensity, duration, and target BPM zone.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="TEMPO home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="10" width="20" height="4" fill="currentColor"></rect>
+          <rect x="10" y="2" width="4" height="20" fill="var(--color-accent)"></rect>
+        </svg>
+        <span>TEMPO</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="programs.html" aria-current="page">Programs</a>
+        <a class="nav-link" href="visit.html">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-pill header-cta" href="visit.html">Book class</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          data-drawer-toggle
+        >
+          <span class="menu-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+  <nav
+    id="mobile-drawer"
+    class="mobile-drawer"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    data-drawer
+  >
+    <div>
+      <div class="drawer-top">
+        <span class="brand">TEMPO</span>
+        <button class="drawer-close" type="button" aria-label="Close navigation menu" data-drawer-close>&times;</button>
+      </div>
+      <div class="drawer-nav">
+        <a class="drawer-link" href="index.html">Home <span>01</span></a>
+        <a class="drawer-link" href="programs.html" aria-current="page">Programs <span>02</span></a>
+        <a class="drawer-link" href="visit.html">Visit <span>03</span></a>
+      </div>
+    </div>
+    <div class="drawer-meta">
+      <span>Daily 06:00 — 22:00</span>
+      <span>142 Crosby St, New York</span>
+      <a class="btn btn-primary" href="visit.html">Book class</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="programs-hero">
+      <div class="container">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Kinetic Index</span>
+        </span>
+        <h1 class="outline-fill-wrap" data-outline-fill>
+          <span class="outline-fill-base">BUILT FOR<br>OUTPUT<span class="kinetic-accent">.</span></span>
+          <span class="outline-fill-overlay" aria-hidden="true">BUILT FOR<br>OUTPUT<span class="kinetic-accent">.</span></span>
+        </h1>
+        <p class="programs-lead">Every class runs on a fixed clock with live heart-rate zones. Select a row below to inspect duration, intensity, and target BPM before booking.</p>
+      </div>
+    </section>
+
+    <section class="accordion-section" aria-label="Program index">
+      <div class="container">
+        <div class="accordion-item">
+          <h2>
+            <button
+              class="accordion-trigger"
+              type="button"
+              aria-expanded="true"
+              aria-controls="panel-sprint-lab"
+              data-accordion-trigger
+              data-program-slug="sprint-lab"
+            >
+              <span class="accordion-num">01</span>
+              <span class="accordion-title">SPRINT LAB</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div id="panel-sprint-lab" class="accordion-panel is-open" aria-hidden="false">
+            <div class="accordion-panel-inner">
+              <div class="accordion-body">
+                <div>
+                  <p class="accordion-desc">Short, high-velocity efforts on non-motorized curved treadmills focused on turnover, posture, and repeatable recovery between 30-second bursts.</p>
+                  <div class="spec-grid">
+                    <div class="spec-cell">
+                      <span class="spec-label">Intensity</span>
+                      <span class="spec-value">Peak</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">Duration</span>
+                      <span class="spec-value">40 min</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">BPM Zone</span>
+                      <span class="spec-value">155–180</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-action">
+                  <a class="btn btn-primary" href="visit.html?program=sprint-lab">Book Sprint Lab</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2>
+            <button
+              class="accordion-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="panel-power-cycle"
+              data-accordion-trigger
+              data-program-slug="power-cycle"
+            >
+              <span class="accordion-num">02</span>
+              <span class="accordion-title">POWER CYCLE</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div id="panel-power-cycle" class="accordion-panel" aria-hidden="true">
+            <div class="accordion-panel-inner">
+              <div class="accordion-body">
+                <div>
+                  <p class="accordion-desc">Sustained threshold blocks alternating between air-bike wattage targets, rowing splits, and heavy turf sled pushes for total lower-body drive.</p>
+                  <div class="spec-grid">
+                    <div class="spec-cell">
+                      <span class="spec-label">Intensity</span>
+                      <span class="spec-value">High</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">Duration</span>
+                      <span class="spec-value">45 min</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">BPM Zone</span>
+                      <span class="spec-value">135–160</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-action">
+                  <a class="btn btn-primary" href="visit.html?program=power-cycle">Book Power Cycle</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2>
+            <button
+              class="accordion-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="panel-engine-45"
+              data-accordion-trigger
+              data-program-slug="engine-45"
+            >
+              <span class="accordion-num">03</span>
+              <span class="accordion-title">ENGINE 45</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div id="panel-engine-45" class="accordion-panel" aria-hidden="true">
+            <div class="accordion-panel-inner">
+              <div class="accordion-body">
+                <div>
+                  <p class="accordion-desc">Continuous aerobic pacing built on long 6-minute erg and kettlebell intervals. Designed to raise your baseline output without redlining.</p>
+                  <div class="spec-grid">
+                    <div class="spec-cell">
+                      <span class="spec-label">Intensity</span>
+                      <span class="spec-value">Steady</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">Duration</span>
+                      <span class="spec-value">45 min</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">BPM Zone</span>
+                      <span class="spec-value">120–145</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-action">
+                  <a class="btn btn-primary" href="visit.html?program=engine-45">Book Engine 45</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2>
+            <button
+              class="accordion-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="panel-reset-flow"
+              data-accordion-trigger
+              data-program-slug="reset-flow"
+            >
+              <span class="accordion-num">04</span>
+              <span class="accordion-title">RESET FLOW</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div id="panel-reset-flow" class="accordion-panel" aria-hidden="true">
+            <div class="accordion-panel-inner">
+              <div class="accordion-body">
+                <div>
+                  <p class="accordion-desc">Low-tempo active recovery pairing hip and thoracic mobility, isometric end-range holds, and paced nasal breathing to down-regulate after hard days.</p>
+                  <div class="spec-grid">
+                    <div class="spec-cell">
+                      <span class="spec-label">Intensity</span>
+                      <span class="spec-value">Recovery</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">Duration</span>
+                      <span class="spec-value">35 min</span>
+                    </div>
+                    <div class="spec-cell">
+                      <span class="spec-label">BPM Zone</span>
+                      <span class="spec-value">60–100</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-action">
+                  <a class="btn btn-primary" href="visit.html?program=reset-flow">Book Reset Flow</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-cta">
+      <div class="container band-cta-inner">
+        <h2>Ready to hit your zone?</h2>
+        <a class="btn btn-primary" href="visit.html">Reserve a spot</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">TEMPO</a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="programs.html">Programs</a>
+        <a class="footer-link" href="visit.html">Visit</a>
+      </nav>
+      <span class="footer-meta">142 Crosby St &middot; Open 06—22</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

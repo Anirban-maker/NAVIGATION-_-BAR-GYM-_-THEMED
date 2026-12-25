@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crimson Core — Cyber-Gym HUD Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hud-header">
+    <nav class="hud-nav" aria-label="Main Navigation">
+      <!-- Left Links -->
+      <ul class="hud-links left">
+        <li><a href="#combat" class="hud-link active">Combat</a></li>
+        <li><a href="#strength" class="hud-link">Strength</a></li>
+        <li><a href="#recovery" class="hud-link">Recovery</a></li>
+      </ul>
+
+      <!-- Centered Brand -->
+      <a href="#" class="hud-brand">
+        <span class="hud-diamond" aria-hidden="true"></span>
+        <span>CRIMSON<span class="hud-accent">CORE</span></span>
+      </a>
+
+      <!-- Right Links & CTA -->
+      <div class="hud-right">
+        <ul class="hud-links right">
+          <li><a href="#coaches" class="hud-link">Coaches</a></li>
+          <li><a href="#labs" class="hud-link">Labs</a></li>
+        </ul>
+        <a href="#access" class="hud-cta">Get Access</a>
+        <button class="hud-toggle" id="hudToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="hud-drawer" id="hudDrawer" aria-hidden="true">
+      <a href="#combat" class="hud-drawer-link active">Combat</a>
+      <a href="#strength" class="hud-drawer-link">Strength</a>
+      <a href="#recovery" class="hud-drawer-link">Recovery</a>
+      <a href="#coaches" class="hud-drawer-link">Coaches</a>
+      <a href="#labs" class="hud-drawer-link">Labs</a>
+      <a href="#access" class="hud-cta full">Get Access</a>
+    </div>
+  </header>
+
+  <main class="hud-hero">
+    <p class="hud-eyebrow">03 / CRIMSON CORE HUD NAVBAR</p>
+    <h1>UNLEASH <span class="hud-glow">RAW POWER</span></h1>
+    <p class="hud-desc">Centered-emblem HUD navigation with cyber-crimson &amp; ultraviolet glassmorphism and glowing active indicators.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

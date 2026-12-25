@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit — TEMPO</title>
+  <meta name="description" content="Studio hours, location coordinates, pass rates, and instant class check-in booking for TEMPO.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="TEMPO home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="10" width="20" height="4" fill="currentColor"></rect>
+          <rect x="10" y="2" width="4" height="20" fill="var(--color-accent)"></rect>
+        </svg>
+        <span>TEMPO</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="programs.html">Programs</a>
+        <a class="nav-link" href="visit.html" aria-current="page">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-pill header-cta" href="visit.html">Book class</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          data-drawer-toggle
+        >
+          <span class="menu-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" data-drawer-backdrop></div>
+  <nav
+    id="mobile-drawer"
+    class="mobile-drawer"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    data-drawer
+  >
+    <div>
+      <div class="drawer-top">
+        <span class="brand">TEMPO</span>
+        <button class="drawer-close" type="button" aria-label="Close navigation menu" data-drawer-close>&times;</button>
+      </div>
+      <div class="drawer-nav">
+        <a class="drawer-link" href="index.html">Home <span>01</span></a>
+        <a class="drawer-link" href="programs.html">Programs <span>02</span></a>
+        <a class="drawer-link" href="visit.html" aria-current="page">Visit <span>03</span></a>
+      </div>
+    </div>
+    <div class="drawer-meta">
+      <span>Daily 06:00 — 22:00</span>
+      <span>142 Crosby St, New York</span>
+      <a class="btn btn-primary" href="visit.html">Book class</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="visit-hero">
+      <div class="container">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Studio Check-In</span>
+        </span>
+        <h1 class="visit-title">SHOW <span class="visit-title-outline">UP</span><span class="kinetic-accent">.</span></h1>
+      </div>
+    </section>
+
+    <section class="visit-section" aria-label="Studio hours, rates, and booking">
+      <div class="container visit-grid">
+        <div class="hours-block">
+          <div>
+            <span class="eyebrow">Daily Hours</span>
+            <p class="oversized-hours">06<span>—</span>22</p>
+          </div>
+
+          <dl class="info-list">
+            <div class="info-row">
+              <dt>Address</dt>
+              <dd>142 Crosby St, Floor 2, NY</dd>
+            </div>
+            <div class="info-row">
+              <dt>Coordinates</dt>
+              <dd>40.7233° N, 74.0030° W</dd>
+            </div>
+            <div class="info-row">
+              <dt>Weekdays</dt>
+              <dd>06:00 — 22:00</dd>
+            </div>
+            <div class="info-row">
+              <dt>Weekends</dt>
+              <dd>07:30 — 19:00</dd>
+            </div>
+            <div class="info-row">
+              <dt>First Visit</dt>
+              <dd>Arrive 10 min early</dd>
+            </div>
+          </dl>
+
+          <div class="rates-grid" aria-label="Pass rates">
+            <div class="rate-card">
+              <span class="rate-name">Drop-In</span>
+              <span class="rate-price">$28</span>
+              <span class="rate-note">Single class</span>
+            </div>
+            <div class="rate-card">
+              <span class="rate-name">5-Pack</span>
+              <span class="rate-price">$125</span>
+              <span class="rate-note">Valid 60 days</span>
+            </div>
+            <div class="rate-card">
+              <span class="rate-name">Unlimited</span>
+              <span class="rate-price">$195</span>
+              <span class="rate-note">Per month</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <h2>Reserve a session</h2>
+          <p class="booking-sub">No card required to hold your first check-in slot. Confirmation appears instantly below.</p>
+
+          <form data-booking-form novalidate>
+            <div class="field-group">
+              <label class="field-label" for="booking-name">Full Name</label>
+              <input
+                id="booking-name"
+                class="field-input"
+                type="text"
+                name="name"
+                autocomplete="name"
+                placeholder="Jordan Ellis"
+                aria-describedby="error-name"
+                required
+              >
+              <span class="field-error" id="error-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="booking-email">Email</label>
+              <input
+                id="booking-email"
+                class="field-input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="jordan@example.com"
+                aria-describedby="error-email"
+                required
+              >
+              <span class="field-error" id="error-email" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="booking-program">Program</label>
+              <select id="booking-program" class="field-input" name="program">
+                <option value="sprint-lab">01 — Sprint Lab (155–180 BPM)</option>
+                <option value="power-cycle">02 — Power Cycle (135–160 BPM)</option>
+                <option value="engine-45">03 — Engine 45 (120–145 BPM)</option>
+                <option value="reset-flow">04 — Reset Flow (60–100 BPM)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="booking-slot">Time Slot</label>
+              <select id="booking-slot" class="field-input" name="slot">
+                <option value="06:30">06:30 — Early Block</option>
+                <option value="12:15">12:15 — Midday Session</option>
+                <option value="18:00">18:00 — Evening Peak</option>
+                <option value="20:00">20:00 — Late Tempo</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary form-submit" type="submit">Confirm check-in</button>
+          </form>
+
+          <div class="confirmation-box" data-confirmation aria-live="polite" hidden>
+            <p class="confirmation-title">Spot Locked</p>
+            <p class="confirmation-detail" data-confirm-detail></p>
+            <span class="confirmation-ref" data-confirm-ref></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html">TEMPO</a>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="programs.html">Programs</a>
+        <a class="footer-link" href="visit.html">Visit</a>
+      </nav>
+      <span class="footer-meta">142 Crosby St &middot; Open 06—22</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

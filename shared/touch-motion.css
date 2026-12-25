@@ -1,0 +1,120 @@
+/* =========================================================
+   Shared Tactile Touch Animation System
+   Compositor-only (transform, opacity), zero layout shift,
+   safe with existing rotate()/perspective() transforms via CSS `scale`
+   ========================================================= */
+
+:where(
+  .nav-item, .side-jack, .ctrl-btn,
+  .chalk-block,
+  .mem-btn, .side-key, .start-btn,
+  .buckle-link, .stamp-link,
+  .plate-btn,
+  .sleeve-item,
+  .rim-item,
+  .rig-item,
+  .locker-key, .padlock-wrap,
+  .tag-item,
+  .kb-btn,
+  .ekg-link,
+  .card,
+  .kl-link, .kl-cta, .kl-search-trigger, .kl-menu-btn,
+  .va-tab, .va-location-btn, .va-reserve-btn, .va-menu-btn,
+  .fd-mode-btn, .fd-link, .fd-timer-btn, .fd-cta, .fd-dock-item
+) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+/* Native touch press state toggled instantly on pointerdown (uses CSS `scale`, preserving transform) */
+.is-touch-pressed {
+  scale: 0.945 !important;
+  transition: scale 95ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+/* Mechanical deeper press for recessed keys (03 Treadmill, 09 Locker) */
+.is-touch-pressed-deep {
+  scale: 0.955 !important;
+  translate: 0 2.5px !important;
+  transition: scale 85ms cubic-bezier(0.23, 1, 0.32, 1), translate 85ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+/* Fixed-position overlay layer so overflow:hidden parents never clip chalk puffs or spark bursts */
+.touch-fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Expanding radial touch ring / pulse */
+.touch-ripple {
+  position: fixed;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  margin-left: -34px;
+  margin-top: -34px;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--fx-color, rgba(248, 208, 116, 0.42)) 0%, rgba(255, 255, 255, 0) 70%);
+  transform: scale(0.25);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.touch-shockwave {
+  position: fixed;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-left: -36px;
+  margin-top: -36px;
+  pointer-events: none;
+  border: 2px solid var(--fx-ring, rgba(248, 208, 116, 0.72));
+  transform: scale(0.2);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Chalk dust puff particle / metallic spark particle */
+.touch-particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Specular light glint sweep across chrome/glass/foil surfaces */
+.touch-glint-host {
+  overflow: hidden;
+}
+
+.touch-glint {
+  position: absolute;
+  inset: -10% -40%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    var(--fx-glint, rgba(255, 255, 255, 0.42)) 50%,
+    transparent 65%
+  );
+  transform: translate3d(-110%, 0, 0);
+  will-change: transform, opacity;
+  z-index: 20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-touch-pressed,
+  .is-touch-pressed-deep {
+    scale: 1 !important;
+    translate: 0 0 !important;
+  }
+
+  .touch-fx-layer,
+  .touch-glint {
+    display: none !important;
+  }
+}

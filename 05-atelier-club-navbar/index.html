@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant Athletic — Luxury Club Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../shared/touch-motion.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="va-header" id="vaHeader">
+    <nav class="va-nav" aria-label="Primary">
+      <!-- Left: Brand + Club Location Switcher -->
+      <div class="va-left">
+        <a href="#top" class="va-brand">
+          <svg class="va-emblem" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M12 5.5v13M7.5 12h9" stroke-linecap="round" />
+          </svg>
+          <span class="va-wordmark">Verdant</span>
+        </a>
+
+        <div class="va-location-wrap">
+          <button
+            type="button"
+            class="va-location-btn"
+            id="locationTrigger"
+            aria-expanded="false"
+            aria-controls="locationMenu"
+            aria-haspopup="listbox"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span id="currentClubLabel">SoHo</span>
+            <svg class="va-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <ul class="va-location-menu" id="locationMenu" role="listbox" aria-label="Select club location" hidden>
+            <li>
+              <button type="button" class="va-location-opt is-selected" role="option" aria-selected="true" data-club="SoHo" data-hours="Open until 11 PM">
+                <span class="va-loc-name">SoHo</span>
+                <span class="va-loc-hours">Open until 11 PM</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="va-location-opt" role="option" aria-selected="false" data-club="Tribeca" data-hours="Open until 10 PM">
+                <span class="va-loc-name">Tribeca</span>
+                <span class="va-loc-hours">Open until 10 PM</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="va-location-opt" role="option" aria-selected="false" data-club="Mayfair" data-hours="Open until 10:30 PM">
+                <span class="va-loc-name">Mayfair</span>
+                <span class="va-loc-hours">Open until 10:30 PM</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Center: Dual-Layer Clip-Path Navigation Capsule -->
+      <div class="va-capsule" id="vaCapsule">
+        <ul class="va-tabs" id="vaBaseTabs" role="list">
+          <li><a href="#clubs" class="va-tab is-active" aria-current="page" data-tab-index="0">Clubs</a></li>
+          <li><a href="#classes" class="va-tab" data-tab-index="1">Classes</a></li>
+          <li><a href="#recovery" class="va-tab" data-tab-index="2">Recovery</a></li>
+          <li><a href="#journal" class="va-tab" data-tab-index="3">Journal</a></li>
+        </ul>
+        <div class="va-tabs-overlay" id="vaClipOverlay" aria-hidden="true">
+          <span class="va-tab-clone">Clubs</span>
+          <span class="va-tab-clone">Classes</span>
+          <span class="va-tab-clone">Recovery</span>
+          <span class="va-tab-clone">Journal</span>
+        </div>
+      </div>
+
+      <!-- Right: Account + Reservation CTA -->
+      <div class="va-right">
+        <a href="#member" class="va-member-link">Member</a>
+        <a href="#reserve" class="va-reserve-btn">Reserve pass</a>
+        <button
+          type="button"
+          class="va-menu-btn"
+          id="vaMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="vaDrawer"
+        >
+          <svg class="va-icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="8" y1="16" x2="20" y2="16" />
+          </svg>
+          <svg class="va-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Full-Width Architectural Mobile Sheet -->
+    <div class="va-drawer" id="vaDrawer" hidden>
+      <ul class="va-drawer-links">
+        <li><a href="#clubs" class="va-drawer-link is-active" aria-current="page">Clubs</a></li>
+        <li><a href="#classes" class="va-drawer-link">Classes</a></li>
+        <li><a href="#recovery" class="va-drawer-link">Recovery</a></li>
+        <li><a href="#journal" class="va-drawer-link">Journal</a></li>
+        <li><a href="#member" class="va-drawer-link">Member portal</a></li>
+      </ul>
+      <div class="va-drawer-meta">
+        <p class="va-drawer-club" id="vaDrawerClubStatus">SoHo — Open until 11 PM</p>
+        <a href="#reserve" class="va-reserve-btn va-reserve-full">Reserve pass</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="va-main">
+    <section class="va-hero" id="top">
+      <h1>Quiet rooms for serious training and deep recovery.</h1>
+      <p id="vaHeroStatus">Currently viewing Verdant SoHo · Open until 11 PM. Switch tabs inside the smoked-glass capsule to see the seamless dual-layer clip-path color transition.</p>
+    </section>
+
+    <section class="va-band" id="recovery">
+      <h2>Scroll-compacted smoked glass</h2>
+      <p>The top rail tightens smoothly as you move through the page while keeping keyboard focus clear and unobscured.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="../shared/touch-motion.js" defer></script>
+</body>
+</html>

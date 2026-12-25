@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISIT / ACCESS — BLOCK 24</title>
+  <meta name="description" content="Get 24/7 warehouse access to BLOCK 24. Flat pricing, keypad entry instructions, and instant receipt booking.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">SKIP TO CONTENT</a>
+
+  <div class="site-shell">
+    <!-- Persistent Header -->
+    <header class="site-header">
+      <div class="header-grid">
+        <a class="brand-cell" href="index.html">
+          <span class="brand-mark" aria-hidden="true">24</span>
+          <span>BLOCK 24</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-cell" href="index.html">HOME</a>
+          <a class="nav-cell" href="programs.html">PROGRAMS</a>
+          <a class="nav-cell" href="visit.html" aria-current="page">VISIT</a>
+        </nav>
+
+        <a class="header-cta" href="#booking-form">JOIN NOW</a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >MENU [=]</button>
+      </div>
+
+      <nav class="mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation" aria-hidden="true">
+        <div class="mobile-nav-list">
+          <a class="mobile-nav-link" href="index.html">HOME <span>[01]</span></a>
+          <a class="mobile-nav-link" href="programs.html">PROGRAMS <span>[02]</span></a>
+          <a class="mobile-nav-link" href="visit.html" aria-current="page">VISIT <span>[03]</span></a>
+          <a class="mobile-nav-link mobile-nav-link--accent" href="#booking-form">JOIN NOW <span>-&gt;</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="site-main">
+      <!-- Top Inverted Status Ticker -->
+      <div class="ticker-strip" role="status" aria-label="Access status">
+        <div class="ticker-track">
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>WAREHOUSE ACCESS</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>412 DOCKYARD AVE</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>DAY PASS $20</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>MONTHLY $65</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>NO INITIATION FEE</span>
+          <!-- Duplicate track -->
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>WAREHOUSE ACCESS</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>412 DOCKYARD AVE</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>DAY PASS $20</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>MONTHLY $65</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>NO INITIATION FEE</span>
+        </div>
+      </div>
+
+      <!-- Page Title Cell -->
+      <section class="page-hero" aria-labelledby="visit-heading">
+        <div>
+          <span class="stamp stamp--inv">LOCATION // ENTRY</span>
+          <h1 id="visit-heading" class="page-title">VISIT /<br>ACCESS</h1>
+        </div>
+        <p class="page-lead">
+          No tour required. Pick a flat tier, submit the form, and get your warehouse keypad receipt immediately. Park free behind the steel loading gate.
+        </p>
+      </section>
+
+      <!-- Split Brutalist Grid -->
+      <section class="visit-grid" aria-label="Warehouse details and booking form">
+        <!-- Left Cell: Address, Access Instructions & Flat Pricing -->
+        <div class="visit-info">
+          <div class="info-block">
+            <h2 class="section-heading">WAREHOUSE LOCATION</h2>
+            <p class="address-lines">
+              412 DOCKYARD AVE, BAY 24<br>
+              INDUSTRIAL NORTH<br>
+              ENTRY: SOUTH ROLL-UP STEEL DOOR
+            </p>
+            <ul class="rules-list">
+              <li><span class="rule-idx">01</span><span>Enter your 4-digit keypad code followed by # at the steel door.</span></li>
+              <li><span class="rule-idx">02</span><span>Chalk buckets sit at every deadlift platform. Brush steel bars clean.</span></li>
+              <li><span class="rule-idx">03</span><span>Competition collars are mandatory on sets over 140 kg.</span></li>
+              <li><span class="rule-idx">04</span><span>Re-rack every plate by weight denomination before you leave.</span></li>
+            </ul>
+          </div>
+
+          <div class="info-block">
+            <h2 class="section-heading">FLAT PRICING TIERS</h2>
+            <div class="pricing-grid">
+              <div class="tier-cell">
+                <div>
+                  <h3 class="tier-name">DAY PASS</h3>
+                  <p class="tier-desc">Single 24-hour keypad code. Full rack &amp; sled access.</p>
+                </div>
+                <span class="tier-price">$20</span>
+              </div>
+
+              <div class="tier-cell tier-cell--featured">
+                <div>
+                  <h3 class="tier-name">MONTHLY</h3>
+                  <p class="tier-desc">Unlimited 24/7 keycard access. Zero contract, cancel anytime.</p>
+                </div>
+                <span class="tier-price">$65</span>
+              </div>
+
+              <div class="tier-cell">
+                <div>
+                  <h3 class="tier-name">COACH ADD-ON</h3>
+                  <p class="tier-desc">4 weekly check-ins, programming sheet, and lift video review.</p>
+                </div>
+                <span class="tier-price">+$120</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Cell: Raw Booking Form & Receipt Output -->
+        <div class="visit-form-cell" id="booking-form">
+          <h2 class="section-heading">REQUEST ACCESS</h2>
+
+          <form class="raw-form" data-booking-form novalidate>
+            <div class="selected-blocks-banner" data-blocks-banner hidden></div>
+
+            <div class="form-field">
+              <label class="form-label" for="visitor-name">FULL NAME *</label>
+              <input
+                id="visitor-name"
+                class="form-input"
+                type="text"
+                name="name"
+                autocomplete="name"
+                placeholder="ALEX NOVAK"
+                required
+              >
+              <p class="field-error" data-error-for="visitor-name" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="visitor-email">EMAIL ADDRESS *</label>
+              <input
+                id="visitor-email"
+                class="form-input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="LIFTER@EXAMPLE.COM"
+                required
+              >
+              <p class="field-error" data-error-for="visitor-email" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="pass-tier">ACCESS TIER</label>
+              <select id="pass-tier" class="form-select" name="tier">
+                <option value="day">DAY PASS — $20</option>
+                <option value="monthly" selected>MONTHLY — $65 FLAT</option>
+                <option value="coach">MONTHLY + COACH ADD-ON — $185</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="visit-date">ENTRY DATE *</label>
+              <input
+                id="visit-date"
+                class="form-input"
+                type="date"
+                name="date"
+                required
+              >
+              <p class="field-error" data-error-for="visit-date" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="visit-notes">NOTES / RESERVED BLOCKS (OPTIONAL)</label>
+              <textarea
+                id="visit-notes"
+                class="form-textarea"
+                name="notes"
+                placeholder="Preferred rack, lifting experience, or coach block questions."
+              ></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">ISSUE ACCESS RECEIPT</button>
+          </form>
+
+          <!-- Receipt-Style Mono Confirmation -->
+          <div class="receipt-box" data-receipt tabindex="-1" aria-live="polite" hidden>
+            <div class="receipt-header">
+              <div>
+                <span class="stamp stamp--acid">CONFIRMED</span>
+                <h3 class="receipt-title">ACCESS RECEIPT</h3>
+              </div>
+              <span class="stamp stamp--inv" data-receipt-id>B24-0000</span>
+            </div>
+
+            <dl class="receipt-rows">
+              <div class="receipt-row">
+                <dt>NAME</dt>
+                <dd data-receipt-name>—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>EMAIL</dt>
+                <dd data-receipt-email>—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>TIER</dt>
+                <dd data-receipt-tier>—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>DATE</dt>
+                <dd data-receipt-date>—</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>NOTES</dt>
+                <dd data-receipt-notes>NONE</dd>
+              </div>
+            </dl>
+
+            <div class="receipt-code-box" data-receipt-code>
+              DEMO KEYPAD PIN: 0000# — BAY 24 STEEL DOOR
+            </div>
+
+            <p class="tier-desc">
+              Demo confirmation only — no payment was processed. Bring flat shoes, belt, and ID on your first entry.
+            </p>
+
+            <button class="btn btn-secondary" type="button" data-receipt-reset>BOOK ANOTHER PASS</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-cell">
+          <span class="footer-brand">BLOCK 24</span>
+          <p class="footer-text">412 Dockyard Ave, Bay 24<br>Industrial North</p>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">HOURS</span>
+          <p class="footer-text">OPEN 24/7 / KEYCARD ACCESS<br>COACHED BLOCKS: MON-SAT</p>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">NAVIGATION</span>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a class="footer-link" href="index.html">HOME</a>
+            <a class="footer-link" href="programs.html">PROGRAMS</a>
+            <a class="footer-link" href="visit.html" aria-current="page">VISIT</a>
+          </nav>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">ACCESS</span>
+          <p class="footer-text">DAY PASS: $20<br>MONTHLY: $65 FLAT</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>NO CONTRACT. NO NOISE.</span>
+        <span>BLOCK 24 STRENGTH CO-OP</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

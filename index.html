@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Navigation &amp; Website Suite</title>
+  <meta name="theme-color" content="#F7F6F2" />
+  <style>
+    :root {
+      /* 60-30-10 Light Mode Palette */
+      --prim-canvas: #f7f6f2;
+      --prim-surface: #ffffff;
+      --prim-surface-alt: #eceae3;
+      --prim-ink: #181a1c;
+      --prim-ink-muted: #52565e;
+      --prim-border: #dfddd4;
+      --prim-border-strong: #c8c5ba;
+      --prim-accent: #b83f1b;
+      --prim-accent-hover: #963114;
+
+      /* Category indicator accents (WCAG-safe on light surfaces) */
+      --swatch-red: #b83f1b;
+      --swatch-amber: #a86a14;
+      --swatch-green: #1e6b43;
+      --swatch-slate: #334155;
+      --swatch-cyan: #0b6e82;
+      --swatch-olive: #4a5d23;
+      --swatch-crimson: #9f1239;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+      /* Semantic */
+      --color-bg: var(--prim-canvas);
+      --color-card: var(--prim-surface);
+      --color-card-alt: var(--prim-surface-alt);
+      --color-text: var(--prim-ink);
+      --color-muted: var(--prim-ink-muted);
+      --color-border: var(--prim-border);
+      --color-border-strong: var(--prim-border-strong);
+      --color-accent: var(--prim-accent);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--color-text);
+      background: var(--color-bg);
+      min-height: 100vh;
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) 5rem;
+    }
+
+    :where(a, button):focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--color-border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .header-copy {
+      max-width: 64ch;
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 5.2vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.75rem;
+    }
+
+    .lead {
+      color: var(--color-muted);
+      font-size: 1.04rem;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border-strong);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-text);
+      white-space: nowrap;
+    }
+
+    .stat-pill strong {
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3rem;
+    }
+
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--color-card-alt);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .jump-link:hover {
+        background: var(--color-text);
+        border-color: var(--color-text);
+        color: var(--color-bg);
+      }
+    }
+
+    section + section {
+      margin-top: 3.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+    }
+
+    .section-count {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      text-decoration: none;
+      color: var(--color-text);
+      box-shadow: 0 1px 2px rgba(24, 26, 28, 0.04);
+      transition: transform 160ms var(--ease-out), border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .card--static {
+      cursor: default;
+    }
+
+    .card--future {
+      background: transparent;
+      border: 1.5px dashed var(--color-border-strong);
+      box-shadow: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      a.card:hover {
+        border-color: var(--color-border-strong);
+        box-shadow: 0 8px 24px rgba(24, 26, 28, 0.08);
+        transform: translateY(-2px);
+      }
+    }
+
+    a.card:active {
+      transform: scale(0.985);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--card-accent, var(--color-accent));
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--color-text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--color-muted);
+    }
+
+    .open-label {
+      margin-top: auto;
+      padding-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--color-accent));
+      text-decoration: none;
+    }
+
+    .sub-links {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .sub-links a {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--color-accent));
+      text-decoration: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sub-links a:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .future-badge {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-muted);
+    }
+
+    .hub-footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--color-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .jump-link {
+        transition-duration: 0.01ms !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./shared/touch-motion.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div class="header-copy">
+        <h1>Gym Navigation &amp; Website Suite</h1>
+        <p class="lead">Complete light-mode directory of every standalone gym navigation bar, hero exploration, and 3-page modern design website built in this workspace — plus reserved slots for upcoming additions.</p>
+      </div>
+      <div class="stats-strip" aria-label="Collection summary">
+        <span class="stat-pill"><strong>18</strong> Navbars</span>
+        <span class="stat-pill"><strong>2</strong> Hero Pages</span>
+        <span class="stat-pill"><strong>5</strong> 3-Page Sites</span>
+        <span class="stat-pill"><strong>12</strong> Design Specs</span>
+      </div>
+    </header>
+
+    <nav class="jump-nav" aria-label="Jump to section">
+      <a class="jump-link" href="#modern-sites">3-Page Modern Sites</a>
+      <a class="jump-link" href="#hero-pages">Hero Pages</a>
+      <a class="jump-link" href="#ref-navbars">Reference Sheet (01–12)</a>
+      <a class="jump-link" href="#v2-navbars">V2 UI/UX Navbars</a>
+      <a class="jump-link" href="#v1-navbars">V1 Cyber Prototypes</a>
+      <a class="jump-link" href="#docs-specs">Specs &amp; Docs</a>
+      <a class="jump-link" href="#future-roadmap">Future Slots</a>
+    </nav>
+
+    <!-- 1. 3-Page Modern Design Style Websites -->
+    <section id="modern-sites" aria-labelledby="modern-heading">
+      <div class="section-head">
+        <h2 id="modern-heading">3-Page Modern Design Style Websites</h2>
+        <span class="section-count">5 sites &middot; 15 pages</span>
+      </div>
+      <div class="grid">
+        <article class="card card--static" style="--card-accent: #7a231d;">
+          <div class="swatch-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="tag">01 &middot; Editorial</span>
+          </div>
+          <h3>Mercer Athletic Club</h3>
+          <p>Living Magazine layout with asymmetrical grid, Georgia serif display, hairline 1px rules, SVG paper grain, and oxblood accents.</p>
+          <div class="sub-links">
+            <a href="./styles/01-editorial/index.html">Home</a>
+            <a href="./styles/01-editorial/programs.html">Programs</a>
+            <a href="./styles/01-editorial/visit.html">Visit</a>
+          </div>
+        </article>
+
+        <article class="card card--static" style="--card-accent: #181a1c;">
+          <div class="swatch-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="tag">02 &middot; Brutalist</span>
+          </div>
+          <h3>BLOCK 24</h3>
+          <p>Exposed 2px grid, zero radius, hard offset shadows, acid highlight, plate weight calculator, and spreadsheet timetable.</p>
+          <div class="sub-links">
+            <a href="./styles/02-brutalist/index.html">Home</a>
+            <a href="./styles/02-brutalist/programs.html">Programs</a>
+            <a href="./styles/02-brutalist/visit.html">Visit</a>
+          </div>
+        </article>
+
+        <article class="card card--static" style="--card-accent: #c93818;">
+          <div class="swatch-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="tag">03 &middot; Kinetic Typography</span>
+          </div>
+          <h3>TEMPO</h3>
+          <p>Monumental solid/outline stacked type with pointer parallax, live 60–180 BPM slider, and expanding accordion program rows.</p>
+          <div class="sub-links">
+            <a href="./styles/03-kinetic-type/index.html">Home</a>
+            <a href="./styles/03-kinetic-type/programs.html">Programs</a>
+            <a href="./styles/03-kinetic-type/visit.html">Visit</a>
+          </div>
+        </article>
+
+        <article class="card card--static" style="--card-accent: #244f40;">
+          <div class="swatch-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="tag">04 &middot; Modern Minimalism</span>
+          </div>
+          <h3>Calmform</h3>
+          <p>Warm linen whitespace, translucent frosted glass header, hairline breathing arc, and 2-tap query-param trial booking.</p>
+          <div class="sub-links">
+            <a href="./styles/04-modern-minimalism/index.html">Home</a>
+            <a href="./styles/04-modern-minimalism/programs.html">Programs</a>
+            <a href="./styles/04-modern-minimalism/visit.html">Visit</a>
+          </div>
+        </article>
+
+        <article class="card card--static" style="--card-accent: #b83f1b;">
+          <div class="swatch-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="tag">05 &middot; Trend Mixing</span>
+          </div>
+          <h3>Form &amp; Force</h3>
+          <p>Editorial serif + Brutalist 1px grid + Kinetic cursor-shifted word and vermilion clip-path sweeps inside a minimalist shell.</p>
+          <div class="sub-links">
+            <a href="./styles/05-trend-mixing/index.html">Home</a>
+            <a href="./styles/05-trend-mixing/programs.html">Programs</a>
+            <a href="./styles/05-trend-mixing/visit.html">Visit</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Standalone Hero Pages -->
+    <section id="hero-pages" aria-labelledby="hero-heading">
+      <div class="section-head">
+        <h2 id="hero-heading">Standalone Hero Pages</h2>
+        <span class="section-count">2 pages</span>
+      </div>
+      <div class="grid">
+        <a href="./gym-hero-minimalist/" class="card" style="--card-accent: var(--swatch-red);">
+          <div class="swatch-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="tag">Light 60-30-10 &middot; Minimalist</span>
+          </div>
+          <h3>Alder Strength</h3>
+          <p>Restrained minimalist gym hero with interactive SVG floor schematic (Strength / Conditioning / Mobility) and slot booking.</p>
+          <span class="open-label">Open hero page</span>
+        </a>
+
+        <a href="./gym-hero-kinetic-forms/" class="card" style="--card-accent: #c93818;">
+          <div class="swatch-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <span class="tag">Experimental &middot; 3D Geometry</span>
+          </div>
+          <h3>Kinetix Lab</h3>
+          <p>Bold sculptural hero exploring blobs, spirals, parabolas, triangles, and 3D-shaded sphere, torus, and cylinder modes.</p>
+          <span class="open-label">Open hero page</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Built from Reference Sheet (01–12) -->
+    <section id="ref-navbars" aria-labelledby="ref-heading">
+      <div class="section-head">
+        <h2 id="ref-heading">Built from Reference Sheet (01–12)</h2>
+        <span class="section-count">12 navbars &middot; Touch-animated</span>
+      </div>
+      <div class="grid">
+        <a href="./gym-nav-01-hiit-clock/" class="card" style="--card-accent: #c93818;">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">01 &middot; 7-Segment LED</span></div>
+          <h3>Digital Gym Timer / HIIT Clock</h3>
+          <p>Matte-black aluminum bezel, mounting brackets, corner caps, diagonal glare, three 4-digit LED banks, and live HIIT/clock modes.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-02-chalk-block/" class="card" style="--card-accent: var(--swatch-amber);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">02 &middot; Chalk Puff</span></div>
+          <h3>Chalk Block</h3>
+          <p>Six contiguous pressed white magnesium-carbonate chalk blocks with dust burst plumes and movable recessed brass plaque.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-03-treadmill-console/" class="card" style="--card-accent: var(--swatch-green);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">03 &middot; Interactive Console</span></div>
+          <h3>Digital Treadmill Console</h3>
+          <p>Arched molded dashboard with incline strip, green START/STOP timer, LCD status bar, and six tactile membrane keys.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-04-lifting-belt/" class="card" style="--card-accent: #9a6932;">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">04 &middot; Leather &amp; Steel</span></div>
+          <h3>Lifting Belt &amp; Lever Buckle</h3>
+          <p>Double-stitched full-grain black leather belt ring, brushed satin-steel lever buckle, and gold-foil heat-stamped labels.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-05-weight-stack/" class="card" style="--card-accent: var(--swatch-amber);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">05 &middot; Movable Selector Pin</span></div>
+          <h3>Weight Stack Pin Selector</h3>
+          <p>Six cast-iron plates, chrome guide rods, blueprint callouts, and yellow selector pin with dynamic looping lanyard.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-06-olympic-barbell/" class="card" style="--card-accent: var(--swatch-amber);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">06 &middot; Knurled Chrome</span></div>
+          <h3>Olympic Barbell</h3>
+          <p>Loaded chrome barbell with stacked black plates, spring-wire pinch collars, and six glowing cylindrical collar sleeves.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-07-bumper-plate/" class="card" style="--card-accent: var(--swatch-amber);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">07 &middot; Perspective Rubber</span></div>
+          <h3>Bumper Plate Edge</h3>
+          <p>Low-angle horizontal 20kg vulcanized rubber bumper plate with steel center hub and curved sidewall navigation.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-08-gym-cage-rig/" class="card" style="--card-accent: var(--swatch-slate);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">08 &middot; Powder-Coated Steel</span></div>
+          <h3>Tactical Gym Cage / Rig</h3>
+          <p>Horizontal power-rack crossmember bolted between perforated 3x3 uprights with four heavy silver hex-bolt assemblies.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-09-gym-locker/" class="card" style="--card-accent: var(--swatch-olive);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">09 &middot; Spinning Padlock</span></div>
+          <h3>Gym Locker Panel</h3>
+          <p>Weathered olive-charcoal steel locker panel with louvers, pewter nameplates, spinning combination padlock, and recessed keys.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-10-cable-pulley/" class="card" style="--card-accent: var(--swatch-amber);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">10 &middot; Moving Carabiner</span></div>
+          <h3>Cable Pulley Track</h3>
+          <p>Twin 5-spoke aluminum pulleys, braided steel cable, six plus-shaped dog tags, and movable gold tag + carabiner clip.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-11-kettlebell-arch/" class="card" style="--card-accent: var(--swatch-green);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">11 | Arched Cast Iron</span></div>
+          <h3>Kettlebell Handle Arch</h3>
+          <p>Curved powder-coated handle with crimson/emerald competition bands, tangent pill buttons, and glowing LED slit bar.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./gym-nav-12-ekg-pulse/" class="card" style="--card-accent: #c93818;">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">12 | Smoked Glass EKG</span></div>
+          <h3>Heart-Rate / EKG Pulse Line</h3>
+          <p>Minimalist obsidian glass capsule with diagonal glare and glowing amber EKG spike sliding smoothly beneath active link.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. V2 UI/UX Redesigned Navbars -->
+    <section id="v2-navbars" aria-labelledby="v2-heading">
+      <div class="section-head">
+        <h2 id="v2-heading">V2 UI/UX Redesigned Navbars</h2>
+        <span class="section-count">3 navbars</span>
+      </div>
+      <div class="grid">
+        <a href="./04-kinetic-telemetry-navbar/" class="card" style="--card-accent: var(--swatch-amber);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Barlow Condensed + Barlow</span></div>
+          <h3>Kinetic Lab</h3>
+          <p>Obsidian performance HUD with sliding pill indicator, origin-aware mega panel, instant / command search dialog, and occupancy status.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./05-atelier-club-navbar/" class="card" style="--card-accent: #8c6a2d;">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Fraunces + Plus Jakarta Sans</span></div>
+          <h3>Verdant Athletic</h3>
+          <p>Architectural split-dock header with dual-layer clip-path tab color transitions, club location switcher, and scroll-compacted glass rail.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./06-foundry-dock-navbar/" class="card" style="--card-accent: var(--swatch-red);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Russo One + Chakra Petch</span></div>
+          <h3>Foundry 24</h3>
+          <p>Dual desktop command rail and safe-area mobile bottom dock with training focus switcher and built-in 60s tabular-nums rest timer.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. V1 Initial Cyber-Gym Prototypes -->
+    <section id="v1-navbars" aria-labelledby="v1-heading">
+      <div class="section-head">
+        <h2 id="v1-heading">V1 Initial Cyber-Gym Prototypes</h2>
+        <span class="section-count">3 navbars</span>
+      </div>
+      <div class="grid">
+        <a href="./01-neon-pulse-navbar/" class="card" style="--card-accent: var(--swatch-cyan);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Orbitron + Inter</span></div>
+          <h3>Neon Pulse</h3>
+          <p>Cyan and magenta glassmorphic bar with gradient hover underline and pulsing club capacity badge.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./02-volt-kinetic-navbar/" class="card" style="--card-accent: var(--swatch-olive);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Chakra Petch + Inter</span></div>
+          <h3>Volt Kinetic</h3>
+          <p>Floating pill navbar with acid-volt accents, chamfered clip-path CTA, and programs dropdown.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+
+        <a href="./03-crimson-core-navbar/" class="card" style="--card-accent: var(--swatch-crimson);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Rajdhani + Inter</span></div>
+          <h3>Crimson Core</h3>
+          <p>Centered-emblem HUD layout with crimson and ultraviolet glassmorphism and active dot markers.</p>
+          <span class="open-label">Open preview</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Specs & Shared Assets -->
+    <section id="docs-specs" aria-labelledby="docs-heading">
+      <div class="section-head">
+        <h2 id="docs-heading">Specifications &amp; Shared Modules</h2>
+        <span class="section-count">Documentation</span>
+      </div>
+      <div class="grid">
+        <a href="./DESIGN_SPEC_GYM_NAVBARS.md" class="card" style="--card-accent: var(--swatch-slate);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Master Spec</span></div>
+          <h3>DESIGN_SPEC_GYM_NAVBARS.md</h3>
+          <p>Full measured pixel-exact breakdown of all 12 navigation bars from the reference sheet.</p>
+          <span class="open-label">Open file</span>
+        </a>
+
+        <a href="./design-specs/README.md" class="card" style="--card-accent: var(--swatch-slate);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">12 Standalone Files</span></div>
+          <h3>design-specs/ Directory</h3>
+          <p>Individual copy-pasteable AI prompts and color/hardware specs for each navbar (01–12).</p>
+          <span class="open-label">Open index</span>
+        </a>
+
+        <a href="./Modern_design_Styles.md" class="card" style="--card-accent: var(--swatch-slate);">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true"></span><span class="tag">Swarm Blueprint</span></div>
+          <h3>Modern_design_Styles.md</h3>
+          <p>3-page website specs for Editorial, Brutalist, Kinetic Typography, Modern Minimalism, and Trend Mixing.</p>
+          <span class="open-label">Open file</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. Future Additions / Planned Slots -->
+    <section id="future-roadmap" aria-labelledby="future-heading">
+      <div class="section-head">
+        <h2 id="future-heading">Future Additions (Planned Slots)</h2>
+        <span class="section-count">Add new entries here</span>
+      </div>
+      <div class="grid">
+        <!-- FUTURE SLOT TEMPLATE: copy a card above, set href & status when built -->
+        <article class="card card--static card--future">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true" style="background: var(--color-border-strong);"></span><span class="tag">Planned &middot; Slot A</span></div>
+          <h3>Next Navbar Variant</h3>
+          <p>Reserved for the next standalone gym navigation bar concept (e.g., dumbbell dial, stopwatch crown, or boxing bell bar).</p>
+          <span class="future-badge">Coming soon</span>
+        </article>
+
+        <article class="card card--static card--future">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true" style="background: var(--color-border-strong);"></span><span class="tag">Planned &middot; Slot B</span></div>
+          <h3>Mobile Bottom Dock Pack</h3>
+          <p>Reserved for one-handed gym-floor bottom navigation bars with live set counters and safe-area insets.</p>
+          <span class="future-badge">Coming soon</span>
+        </article>
+
+        <article class="card card--static card--future">
+          <div class="swatch-row"><span class="swatch" aria-hidden="true" style="background: var(--color-border-strong);"></span><span class="tag">Planned &middot; Slot C</span></div>
+          <h3>Next Multi-Page Gym Site</h3>
+          <p>Reserved for future multi-page design styles (e.g., Swiss Grid, Luxury Dark Club, or Retro 90s Boxing Poster).</p>
+          <span class="future-badge">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <footer class="hub-footer">
+      <span>Gym Navigation &amp; Website Suite &middot; Light Mode Hub</span>
+      <span>60% #F7F6F2 &middot; 30% #FFFFFF / #181A1C &middot; 10% #B83F1B</span>
+    </footer>
+  </main>
+
+  <script src="./shared/touch-motion.js" defer></script>
+</body>
+</html>

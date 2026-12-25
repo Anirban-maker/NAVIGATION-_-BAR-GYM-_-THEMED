@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visit — Calmform</title>
+    <meta
+      name="description"
+      content="Studio address, daily hours, transparent pricing, and effortless class booking at Calmform."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-bar">
+          <a class="brand" href="index.html" aria-label="Calmform home">
+            <svg
+              class="brand-mark"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <circle cx="12" cy="12" r="2.75" fill="#244F40" />
+            </svg>
+            <span>Calmform</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="programs.html">Programs</a>
+            <a class="nav-link" href="visit.html" aria-current="page">Visit</a>
+          </nav>
+
+          <div class="header-actions">
+            <a class="btn btn-primary btn-header" href="visit.html" aria-current="page">Book trial</a>
+            <button
+              class="menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Open navigation menu"
+              data-drawer-toggle
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <line x1="3" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="3" y1="13" x2="17" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden data-drawer-backdrop></div>
+    <aside
+      id="mobile-drawer"
+      class="mobile-drawer"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <div class="drawer-header">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="2.75" fill="#244F40" />
+          </svg>
+          <span>Calmform</span>
+        </a>
+        <button
+          class="drawer-close"
+          type="button"
+          aria-label="Close navigation menu"
+          data-drawer-close
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <line x1="4" y1="4" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="14" y1="4" x2="4" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile primary">
+        <a class="drawer-link" href="index.html">Home</a>
+        <a class="drawer-link" href="programs.html">Programs</a>
+        <a class="drawer-link" href="visit.html" aria-current="page">Visit</a>
+      </nav>
+      <a class="btn btn-primary drawer-cta" href="visit.html" aria-current="page">Book a trial</a>
+    </aside>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="hero-eyebrow">Effortless booking</p>
+          <h1 class="page-title">Visit Calmform.</h1>
+          <p class="page-lead">
+            Reserve a single class, monthly membership, or your first trial session in under a minute.
+          </p>
+        </div>
+      </section>
+
+      <section class="visit-section" aria-label="Studio details and booking form">
+        <div class="container">
+          <div class="visit-grid">
+            <div class="studio-info-card">
+              <div class="info-block">
+                <span class="info-label">Studio</span>
+                <address class="info-address">
+                  214 Alder Street, Suite 2B<br />
+                  Portland, OR 97204
+                </address>
+              </div>
+
+              <div class="info-block">
+                <span class="info-label">Daily Hours</span>
+                <dl class="info-list">
+                  <div class="info-row">
+                    <dt>Monday – Friday</dt>
+                    <dd>06:00 – 20:30</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Saturday</dt>
+                    <dd>07:30 – 17:00</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Sunday</dt>
+                    <dd>08:00 – 14:00</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="info-block">
+                <span class="info-label">Transparent Pricing</span>
+                <dl class="info-list">
+                  <div class="info-row pricing-row-featured">
+                    <dt>First Trial</dt>
+                    <dd>$18</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Single Class</dt>
+                    <dd>$30</dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Monthly</dt>
+                    <dd>$165</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="booking-card">
+              <form id="booking-form" class="booking-form" novalidate>
+                <div id="slot-banner" class="slot-banner" hidden aria-live="polite"></div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="booking-name">Full name</label>
+                    <input
+                      id="booking-name"
+                      name="name"
+                      type="text"
+                      class="field-input"
+                      autocomplete="name"
+                      placeholder="Maya Lin"
+                      aria-describedby="booking-name-error"
+                      required
+                    />
+                    <span id="booking-name-error" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="booking-email">Email address</label>
+                    <input
+                      id="booking-email"
+                      name="email"
+                      type="email"
+                      class="field-input"
+                      autocomplete="email"
+                      placeholder="maya@example.com"
+                      aria-describedby="booking-email-error"
+                      required
+                    />
+                    <span id="booking-email-error" class="field-error" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field-label" for="booking-slot">Preferred time window</label>
+                    <select
+                      id="booking-slot"
+                      name="slot"
+                      class="field-select"
+                      aria-describedby="booking-slot-error"
+                      required
+                    >
+                      <option value="">Select a window</option>
+                      <option value="morning">Morning (06:00 – 11:00)</option>
+                      <option value="midday">Midday (11:30 – 15:30)</option>
+                      <option value="evening">Evening (16:30 – 20:30)</option>
+                    </select>
+                    <span id="booking-slot-error" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="field">
+                    <label class="field-label" for="booking-program">Discipline</label>
+                    <select id="booking-program" name="program" class="field-select">
+                      <option value="strength">Strength Foundations</option>
+                      <option value="reformer">Reformer &amp; Control</option>
+                      <option value="mobility">Breath &amp; Mobility</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="booking-pass">Pass option</label>
+                  <select id="booking-pass" name="pass" class="field-select">
+                    <option value="trial">First Trial — $18</option>
+                    <option value="single">Single Class — $30</option>
+                    <option value="monthly">Monthly — $165</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="booking-notes">Notes (optional)</label>
+                  <textarea
+                    id="booking-notes"
+                    name="notes"
+                    class="field-textarea"
+                    placeholder="Injuries, preferences, or arrival questions"
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <p class="form-note">No upfront payment required to hold a spot.</p>
+                  <button class="btn btn-primary" type="submit">
+                    Request session
+                  </button>
+                </div>
+              </form>
+
+              <div
+                id="booking-confirmation"
+                class="confirmation-panel"
+                role="status"
+                aria-live="polite"
+                tabindex="-1"
+                hidden
+              >
+                <span class="confirmation-badge">Request received</span>
+                <h2 class="confirmation-title">We’ll see you in the studio.</h2>
+                <p class="confirmation-text">
+                  A calm confirmation note has been prepared for
+                  <strong id="summary-email"></strong>.
+                </p>
+
+                <dl class="confirmation-summary">
+                  <div class="info-row">
+                    <dt>Name</dt>
+                    <dd id="summary-name"></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Window</dt>
+                    <dd id="summary-slot"></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Discipline</dt>
+                    <dd id="summary-program"></dd>
+                  </div>
+                  <div class="info-row">
+                    <dt>Pass</dt>
+                    <dd id="summary-pass"></dd>
+                  </div>
+                </dl>
+
+                <div>
+                  <button id="booking-reset" class="text-link" type="button" style="background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer;">
+                    Book another session
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="12" cy="12" r="2.75" fill="#244F40" />
+              </svg>
+              <span>Calmform</span>
+            </a>
+            <p class="footer-tagline">
+              Small-group conditioning, reformer control, and guided recovery.
+            </p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer">
+            <a class="footer-link" href="index.html">Home</a>
+            <a class="footer-link" href="programs.html">Programs</a>
+            <a class="footer-link" href="visit.html" aria-current="page">Visit</a>
+          </nav>
+
+          <div class="footer-meta">
+            <span>214 Alder Street, Suite 2B · Daily 06:00 – 20:30</span>
+            <span>© 2026 Calmform Studio</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

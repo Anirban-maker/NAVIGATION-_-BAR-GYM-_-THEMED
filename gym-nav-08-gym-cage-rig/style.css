@@ -1,0 +1,287 @@
+/* =========================================================
+   08. Tactical Gym Cage / Rig — 3-Layer Tokens
+   Source: design-specs/08-tactical-gym-cage-rig.md
+   ========================================================= */
+:root {
+  --prim-canvas: #12161a;
+  --prim-card-bg: #15191c;
+  --prim-card-border: #262b30;
+  --prim-card-highlight: #3f444a;
+  --prim-card-shadow: #0e0e13;
+
+  --prim-title-gold: #e3b886;
+  --prim-title-white: #ffffff;
+
+  --prim-steel-top: #3c3e3f;
+  --prim-steel-mid: #232527;
+  --prim-steel-bot: #151618;
+  --prim-bolt-hi: #fbfcfc;
+  --prim-bolt-low: #7b8084;
+
+  --prim-amber: #f8c062;
+  --prim-amber-glow: rgba(248, 192, 98, 0.55);
+  --prim-silver: #c8cdd2;
+  --prim-ink-muted: #9aa6b4;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--prim-canvas);
+  color: var(--prim-title-white);
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--prim-amber);
+  color: var(--prim-canvas);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid var(--prim-title-white);
+  outline-offset: 2px;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--prim-amber);
+  outline-offset: 2px;
+}
+
+.stage {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.card-shell {
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) 0;
+  border-radius: 26px;
+  background: var(--prim-card-bg);
+  border: 1px solid var(--prim-card-border);
+  box-shadow:
+    inset 0 1px 0 var(--prim-card-highlight),
+    0 24px 60px var(--prim-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  overflow: hidden;
+}
+
+.spec-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.spec-num { color: var(--prim-title-gold); }
+.spec-title { color: var(--prim-title-white); }
+
+/* Power-Rack Structural Elevation */
+.rig-scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(54px, 7.5vw, 76px) minmax(0, 1fr) clamp(54px, 7.5vw, 76px);
+  align-items: start;
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+.rig-upright {
+  position: relative;
+  height: clamp(210px, 26vw, 260px);
+  background:
+    repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #0d0e10 0%, #2a2c2f 24%, #1a1c1e 65%, #37393b 94%, #0f1012 100%);
+  border-top: 2px solid #525558;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.2), 0 16px 32px rgba(0, 0, 0, 0.65);
+  z-index: 2;
+}
+
+.bolt-stack {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+.rig-hole {
+  width: clamp(16px, 2.2vw, 22px);
+  height: clamp(16px, 2.2vw, 22px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #030304 0%, #0b0d0f 75%, #2b2e31 100%);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Heavy Hex Bolt + Washer Assembly */
+.hex-assembly {
+  position: relative;
+  width: clamp(24px, 3.4vw, 34px);
+  height: clamp(24px, 3.4vw, 34px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, var(--prim-bolt-hi) 0%, #b8bcc0 45%, var(--prim-bolt-low) 82%, #2b2d30 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.72), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.hex-assembly::after {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  clip-path: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%);
+  background: linear-gradient(145deg, #f3f5f6 0%, #8f9498 55%, #55595d 100%);
+}
+
+.gusset {
+  position: absolute;
+  top: 20px;
+  height: 118px;
+  width: 14px;
+  background: linear-gradient(180deg, #323436 0%, #16181a 60%, #26282a 100%);
+  border: 1px solid #0c0d0f;
+}
+
+.gusset-right { right: -12px; border-radius: 0 3px 3px 0; }
+.gusset-left { left: -12px; border-radius: 3px 0 0 3px; }
+
+/* Horizontal Steel Crossmember Beam */
+.rig-crossmember {
+  position: relative;
+  z-index: 1;
+  margin-top: 32px;
+  min-height: clamp(86px, 11vw, 108px);
+  padding: 12px clamp(10px, 2.5vw, 32px);
+  background:
+    repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--prim-steel-top) 0%, #2b2d2e 10%, var(--prim-steel-mid) 45%, var(--prim-steel-bot) 92%, #0c0d0f 100%);
+  border-top: 1px solid #595c5f;
+  border-bottom: 2px solid #090a0c;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.16),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.65),
+    0 18px 34px rgba(0, 0, 0, 0.68);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(6px, 1.4vw, 16px);
+}
+
+.rig-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--prim-silver);
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color 150ms ease, text-shadow 150ms ease, transform 120ms var(--ease-out-strong);
+}
+
+.rig-item:active {
+  transform: scale(0.96);
+}
+
+.rig-item.is-active {
+  color: var(--prim-amber);
+  text-shadow: 0 0 12px var(--prim-amber-glow);
+}
+
+.rig-item.is-active svg {
+  filter: drop-shadow(0 0 8px var(--prim-amber-glow));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rig-item:hover:not(.is-active) {
+    color: var(--prim-title-white);
+  }
+}
+
+/* Readout */
+.demo-readout {
+  max-width: 58ch;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.readout-status {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--prim-amber);
+}
+
+.readout-desc { color: var(--prim-title-white); font-size: 1rem; }
+.readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
+
+@media (max-width: 680px) {
+  .card-shell {
+    padding-bottom: 1.8rem;
+  }
+
+  .rig-scene {
+    grid-template-columns: 1fr;
+  }
+
+  .rig-upright {
+    display: none;
+  }
+
+  .rig-crossmember {
+    margin-top: 0;
+    border-radius: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 16px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rig-item {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROGRAMS / TIMETABLE — BLOCK 24</title>
+  <meta name="description" content="Filter weekly Squat, Bench, Deadlift, and Sled training blocks at BLOCK 24. Reserve racks directly in the raw timetable.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">SKIP TO CONTENT</a>
+
+  <div class="site-shell">
+    <!-- Persistent Header -->
+    <header class="site-header">
+      <div class="header-grid">
+        <a class="brand-cell" href="index.html">
+          <span class="brand-mark" aria-hidden="true">24</span>
+          <span>BLOCK 24</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-cell" href="index.html">HOME</a>
+          <a class="nav-cell" href="programs.html" aria-current="page">PROGRAMS</a>
+          <a class="nav-cell" href="visit.html">VISIT</a>
+        </nav>
+
+        <a class="header-cta" href="visit.html#booking-form">JOIN NOW</a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >MENU [=]</button>
+      </div>
+
+      <nav class="mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation" aria-hidden="true">
+        <div class="mobile-nav-list">
+          <a class="mobile-nav-link" href="index.html">HOME <span>[01]</span></a>
+          <a class="mobile-nav-link" href="programs.html" aria-current="page">PROGRAMS <span>[02]</span></a>
+          <a class="mobile-nav-link" href="visit.html">VISIT <span>[03]</span></a>
+          <a class="mobile-nav-link mobile-nav-link--accent" href="visit.html#booking-form">JOIN NOW <span>-&gt;</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="site-main">
+      <!-- Top Inverted Status Ticker -->
+      <div class="ticker-strip" role="status" aria-label="Timetable status">
+        <div class="ticker-track">
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>WEEKLY TIMETABLE</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>FILTER BY LIFT</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>RESERVE RACKS</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>NO WAITLIST FEES</span>
+          <span class="ticker-item"><span class="ticker-dot" aria-hidden="true"></span>OPEN GYM 24/7</span>
+          <!-- Duplicate track -->
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>WEEKLY TIMETABLE</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>FILTER BY LIFT</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>RESERVE RACKS</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>NO WAITLIST FEES</span>
+          <span class="ticker-item" aria-hidden="true"><span class="ticker-dot"></span>OPEN GYM 24/7</span>
+        </div>
+      </div>
+
+      <!-- Page Title Cell -->
+      <section class="page-hero" aria-labelledby="programs-heading">
+        <div>
+          <span class="stamp stamp--inv">SCHEDULE // BAY 24</span>
+          <h1 id="programs-heading" class="page-title">PROGRAMS /<br>TIMETABLE</h1>
+        </div>
+        <p class="page-lead">
+          Open-gym racks stay available 24/7. Use the raw timetable below to claim coached lifting blocks across Squat, Bench, Deadlift, and Sled lanes. Selections carry straight into your visit booking.
+        </p>
+      </section>
+
+      <!-- Filter Row -->
+      <div class="filter-bar" role="region" aria-label="Filter training blocks by category">
+        <span class="filter-label">FILTER LIFT</span>
+        <div class="filter-group">
+          <button class="filter-btn" type="button" data-filter-btn="all" aria-pressed="true">ALL</button>
+          <button class="filter-btn" type="button" data-filter-btn="squat" aria-pressed="false">SQUAT</button>
+          <button class="filter-btn" type="button" data-filter-btn="bench" aria-pressed="false">BENCH</button>
+          <button class="filter-btn" type="button" data-filter-btn="deadlift" aria-pressed="false">DEADLIFT</button>
+          <button class="filter-btn" type="button" data-filter-btn="sled" aria-pressed="false">SLED</button>
+        </div>
+      </div>
+
+      <!-- Exposed Spreadsheet Table -->
+      <section class="table-section" aria-label="Weekly lifting schedule">
+        <div class="table-scroll">
+          <table class="raw-table" data-timetable>
+            <thead>
+              <tr>
+                <th scope="col">TIME</th>
+                <th scope="col">BLOCK</th>
+                <th scope="col">COACH</th>
+                <th scope="col">RACKS</th>
+                <th scope="col">ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-block-id="mon-squat-06" data-category="squat" data-block-time="MON 06:00" data-block-name="HEAVY SQUAT">
+                <td class="cell-time" data-label="TIME">MON 06:00</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">HEAVY SQUAT</span>
+                  <span class="cell-block-meta">SQUAT // 90 MIN // COMP BAR</span>
+                </td>
+                <td data-label="COACH">D. KOWALSKI</td>
+                <td data-label="RACKS">06 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="mon-bench-18" data-category="bench" data-block-time="MON 18:00" data-block-name="PAUSE BENCH">
+                <td class="cell-time" data-label="TIME">MON 18:00</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">PAUSE BENCH</span>
+                  <span class="cell-block-meta">BENCH // 75 MIN // COMP COMMAND</span>
+                </td>
+                <td data-label="COACH">M. SATO</td>
+                <td data-label="RACKS">08 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="tue-deadlift-07" data-category="deadlift" data-block-time="TUE 07:00" data-block-name="CONVENTIONAL PULL">
+                <td class="cell-time" data-label="TIME">TUE 07:00</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">CONVENTIONAL PULL</span>
+                  <span class="cell-block-meta">DEADLIFT // 90 MIN // STIFF BAR</span>
+                </td>
+                <td data-label="COACH">R. ALVAREZ</td>
+                <td data-label="RACKS">05 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="tue-sled-19" data-category="sled" data-block-time="TUE 19:00" data-block-name="PROWLER SLED">
+                <td class="cell-time" data-label="TIME">TUE 19:00</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">PROWLER SLED</span>
+                  <span class="cell-block-meta">SLED // 45 MIN // 30M LANE</span>
+                </td>
+                <td data-label="COACH">T. OKAFOR</td>
+                <td data-label="RACKS">04 LANES</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="wed-squat-17" data-category="squat" data-block-time="WED 17:30" data-block-name="TEMPO SQUAT">
+                <td class="cell-time" data-label="TIME">WED 17:30</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">TEMPO SQUAT</span>
+                  <span class="cell-block-meta">SQUAT // 75 MIN // 3-1-0 CADENCE</span>
+                </td>
+                <td data-label="COACH">D. KOWALSKI</td>
+                <td data-label="RACKS">06 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="thu-bench-06" data-category="bench" data-block-time="THU 06:30" data-block-name="VOLUME BENCH">
+                <td class="cell-time" data-label="TIME">THU 06:30</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">VOLUME BENCH</span>
+                  <span class="cell-block-meta">BENCH // 75 MIN // HYPERTROPHY</span>
+                </td>
+                <td data-label="COACH">M. SATO</td>
+                <td data-label="RACKS">08 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="thu-deadlift-18" data-category="deadlift" data-block-time="THU 18:30" data-block-name="DEFICIT DEADLIFT">
+                <td class="cell-time" data-label="TIME">THU 18:30</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">DEFICIT DEADLIFT</span>
+                  <span class="cell-block-meta">DEADLIFT // 90 MIN // 2IN PULL</span>
+                </td>
+                <td data-label="COACH">R. ALVAREZ</td>
+                <td data-label="RACKS">05 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="fri-sled-07" data-category="sled" data-block-time="FRI 07:00" data-block-name="HEAVY DRAG">
+                <td class="cell-time" data-label="TIME">FRI 07:00</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">HEAVY DRAG</span>
+                  <span class="cell-block-meta">SLED // 45 MIN // HARNESS + STRAP</span>
+                </td>
+                <td data-label="COACH">T. OKAFOR</td>
+                <td data-label="RACKS">04 LANES</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="sat-sbd-09" data-category="squat" data-block-time="SAT 09:00" data-block-name="MOCK MEET SQUAT">
+                <td class="cell-time" data-label="TIME">SAT 09:00</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">MOCK MEET SQUAT</span>
+                  <span class="cell-block-meta">SQUAT // 120 MIN // FULL JUDGING</span>
+                </td>
+                <td data-label="COACH">D. KOWALSKI</td>
+                <td data-label="RACKS">09 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+
+              <tr data-block-id="sat-deadlift-12" data-category="deadlift" data-block-time="SAT 12:00" data-block-name="SPEED PULLS">
+                <td class="cell-time" data-label="TIME">SAT 12:00</td>
+                <td data-label="BLOCK">
+                  <span class="cell-block-name">SPEED PULLS</span>
+                  <span class="cell-block-meta">DEADLIFT // 60 MIN // BANDS + STEEL</span>
+                </td>
+                <td data-label="COACH">R. ALVAREZ</td>
+                <td data-label="RACKS">06 / 18</td>
+                <td data-label="ACTION">
+                  <button class="reserve-btn" type="button" data-reserve-btn aria-pressed="false">RESERVE</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Bottom Summary Bar -->
+      <section class="summary-bar" aria-live="polite" aria-label="Reserved blocks summary">
+        <div>
+          <div class="summary-count" data-summary-count>0 BLOCKS SELECTED</div>
+          <div class="summary-list" data-summary-list>NO BLOCKS RESERVED YET. CLICK RESERVE TO ADD.</div>
+        </div>
+        <div class="summary-actions">
+          <button class="btn btn-secondary btn-sm" type="button" data-summary-clear disabled>CLEAR</button>
+          <a class="btn btn-primary btn-sm" href="visit.html#booking-form" data-summary-confirm>CONFIRM AT VISIT</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-cell">
+          <span class="footer-brand">BLOCK 24</span>
+          <p class="footer-text">412 Dockyard Ave, Bay 24<br>Industrial North</p>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">HOURS</span>
+          <p class="footer-text">OPEN 24/7 / KEYCARD ACCESS<br>COACHED BLOCKS: MON-SAT</p>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">NAVIGATION</span>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a class="footer-link" href="index.html">HOME</a>
+            <a class="footer-link" href="programs.html" aria-current="page">PROGRAMS</a>
+            <a class="footer-link" href="visit.html">VISIT</a>
+          </nav>
+        </div>
+
+        <div class="footer-cell">
+          <span class="footer-heading">ACCESS</span>
+          <p class="footer-text">DAY PASS: $20<br>MONTHLY: $65 FLAT</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>NO CONTRACT. NO NOISE.</span>
+        <span>BLOCK 24 STRENGTH CO-OP</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

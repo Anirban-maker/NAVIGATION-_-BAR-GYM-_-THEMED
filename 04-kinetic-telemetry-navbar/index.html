@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic Lab — Performance Gym Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../shared/touch-motion.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="kl-header" id="siteHeader">
+    <nav class="kl-nav" aria-label="Primary">
+      <div class="kl-left">
+        <a href="#top" class="kl-brand">
+          <svg class="kl-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2" />
+            <path d="M8.5 14H12L14 9L16 19L18 14H19.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="kl-wordmark">Kinetic</span>
+        </a>
+
+        <ul class="kl-links" id="desktopNavList">
+          <li class="kl-active-indicator" id="activeIndicator" aria-hidden="true"></li>
+          <li class="kl-nav-item has-mega">
+            <button
+              type="button"
+              class="kl-link"
+              id="trainingTrigger"
+              aria-expanded="false"
+              aria-controls="trainingMega"
+              aria-haspopup="true"
+            >
+              <span>Training</span>
+              <svg class="kl-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <div class="kl-mega" id="trainingMega" role="region" aria-label="Training programs" hidden>
+              <div class="kl-mega-grid">
+                <a href="#barbell-lab" class="kl-mega-item">
+                  <svg class="kl-mega-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" />
+                  </svg>
+                  <span class="kl-mega-copy">
+                    <span class="kl-mega-title">Velocity Barbell</span>
+                    <span class="kl-mega-desc">Sensor-tracked squats, pulls, and presses</span>
+                  </span>
+                </a>
+                <a href="#metabolic" class="kl-mega-item">
+                  <svg class="kl-mega-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                  </svg>
+                  <span class="kl-mega-copy">
+                    <span class="kl-mega-title">Metabolic Engine</span>
+                    <span class="kl-mega-desc">Zone 2 to peak output intervals</span>
+                  </span>
+                </a>
+                <a href="#recovery" class="kl-mega-item">
+                  <svg class="kl-mega-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                  <span class="kl-mega-copy">
+                    <span class="kl-mega-title">Thermal Recovery</span>
+                    <span class="kl-mega-desc">Dry sauna, cold plunge, compression</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="kl-nav-item"><a href="#zones" class="kl-link is-active" aria-current="page">Zones</a></li>
+          <li class="kl-nav-item"><a href="#coaching" class="kl-link">Coaching</a></li>
+          <li class="kl-nav-item"><a href="#membership" class="kl-link">Membership</a></li>
+        </ul>
+      </div>
+
+      <div class="kl-right">
+        <button
+          type="button"
+          class="kl-search-trigger"
+          id="searchTrigger"
+          aria-label="Search classes, coaches, and zones"
+          aria-keyshortcuts="/"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="kl-search-label">Find</span>
+          <kbd class="kl-kbd" aria-hidden="true">/</kbd>
+        </button>
+
+        <div class="kl-capacity" role="status" aria-live="polite" aria-label="Gym floor occupancy 64 percent, moderate availability">
+          <span class="kl-status-dot" aria-hidden="true"></span>
+          <span class="kl-capacity-text">64% open</span>
+        </div>
+
+        <a href="#book" class="kl-cta">Book session</a>
+
+        <button
+          type="button"
+          class="kl-menu-btn"
+          id="menuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Sheet -->
+    <div class="kl-drawer" id="mobileDrawer" hidden>
+      <ul class="kl-drawer-list">
+        <li><a href="#barbell-lab" class="kl-drawer-link">Velocity Barbell</a></li>
+        <li><a href="#metabolic" class="kl-drawer-link">Metabolic Engine</a></li>
+        <li><a href="#recovery" class="kl-drawer-link">Thermal Recovery</a></li>
+        <li><a href="#zones" class="kl-drawer-link is-active" aria-current="page">Zones</a></li>
+        <li><a href="#coaching" class="kl-drawer-link">Coaching</a></li>
+        <li><a href="#membership" class="kl-drawer-link">Membership</a></li>
+      </ul>
+      <div class="kl-drawer-footer">
+        <div class="kl-capacity">
+          <span class="kl-status-dot" aria-hidden="true"></span>
+          <span class="kl-capacity-text">Floor occupancy: 64% open</span>
+        </div>
+        <a href="#book" class="kl-cta kl-cta-full">Book session</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Instant Command Search Dialog (no animation per high-frequency keyboard action rule) -->
+  <dialog class="kl-dialog" id="searchDialog" aria-labelledby="searchDialogTitle">
+    <div class="kl-dialog-header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <label for="commandInput" id="searchDialogTitle" class="sr-only">Search classes, coaches, and zones</label>
+      <input
+        type="search"
+        id="commandInput"
+        class="kl-dialog-input"
+        placeholder="Search classes, racks, or coaches..."
+        autocomplete="off"
+      />
+      <button type="button" class="kl-dialog-close" id="searchCloseBtn" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="kl-dialog-results" id="commandResults" role="listbox" aria-label="Search suggestions">
+      <li><a href="#barbell-lab" class="kl-result-item"><span>Velocity Barbell — Rack Bay A</span><span class="kl-result-meta">12:30 PM</span></a></li>
+      <li><a href="#metabolic" class="kl-result-item"><span>Metabolic Engine — Turf Lab</span><span class="kl-result-meta">01:15 PM</span></a></li>
+      <li><a href="#recovery" class="kl-result-item"><span>Cold Plunge &amp; Sauna Circuit</span><span class="kl-result-meta">Open now</span></a></li>
+      <li><a href="#coaching" class="kl-result-item"><span>Book 1-on-1 Form Assessment</span><span class="kl-result-meta">Coaching</span></a></li>
+    </ul>
+    <p class="kl-empty-state" id="emptyState" hidden>No matching sessions found. Try searching for "barbell", "turf", or "sauna".</p>
+  </dialog>
+
+  <main id="main-content" class="kl-demo">
+    <section class="kl-hero" id="top">
+      <div class="kl-hero-inner">
+        <h1>Precision strength, built around live floor data.</h1>
+        <p>Press <kbd class="kl-kbd">/</kbd> to jump into instant search, click Training for the origin-aware mega panel, or resize below 900px to test the mobile sheet.</p>
+        <div class="kl-metrics">
+          <div class="kl-metric">
+            <span class="kl-metric-val">14</span>
+            <span class="kl-metric-label">Competition racks free</span>
+          </div>
+          <div class="kl-metric">
+            <span class="kl-metric-val">180ms</span>
+            <span class="kl-metric-label">Popover response curve</span>
+          </div>
+          <div class="kl-metric">
+            <span class="kl-metric-val">44px+</span>
+            <span class="kl-metric-label">Accessible tap targets</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kl-scroll-zone" id="zones">
+      <h2>Scroll to inspect sticky surface elevation</h2>
+      <p>Notice the navigation backdrop deepens smoothly once you scroll past 24px without causing layout shift.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="../shared/touch-motion.js" defer></script>
+</body>
+</html>

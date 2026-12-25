@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Pulse — Cyber-Gym Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cyber-nav-wrapper">
+    <nav class="cyber-nav" aria-label="Main Navigation">
+      <!-- Brand Logo -->
+      <a href="#" class="nav-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="#00f0ff" stroke-width="2" />
+            <path d="M9 14H12L14 9L16 19L18 14H20" stroke="#ff00aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">APEX<span class="accent">CORE</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="#programs" class="nav-link active">Programs</a></li>
+        <li><a href="#labs" class="nav-link">Bio-Labs</a></li>
+        <li><a href="#trainers" class="nav-link">Coaches</a></li>
+        <li><a href="#membership" class="nav-link">Membership</a></li>
+      </ul>
+
+      <!-- Right Actions -->
+      <div class="nav-actions">
+        <div class="live-status" title="Live Club Capacity">
+          <span class="pulse-dot"></span>
+          <span>LIVE: 74%</span>
+        </div>
+        <a href="#join" class="cta-btn">Book Trial</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <ul class="mobile-links">
+        <li><a href="#programs" class="mobile-link active">Programs</a></li>
+        <li><a href="#labs" class="mobile-link">Bio-Labs</a></li>
+        <li><a href="#trainers" class="mobile-link">Coaches</a></li>
+        <li><a href="#membership" class="mobile-link">Membership</a></li>
+      </ul>
+      <div class="mobile-footer">
+        <div class="live-status">
+          <span class="pulse-dot"></span>
+          <span>CLUB CAPACITY: 74%</span>
+        </div>
+        <a href="#join" class="cta-btn full-width">Book Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Backdrop Content -->
+  <main class="demo-hero">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <p class="eyebrow">01 / NEON PULSE NAVBAR</p>
+    <h1>TRAIN IN THE <span class="gradient-text">FUTURE</span></h1>
+    <p class="subtitle">Glassmorphic dark-mode navigation with live club capacity telemetry and neon cyan/magenta accents.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

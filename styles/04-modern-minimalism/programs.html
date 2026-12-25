@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programs — Calmform</title>
+    <meta
+      name="description"
+      content="Explore Calmform's three calm disciplines: Strength Foundations, Reformer & Control, and Breath & Mobility."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-bar">
+          <a class="brand" href="index.html" aria-label="Calmform home">
+            <svg
+              class="brand-mark"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <circle cx="12" cy="12" r="2.75" fill="#244F40" />
+            </svg>
+            <span>Calmform</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="programs.html" aria-current="page">Programs</a>
+            <a class="nav-link" href="visit.html">Visit</a>
+          </nav>
+
+          <div class="header-actions">
+            <a class="btn btn-primary btn-header" href="visit.html">Book trial</a>
+            <button
+              class="menu-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Open navigation menu"
+              data-drawer-toggle
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <line x1="3" y1="7" x2="17" y2="7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="3" y1="13" x2="17" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" hidden data-drawer-backdrop></div>
+    <aside
+      id="mobile-drawer"
+      class="mobile-drawer"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <div class="drawer-header">
+        <a class="brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="2.75" fill="#244F40" />
+          </svg>
+          <span>Calmform</span>
+        </a>
+        <button
+          class="drawer-close"
+          type="button"
+          aria-label="Close navigation menu"
+          data-drawer-close
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <line x1="4" y1="4" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="14" y1="4" x2="4" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile primary">
+        <a class="drawer-link" href="index.html">Home</a>
+        <a class="drawer-link" href="programs.html" aria-current="page">Programs</a>
+        <a class="drawer-link" href="visit.html">Visit</a>
+      </nav>
+      <a class="btn btn-primary drawer-cta" href="visit.html">Book a trial</a>
+    </aside>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="hero-eyebrow">Practice guide</p>
+          <h1 class="page-title">Three calm disciplines.</h1>
+          <p class="page-lead">
+            Every session runs fifty minutes with twelve spots maximum, pairing measured effort with unhurried coaching.
+          </p>
+        </div>
+      </section>
+
+      <section aria-label="Discipline filters and cards">
+        <div class="container">
+          <div class="filter-bar" role="group" aria-label="Filter disciplines">
+            <button
+              class="filter-chip"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            <button
+              class="filter-chip"
+              type="button"
+              data-filter="low-impact"
+              aria-pressed="false"
+            >
+              Low Impact
+            </button>
+            <button
+              class="filter-chip"
+              type="button"
+              data-filter="strength"
+              aria-pressed="false"
+            >
+              Strength
+            </button>
+            <button
+              class="filter-chip"
+              type="button"
+              data-filter="recovery"
+              aria-pressed="false"
+            >
+              Recovery
+            </button>
+          </div>
+
+          <div class="programs-grid">
+            <article
+              class="program-card"
+              data-program-card
+              data-categories="strength"
+            >
+              <div class="program-meta-top">
+                <span class="program-tag">Strength</span>
+                <span class="program-duration">50 min</span>
+              </div>
+              <h2 class="program-title">Strength Foundations</h2>
+              <p class="program-desc">
+                Tempo-controlled compound lifts using free weights and cables. Built to develop durable force without rushing between sets.
+              </p>
+              <dl class="program-details">
+                <div class="program-detail-row">
+                  <dt>Intensity</dt>
+                  <dd>Moderate – High</dd>
+                </div>
+                <div class="program-detail-row">
+                  <dt>Class size</dt>
+                  <dd>10 max</dd>
+                </div>
+                <div class="program-detail-row">
+                  <dt>Equipment</dt>
+                  <dd>Dumbbells, kettlebells, rack</dd>
+                </div>
+              </dl>
+              <div class="program-footer">
+                <a class="text-link" href="visit.html?program=strength">
+                  Book Strength Foundations
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="program-card"
+              data-program-card
+              data-categories="low-impact strength"
+            >
+              <div class="program-meta-top">
+                <span class="program-tag">Low Impact · Strength</span>
+                <span class="program-duration">50 min</span>
+              </div>
+              <h2 class="program-title">Reformer &amp; Control</h2>
+              <p class="program-desc">
+                Spring-resisted alignment work focused on deep trunk stability, balanced limb strength, and clean spinal articulation.
+              </p>
+              <dl class="program-details">
+                <div class="program-detail-row">
+                  <dt>Intensity</dt>
+                  <dd>Moderate</dd>
+                </div>
+                <div class="program-detail-row">
+                  <dt>Class size</dt>
+                  <dd>12 max</dd>
+                </div>
+                <div class="program-detail-row">
+                  <dt>Equipment</dt>
+                  <dd>Oak reformer, box, straps</dd>
+                </div>
+              </dl>
+              <div class="program-footer">
+                <a class="text-link" href="visit.html?program=reformer">
+                  Book Reformer &amp; Control
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="program-card"
+              data-program-card
+              data-categories="low-impact recovery"
+            >
+              <div class="program-meta-top">
+                <span class="program-tag">Low Impact · Recovery</span>
+                <span class="program-duration">50 min</span>
+              </div>
+              <h2 class="program-title">Breath &amp; Mobility</h2>
+              <p class="program-desc">
+                Guided joint range training paired with nasal breathing cadences to restore tissue length and quiet the nervous system.
+              </p>
+              <dl class="program-details">
+                <div class="program-detail-row">
+                  <dt>Intensity</dt>
+                  <dd>Gentle</dd>
+                </div>
+                <div class="program-detail-row">
+                  <dt>Class size</dt>
+                  <dd>12 max</dd>
+                </div>
+                <div class="program-detail-row">
+                  <dt>Equipment</dt>
+                  <dd>Cork blocks, strap, bolster</dd>
+                </div>
+              </dl>
+              <div class="program-footer">
+                <a class="text-link" href="visit.html?program=mobility">
+                  Book Breath &amp; Mobility
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <p class="filter-empty" hidden data-filter-empty>
+            No disciplines match this filter. Select All to view the full practice guide.
+          </p>
+        </div>
+      </section>
+
+      <section class="comparison-section" aria-labelledby="comparison-heading">
+        <div class="container">
+          <h2 id="comparison-heading" class="section-heading">
+            At a glance
+          </h2>
+          <p class="section-subtext">
+            Compare focus, pace, and setup across all three studio practices.
+          </p>
+
+          <div class="table-wrap" role="region" aria-label="Program comparison table" tabindex="0">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Discipline</th>
+                  <th scope="col">Primary Focus</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Intensity</th>
+                  <th scope="col">Max Group</th>
+                  <th scope="col">Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-program-row data-categories="strength">
+                  <th scope="row">Strength Foundations</th>
+                  <td>Compound force &amp; tempo</td>
+                  <td>50 min</td>
+                  <td>Moderate – High</td>
+                  <td>10</td>
+                  <td>Long-term resilience</td>
+                </tr>
+                <tr data-program-row data-categories="low-impact strength">
+                  <th scope="row">Reformer &amp; Control</th>
+                  <td>Trunk stability &amp; alignment</td>
+                  <td>50 min</td>
+                  <td>Moderate</td>
+                  <td>12</td>
+                  <td>Precision &amp; joint care</td>
+                </tr>
+                <tr data-program-row data-categories="low-impact recovery">
+                  <th scope="row">Breath &amp; Mobility</th>
+                  <td>Range of motion &amp; down-regulation</td>
+                  <td>50 min</td>
+                  <td>Gentle</td>
+                  <td>12</td>
+                  <td>Recovery &amp; balance</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="invitation-band" aria-label="Trial booking invitation">
+        <div class="container">
+          <div class="invitation-inner">
+            <div>
+              <h2 class="section-heading">Start with a single quiet session.</h2>
+              <p class="quick-select-desc">
+                First trial classes are $18 and open across morning, midday, and evening windows.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="visit.html">Book a trial</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="12" cy="12" r="2.75" fill="#244F40" />
+              </svg>
+              <span>Calmform</span>
+            </a>
+            <p class="footer-tagline">
+              Small-group conditioning, reformer control, and guided recovery.
+            </p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer">
+            <a class="footer-link" href="index.html">Home</a>
+            <a class="footer-link" href="programs.html" aria-current="page">Programs</a>
+            <a class="footer-link" href="visit.html">Visit</a>
+          </nav>
+
+          <div class="footer-meta">
+            <span>214 Alder Street, Suite 2B · Daily 06:00 – 20:30</span>
+            <span>© 2026 Calmform Studio</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
