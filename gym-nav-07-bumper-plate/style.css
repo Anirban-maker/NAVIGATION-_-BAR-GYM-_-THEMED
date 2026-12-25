@@ -1,6 +1,5 @@
 /* =========================================================
-   07. Bumper Plate Edge — 3-Layer Tokens
-   Source: design-specs/07-bumper-plate-edge.md
+   07. Bumper Plate Edge — Dummy Style
    ========================================================= */
 :root {
   --prim-canvas: #12161a;
@@ -11,19 +10,6 @@
 
   --prim-title-gold: #e3b886;
   --prim-title-white: #ffffff;
-
-  --prim-rubber-top: #3d4043;
-  --prim-rubber-mid: #25272a;
-  --prim-rubber-edge: #161719;
-  --prim-rubber-deep: #0b0c0e;
-
-  --prim-hub-hi: #b8bcc0;
-  --prim-hub-low: #5a5e62;
-
-  --prim-amber: #fdcd62;
-  --prim-amber-glow: rgba(253, 205, 98, 0.55);
-  --prim-silver: #c8cdd2;
-  --prim-ink-muted: #9aa6b4;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -46,6 +32,7 @@ body {
   font-family: var(--font-ui);
   line-height: 1.5;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
@@ -58,44 +45,45 @@ body {
   z-index: 2000;
   padding: 10px 16px;
   border-radius: 6px;
-  background: var(--prim-amber);
-  color: var(--prim-canvas);
+  background: #f8d074;
+  color: #0e1013;
   font-weight: 600;
   text-decoration: none;
 }
 
 .skip-link:focus {
   top: 12px;
-  outline: 2px solid var(--prim-title-white);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--prim-amber);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .stage {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.25rem;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .card-shell {
   width: 100%;
-  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(2.2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 4vw, 2.75rem);
   border-radius: 26px;
-  background: var(--prim-card-bg);
-  border: 1px solid var(--prim-card-border);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-shadow:
     inset 0 1px 0 var(--prim-card-highlight),
     0 24px 60px var(--prim-card-shadow);
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.25rem;
+  overflow: hidden;
 }
 
 .spec-heading {
@@ -106,189 +94,81 @@ body {
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   font-weight: 700;
   letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
 }
 
 .spec-num { color: var(--prim-title-gold); }
 .spec-title { color: var(--prim-title-white); }
 
-/* Bumper Plate Low-Angle Cylinder */
-.plate-stage {
-  position: relative;
-  width: min(860px, 100%);
-  margin: 0 auto;
-  padding-bottom: 14px;
-}
-
-.plate-stage::after {
-  content: '';
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  bottom: 0;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, transparent 72%);
-  z-index: 0;
-}
-
-/* Foreshortened Rubber Top Plane */
-.plate-top-face {
-  position: relative;
-  z-index: 1;
+/* Bumper Plate Navigation */
+.bumper-plate {
   width: 100%;
-  height: clamp(64px, 9.5vw, 96px);
-  margin-bottom: clamp(-38px, -4.5vw, -26px);
-  border-radius: 50% / 100% 100% 60% 60%;
-  background:
-    radial-gradient(ellipse 46% 70% at 50% 45%, #303336 0%, #202225 60%, #151719 100%),
-    repeating-radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px);
-  border: 2px solid var(--prim-rubber-top);
-  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.14);
+  max-width: 1040px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.emboss {
-  position: absolute;
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: #16181a;
-  text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.12), 0 1px 1px rgba(0, 0, 0, 0.8);
-  letter-spacing: 0.12em;
-  transform: scaleY(0.38);
-  user-select: none;
-}
-
-.emboss-left { left: 10%; font-size: clamp(1.6rem, 3vw, 2.5rem); }
-.emboss-right { right: 10%; font-size: clamp(1.6rem, 3vw, 2.5rem); }
-.emboss-front { bottom: 6px; font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: 0.24em; }
-
-/* Brushed Steel Center Hub Collar */
-.plate-hub {
-  width: clamp(92px, 14vw, 142px);
-  height: clamp(26px, 3.8vw, 38px);
-  border-radius: 50%;
-  background: linear-gradient(180deg, #4b4f54 0%, #26292c 100%);
-  border: 2px solid #595d62;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
-}
-
-.hub-bore {
-  width: 58%;
-  height: 54%;
-  border-radius: 50%;
-  background: linear-gradient(180deg, var(--prim-hub-hi) 0%, var(--prim-hub-low) 52%, #181a1c 100%);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.78);
-}
-
-/* Curved Vertical Rubber Sidewall Navigation */
-.plate-sidewall {
+/* Single Bumper Plate with Navigation Wrapped */
+.single-plate {
   position: relative;
-  z-index: 2;
-  min-height: clamp(96px, 13vw, 126px);
-  padding: clamp(20px, 3vw, 28px) clamp(18px, 3.5vw, 42px) clamp(14px, 2vw, 20px);
-  border-radius: 26px 26px 46px 46px / 22px 22px 34px 34px;
-  background:
-    repeating-radial-gradient(circle at 14% 40%, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
-    linear-gradient(90deg, #0d0e10 0%, var(--prim-rubber-mid) 22%, #2f3236 50%, var(--prim-rubber-mid) 78%, #0d0e10 100%),
-    linear-gradient(180deg, var(--prim-rubber-top) 0%, var(--prim-rubber-edge) 55%, var(--prim-rubber-deep) 100%);
-  background-blend-mode: overlay, normal, normal;
-  border-top: 2px solid #484c52;
-  border-bottom: 2px solid #090a0c;
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.14),
-    inset 0 -10px 16px rgba(0, 0, 0, 0.72),
-    0 18px 34px rgba(0, 0, 0, 0.75);
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(6px, 1.5vw, 18px);
-}
-
-.rim-item {
+  min-height: 200px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 54px;
-  border-radius: 8px;
-  color: var(--prim-silver);
+  text-decoration: none;
+  color: var(--prim-text-dark);
+  background: #1a1a1a;
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 140ms var(--ease-out-strong), filter 160ms ease;
+}
+
+.single-plate:active {
+  transform: scale(0.96);
+}
+
+.single-plate.is-active {
+  background: #FDCD62;
+  box-shadow:
+    0 0 0 3px #FDCD62,
+    0 4px 12px rgba(253, 205, 98, 0.4),
+    inset 0 2px 4px rgba(253, 205, 98, 0.3);
+}
+
+.single-plate:hover:not(.is-active) {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+.plate-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
+}
+
+.plate-label {
   font-family: var(--font-display);
-  font-size: clamp(0.76rem, 1.4vw, 1.05rem);
+  font-size: clamp(0.88rem, 1.9vw, 1.38rem);
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 150ms ease, text-shadow 150ms ease, transform 120ms var(--ease-out-strong);
-}
-
-/* Subtle cylinder edge perspective compression */
-.rim-item:nth-child(1) { transform: perspective(480px) rotateY(14deg) translateY(-2px); }
-.rim-item:nth-child(2) { transform: perspective(480px) rotateY(8deg) translateY(2px); }
-.rim-item:nth-child(3) { transform: perspective(480px) rotateY(3deg) translateY(4px); }
-.rim-item:nth-child(4) { transform: perspective(480px) rotateY(-3deg) translateY(4px); }
-.rim-item:nth-child(5) { transform: perspective(480px) rotateY(-8deg) translateY(2px); }
-.rim-item:nth-child(6) { transform: perspective(480px) rotateY(-14deg) translateY(-2px); }
-
-.rim-item.is-active {
-  color: var(--prim-amber);
-  text-shadow: 0 0 12px var(--prim-amber-glow);
-}
-
-.rim-item.is-active svg {
-  filter: drop-shadow(0 0 8px var(--prim-amber-glow));
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .rim-item:hover:not(.is-active) {
-    color: var(--prim-title-white);
-  }
-}
-
-/* Readout */
-.demo-readout {
-  max-width: 58ch;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
+  color: #fff;
 }
 
-.readout-status {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--prim-amber);
-}
-
-.readout-desc { color: var(--prim-title-white); font-size: 1rem; }
-.readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
-
-@media (max-width: 680px) {
-  .plate-top-face {
-    display: none;
-  }
-
-  .plate-sidewall {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-radius: 18px;
-    padding: 18px 12px;
-  }
-
-  .rim-item {
-    transform: none !important;
+@media (max-width: 640px) {
+  .single-plate {
+    min-height: 120px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rim-item {
+  .single-plate,
+  .plate-icon {
     transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

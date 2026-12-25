@@ -1,6 +1,5 @@
 /* =========================================================
-   10. Cable Pulley Track — 3-Layer Tokens
-   Source: design-specs/10-cable-pulley-track.md
+   10. Cable Pulley Track — Dummy Style
    ========================================================= */
 :root {
   --prim-canvas: #12161a;
@@ -11,18 +10,6 @@
 
   --prim-title-gold: #e3b886;
   --prim-title-white: #ffffff;
-
-  --prim-backplate: #19191c;
-  --prim-backplate-hi: #303236;
-  --prim-silver-hi: #eff1f0;
-  --prim-silver-mid: #a7acb0;
-  --prim-silver-low: #6c7075;
-
-  --prim-gold-hi: #f6cf63;
-  --prim-gold-mid: #e3b13d;
-  --prim-gold-low: #a67b19;
-  --prim-engraved: #1c1d20;
-  --prim-ink-muted: #9aa6b4;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -45,6 +32,7 @@ body {
   font-family: var(--font-ui);
   line-height: 1.5;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
@@ -57,44 +45,45 @@ body {
   z-index: 2000;
   padding: 10px 16px;
   border-radius: 6px;
-  background: var(--prim-gold-mid);
-  color: var(--prim-canvas);
+  background: #f8d074;
+  color: #0e1013;
   font-weight: 600;
   text-decoration: none;
 }
 
 .skip-link:focus {
   top: 12px;
-  outline: 2px solid var(--prim-title-white);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--prim-gold-hi);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .stage {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.25rem;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .card-shell {
   width: 100%;
-  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(3.4rem, 5.5vw, 4.6rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 4vw, 2.75rem);
   border-radius: 26px;
-  background: var(--prim-card-bg);
-  border: 1px solid var(--prim-card-border);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-shadow:
     inset 0 1px 0 var(--prim-card-highlight),
     0 24px 60px var(--prim-card-shadow);
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.25rem;
+  overflow: hidden;
 }
 
 .spec-heading {
@@ -105,251 +94,81 @@ body {
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   font-weight: 700;
   letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
 }
 
 .spec-num { color: var(--prim-title-gold); }
 .spec-title { color: var(--prim-title-white); }
 
-/* Brushed Steel Mounting Backplate */
-.track-plate {
-  position: relative;
-  display: grid;
-  grid-template-columns: clamp(82px, 12vw, 128px) minmax(0, 1fr) clamp(82px, 12vw, 128px);
-  align-items: center;
-  gap: clamp(8px, 1.6vw, 18px);
-  padding: clamp(16px, 2.4vw, 24px) clamp(12px, 2vw, 20px);
-  border-radius: 8px;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 5px),
-    linear-gradient(180deg, var(--prim-backplate-hi) 0%, var(--prim-backplate) 24%, #111214 85%, #0c0d0f 100%);
-  border: 1px solid #35383d;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.2),
-    0 22px 42px rgba(0, 0, 0, 0.72);
-}
-
-.plate-bolt {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f4f6f7 0%, #6f7479 65%, #232629 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-}
-
-.b-tl { top: 8px; left: 8px; }
-.b-tr { top: 8px; right: 8px; }
-.b-bl { bottom: 8px; left: 8px; }
-.b-br { bottom: 8px; right: 8px; }
-
-/* Parallel Braided Steel Cables */
-.steel-cable {
-  position: absolute;
-  left: 56px;
-  right: 56px;
-  height: 7px;
-  background:
-    repeating-linear-gradient(125deg, #c7cccf 0 3px, #585c61 3px 5px, #8e9398 5px 7px);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
-  z-index: 1;
-}
-
-.cable-top { top: 24px; }
-.cable-bot { bottom: 24px; }
-
-.pulley-wheel {
-  position: relative;
-  z-index: 2;
+/* Cable Pulley Track Navigation */
+.cable-pulley {
   width: 100%;
-  height: auto;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
-  transition: transform 420ms var(--ease-out-strong);
-}
-
-/* 6 Suspended Cross/Plus-Shaped Dog Tags */
-.tags-row {
-  position: relative;
-  z-index: 3;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(4px, 1vw, 12px);
-  align-items: start;
-  margin-top: -18px;
+  gap: 1rem;
 }
 
-.tag-item {
+/* 6 Dog-Tag Navigation Items */
+.dog-tag {
+  position: relative;
+  min-height: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-decoration: none;
+  color: var(--prim-text-dark);
+  background: #353535;
+  border-radius: 6px;
   cursor: pointer;
-  transition: transform 160ms var(--ease-out-strong);
+  overflow: hidden;
+  transition: transform 140ms var(--ease-out-strong), filter 160ms ease;
 }
 
-.tag-item:active {
-  transform: translateY(2px) scale(0.97);
+.dog-tag:active {
+  transform: scale(0.96);
 }
 
-/* Brushed Steel Cable Shackle Clip */
-.shackle-clip {
-  position: relative;
-  width: 24px;
-  height: 16px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #eff1f0 0%, #80858a 55%, #46494d 100%);
-  border: 1px solid #1e2022;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
-  z-index: 2;
+.dog-tag.is-active {
+  background: #E3B13D;
+  box-shadow:
+    0 0 0 2px #E3B13D,
+    0 4px 12px rgba(227, 177, 61, 0.4),
+    inset 0 2px 4px rgba(227, 177, 61, 0.3);
 }
 
-.shackle-clip::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 10px;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 18px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #5d6166, #eff1f0, #5d6166);
+.dog-tag:hover:not(.is-active) {
+  filter: brightness(1.03);
+  transform: translateY(-2px);
 }
 
-/* Cross / Plus-Shaped Metal Tag Body */
-.tag-body {
-  position: relative;
-  width: 100%;
-  max-width: 96px;
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.7));
+.tag-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  filter: grayscale(30%);
 }
 
-.tag-hole-top,
-.tag-hole-bot {
-  position: relative;
-  width: 44%;
-  min-width: 34px;
-  height: 22px;
-  background: linear-gradient(180deg, var(--prim-silver-hi) 0%, var(--prim-silver-mid) 55%, var(--prim-silver-low) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tag-hole-top {
-  border-radius: 999px 999px 0 0;
-  margin-bottom: -4px;
-}
-
-.tag-hole-bot {
-  border-radius: 0 0 999px 999px;
-  margin-top: -4px;
-}
-
-.tag-hole-top::after,
-.tag-hole-bot::after {
-  content: '';
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--prim-backplate);
-  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
-}
-
-.tag-bar {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  min-height: 36px;
-  padding: 6px 4px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, var(--prim-silver-hi) 0%, var(--prim-silver-mid) 58%, var(--prim-silver-low) 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tag-text {
+.tag-label {
   font-family: var(--font-display);
-  font-size: clamp(0.72rem, 1.3vw, 0.98rem);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: var(--prim-engraved);
-  white-space: nowrap;
-}
-
-/* Active Anodized Yellow-Gold Metal Tag */
-.tag-item.is-active .tag-hole-top,
-.tag-item.is-active .tag-hole-bot,
-.tag-item.is-active .tag-bar {
-  background: linear-gradient(180deg, var(--prim-gold-hi) 0%, var(--prim-gold-mid) 54%, var(--prim-gold-low) 100%);
-}
-
-.tag-item.is-active .tag-body {
-  filter: drop-shadow(0 0 12px rgba(227, 177, 61, 0.36)) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.7));
-}
-
-/* Dangling Silver Teardrop Carabiner */
-.carabiner-clip {
-  position: absolute;
-  z-index: 5;
-  width: clamp(32px, 4.2vw, 44px);
-  height: auto;
-  transform: translateX(-50%);
-  pointer-events: none;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.75));
-  transition: left 260ms var(--ease-out-strong), top 260ms var(--ease-out-strong);
-}
-
-/* Readout */
-.demo-readout {
-  max-width: 58ch;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.readout-status {
-  font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: clamp(0.88rem, 1.9vw, 1.38rem);
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--prim-gold-mid);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
 }
 
-.readout-desc { color: var(--prim-title-white); font-size: 1rem; }
-.readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
-
-@media (max-width: 720px) {
-  .card-shell {
-    padding-bottom: 2.2rem;
-  }
-
-  .track-plate {
-    grid-template-columns: 1fr;
-  }
-
-  .pulley-wheel,
-  .steel-cable,
-  .carabiner-clip {
-    display: none;
-  }
-
-  .tags-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 10px;
-    margin-top: 0;
+@media (max-width: 640px) {
+  .dog-tag {
+    min-height: 80px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulley-wheel,
-  .carabiner-clip,
-  .tag-item {
+  .dog-tag,
+  .tag-icon {
     transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

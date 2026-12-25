@@ -1,6 +1,5 @@
 /* =========================================================
-   05. Weight Stack Pin Selector — 3-Layer Tokens
-   Source: design-specs/05-weight-stack-pin-selector.md
+   05. Weight Stack Pin Selector — Dummy Style
    ========================================================= */
 :root {
   --prim-canvas: #12161a;
@@ -11,21 +10,6 @@
 
   --prim-title-gold: #e3b886;
   --prim-title-white: #ffffff;
-
-  --prim-iron-top: #45494d;
-  --prim-iron-mid: #2b2e31;
-  --prim-iron-bot: #181a1c;
-  --prim-rod-hi: #e0e4e8;
-  --prim-rod-mid: #808283;
-  --prim-rod-low: #3a3d40;
-
-  --prim-home-glow: #faf1a1;
-  --prim-pin-yellow: #f4c028;
-  --prim-pin-hi: #ffe070;
-  --prim-axis-gold: #c8a24a;
-  --prim-callout: #e0e2e5;
-  --prim-inactive: #d0d4d8;
-  --prim-ink-muted: #9aa6b4;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -48,6 +32,7 @@ body {
   font-family: var(--font-ui);
   line-height: 1.5;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
@@ -60,44 +45,45 @@ body {
   z-index: 2000;
   padding: 10px 16px;
   border-radius: 6px;
-  background: var(--prim-pin-yellow);
-  color: var(--prim-canvas);
+  background: #f8d074;
+  color: #0e1013;
   font-weight: 600;
   text-decoration: none;
 }
 
 .skip-link:focus {
   top: 12px;
-  outline: 2px solid var(--prim-title-white);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--prim-home-glow);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 .stage {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.25rem;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .card-shell {
   width: 100%;
-  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 3.5vw, 2.6rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 4vw, 2.75rem);
   border-radius: 26px;
-  background: var(--prim-card-bg);
-  border: 1px solid var(--prim-card-border);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   box-shadow:
     inset 0 1px 0 var(--prim-card-highlight),
     0 24px 60px var(--prim-card-shadow);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  overflow: hidden;
 }
 
 .spec-heading {
@@ -108,255 +94,73 @@ body {
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   font-weight: 700;
   letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
 }
 
 .spec-num { color: var(--prim-title-gold); }
 .spec-title { color: var(--prim-title-white); }
 
-/* Engineering Callouts */
-.stack-diagram {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.callout {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-  color: var(--prim-callout);
-  line-height: 1.15;
-}
-
-.callout-sub {
-  font-size: 0.72rem;
-  color: var(--prim-ink-muted);
-}
-
-.callout-top {
-  align-items: center;
-  margin-left: -14%;
-}
-
-.line-top {
-  display: block;
-  width: 1px;
-  height: 22px;
-  background: var(--prim-callout);
-  opacity: 0.7;
-  margin-top: 4px;
-}
-
-.callouts-bottom {
-  display: flex;
-  justify-content: space-between;
-  padding: 6px 14% 0;
-}
-
-.callout-right {
-  text-align: right;
-  align-items: flex-end;
-}
-
-/* Weight Stack Assembly */
-.stack-rig {
-  position: relative;
-  display: grid;
-  grid-template-columns: clamp(32px, 5vw, 54px) minmax(0, 1fr) clamp(32px, 5vw, 54px);
-  align-items: center;
-  gap: clamp(18px, 4vw, 54px);
-  padding: 16px 0;
-}
-
-.end-bracket {
-  position: relative;
-  height: clamp(140px, 19vw, 192px);
-  background: linear-gradient(180deg, #3c4044 0%, #17191c 50%, #0d0e10 100%);
-  border: 1px solid #0b0c0e;
-  border-radius: 6px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 18px 28px rgba(0, 0, 0, 0.65);
-  z-index: 2;
-}
-
-.bolt {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle at 35% 35%, #d6dade 0%, #55595e 70%, #1e2022 100%);
-}
-
-.bolt.b1 { top: 10px; }
-.bolt.b2 { bottom: 10px; }
-
-.lanyard-anchor {
-  position: absolute;
-  right: -6px;
-  top: 56%;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid #9fa4aa;
-  background: #141619;
-}
-
-.pulley-hub {
-  position: absolute;
-  left: -8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #e6eaee 0%, #63676c 65%, #191b1e 100%);
-  border: 1px solid #0c0e10;
-}
-
-/* Twin Chrome Guide Rods & Right Cable */
-.guide-rod {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  height: clamp(12px, 1.8vw, 18px);
-  background: linear-gradient(180deg, #52565a 0%, var(--prim-rod-hi) 26%, var(--prim-rod-mid) 58%, var(--prim-rod-low) 100%);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
-  z-index: 1;
-}
-
-.rod-top { top: 26%; }
-.rod-bot { bottom: 26%; }
-
-.tension-cable {
-  position: absolute;
-  right: 42px;
-  left: 50%;
-  top: 50%;
-  height: 3px;
-  background: linear-gradient(90deg, #4b4f54 0%, #9da2a8 55%, #cdd2d6 100%);
-  z-index: 1;
-}
-
-/* 6 Horizontal Cast-Iron Plates */
-.plates-row {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 3px;
-  padding: 2px;
-  border-radius: 10px;
-  background: #0d0f11;
-  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.72);
-}
-
-.axis-dash {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 69%;
-  border-top: 1.5px dashed rgba(200, 162, 74, 0.52);
-  pointer-events: none;
-  z-index: 4;
-}
-
-.plate-btn {
-  position: relative;
-  min-height: clamp(120px, 16vw, 164px);
-  padding: 14px 4px 16px;
-  border-radius: 6px;
-  background:
-    repeating-radial-gradient(circle at 20% 40%, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, var(--prim-iron-top) 0%, var(--prim-iron-mid) 22%, #202326 80%, var(--prim-iron-bot) 100%);
-  box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.16),
-    inset 0 -6px 10px rgba(0, 0, 0, 0.6);
-  border: 1px solid #121417;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  text-decoration: none;
-  color: var(--prim-inactive);
-  cursor: pointer;
-  transition: transform 130ms var(--ease-out-strong), filter 150ms ease;
-}
-
-.plate-btn:active {
-  transform: translateY(1px) scale(0.985);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .plate-btn:hover:not(.is-active) {
-    filter: brightness(1.1);
-  }
-}
-
-.plate-top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-display);
-  font-size: clamp(0.76rem, 1.35vw, 1rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.plate-btn.is-active .plate-top {
-  color: var(--prim-home-glow);
-  text-shadow: 0 0 12px rgba(250, 241, 161, 0.55);
-}
-
-.plate-btn.is-active .plate-top svg {
-  filter: drop-shadow(0 0 8px rgba(250, 241, 161, 0.62));
-}
-
-.pin-hole {
-  position: relative;
-  z-index: 5;
-  width: clamp(16px, 2.2vw, 22px);
-  height: clamp(16px, 2.2vw, 22px);
-  border-radius: 50%;
-  background: radial-gradient(circle at 46% 42%, #8e4b3c 0%, #24100d 32%, #050506 72%);
-  border: 2px solid #101214;
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.95),
-    0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-/* Dynamic Yellow Selector Pin & Looping Steel Lanyard */
-.lanyard-svg {
-  position: absolute;
-  inset: 0;
+/* Weight Stack Navigation */
+.weight-stack {
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 6;
-  overflow: visible;
+  display: grid;
+  gap: 1rem;
 }
 
-.selector-pin {
-  position: absolute;
-  z-index: 7;
-  width: clamp(22px, 3vw, 30px);
-  height: clamp(22px, 3vw, 30px);
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 32%, var(--prim-pin-hi) 0%, var(--prim-pin-yellow) 52%, #b5820e 100%);
-  border: 2px solid #5e4100;
+/* 6 Cast-Iron Weight Plates */
+.weight-plate {
+  position: relative;
+  min-height: clamp(100px, 15vw, 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--prim-text-dark);
+  background:
+    linear-gradient(180deg, #36404a 0%, #2c3238 100%),
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.8) 0%, transparent 45%),
+    repeating-radial-gradient(circle at 15% 30%, rgba(91, 92, 89, 0.05) 0 1px, transparent 1px 4px);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 140ms var(--ease-out-strong), filter 160ms ease;
+}
+
+.weight-plate:active {
+  transform: scale(0.96);
+}
+
+.weight-plate.is-active {
+  background:
+    linear-gradient(180deg, #FAF1A1 0%, #F5E583 100%),
+    radial-gradient(circle at 20% 30%, #F4C028 0%, transparent 45%),
+    repeating-radial-gradient(circle at 15% 30%, #F4C028 0 1px, transparent 1px 4px);
   box-shadow:
-    0 0 14px rgba(244, 192, 40, 0.58),
-    0 4px 10px rgba(0, 0, 0, 0.7),
-    inset 0 2px 3px rgba(255, 255, 255, 0.65);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  transition: left 240ms var(--ease-out-strong), top 240ms var(--ease-out-strong);
+    0 0 0 2px #F4C028,
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 2px 3px rgba(250, 241, 161, 0.55),
+    inset 0 -3px 5px rgba(244, 192, 40, 0.45);
+}
+
+.weight-plate:hover:not(.is-active) {
+  filter: brightness(1.03);
+  transform: translateY(-2px);
+}
+
+.weight-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+}
+
+.weight-label {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2.05vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--prim-text-dark);
 }
 
 /* Readout */
@@ -373,38 +177,22 @@ body {
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--prim-pin-yellow);
+  color: #F4C028;
 }
 
 .readout-desc { color: var(--prim-title-white); font-size: 1rem; }
 .readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
 
-@media (max-width: 680px) {
-  .callout-top,
-  .callouts-bottom,
-  .end-bracket,
-  .guide-rod,
-  .tension-cable {
-    display: none;
-  }
-
-  .stack-rig {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .plates-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .axis-dash {
-    display: none;
+@media (max-width: 640px) {
+  .weight-plate {
+    min-height: 80px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .selector-pin,
-  .plate-btn {
+  .weight-plate,
+  .weight-icon {
     transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

@@ -1,9 +1,8 @@
 /* =========================================================
-   01. Digital Gym Timer / HIIT Clock
+   01. Digital Gym Timer / HIIT Clock — Dummy Style
    3-Layer Tokens matched to design-specs/01-digital-gym-timer.md
    ========================================================= */
 :root {
-  /* Layer 1: Primitive */
   --prim-canvas: #12161a;
   --prim-card-bg: #15191c;
   --prim-card-border: #262b30;

@@ -1,5 +1,5 @@
 /* =========================================================
-   02. Chalk Block — 3-Layer Tokens
+   02. Chalk Block — Dummy Style
    Source: design-specs/02-chalk-block.md
    ========================================================= */
 :root {
@@ -68,7 +68,7 @@ body {
 .skip-link:focus {
   top: 12px;
   outline: 2px solid var(--prim-title-white);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 :where(a, button):focus-visible {
@@ -148,6 +148,7 @@ body {
     0 4px 10px rgba(0, 0, 0, 0.55);
 }
 
+/* 6 Pressed Magnesium-Carbonate Chalk Blocks */
 .chalk-block {
   position: relative;
   min-height: clamp(86px, 12vw, 126px);
@@ -222,17 +223,6 @@ body {
   border-radius: 3px;
   border: 2px solid transparent;
   transition: background 180ms var(--ease-out-strong), border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.chalk-label {
-  font-family: var(--font-display);
-  font-size: clamp(0.9rem, 2.05vw, 1.55rem);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  color: var(--prim-text-dark);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
-  white-space: nowrap;
 }
 
 /* Active Recessed Metallic Gold / Brass Double-Border Plaque */
