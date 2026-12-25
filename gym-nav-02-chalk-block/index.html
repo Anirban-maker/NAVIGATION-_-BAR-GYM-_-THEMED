@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>02. Chalk Block — Navigation Bar</title>
+  <title>02. DUMMY PAGE — Navigation Bar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="../shared/touch-motion.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -17,104 +16,43 @@
     <header class="card-shell">
       <div class="spec-heading" aria-hidden="true">
         <span class="spec-num">02.</span>
-        <span class="spec-title">CHALK BLOCK</span>
+        <span class="spec-title">DUMMY PAGE</span>
       </div>
 
       <div class="chalk-scene">
-        <!-- SVG Chalk Dust Plume & Specks Behind Left and Right Ends -->
-        <svg class="chalk-dust" viewBox="0 0 920 260" fill="none" aria-hidden="true">
-          <defs>
-            <filter id="dustBlur" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="12" />
-            </filter>
-            <filter id="dustSoft" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="5" />
-            </filter>
-            <radialGradient id="plumeLeft" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
-              <stop offset="55%" stop-color="#dfe2dc" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#dfe2dc" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="plumeRight" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
-              <stop offset="60%" stop-color="#d8dbd5" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#d8dbd5" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <!-- Major left burst plumes -->
-          <ellipse cx="148" cy="68" rx="95" ry="38" transform="rotate(-24 148 68)" fill="url(#plumeLeft)" filter="url(#dustBlur)" />
-          <ellipse cx="122" cy="196" rx="108" ry="44" transform="rotate(-32 122 196)" fill="url(#plumeLeft)" filter="url(#dustBlur)" />
-          <ellipse cx="78" cy="132" rx="68" ry="46" fill="url(#plumeRight)" filter="url(#dustBlur)" />
-          <!-- Right edge wisps -->
-          <ellipse cx="748" cy="62" rx="74" ry="26" transform="rotate(14 748 62)" fill="url(#plumeRight)" filter="url(#dustBlur)" />
-          <ellipse cx="772" cy="204" rx="68" ry="24" transform="rotate(-12 772 204)" fill="url(#plumeRight)" filter="url(#dustBlur)" />
-          <!-- Crisp chalk dust scatter specks -->
-          <g fill="#f2f3ef" opacity="0.82" filter="url(#dustSoft)">
-            <circle cx="94" cy="40" r="3" />
-            <circle cx="118" cy="28" r="2.2" />
-            <circle cx="62" cy="84" r="2.6" />
-            <circle cx="48" cy="148" r="2" />
-            <circle cx="88" cy="222" r="3.4" />
-            <circle cx="142" cy="238" r="2.5" />
-            <circle cx="712" cy="36" r="2.3" />
-            <circle cx="784" cy="46" r="2" />
-            <circle cx="812" cy="198" r="2.4" />
-          </g>
-          <g fill="#ffffff" opacity="0.9">
-            <circle cx="108" cy="48" r="1.4" />
-            <circle cx="126" cy="54" r="1.8" />
-            <circle cx="136" cy="24" r="1.2" />
-            <circle cx="74" cy="64" r="1.5" />
-            <circle cx="56" cy="112" r="1.3" />
-            <circle cx="70" cy="176" r="1.6" />
-            <circle cx="96" cy="208" r="1.8" />
-            <circle cx="114" cy="226" r="1.3" />
-            <circle cx="158" cy="218" r="1.4" />
-            <circle cx="176" cy="232" r="1.1" />
-            <circle cx="204" cy="220" r="1.2" />
-            <circle cx="688" cy="44" r="1.3" />
-            <circle cx="728" cy="48" r="1.5" />
-            <circle cx="764" cy="38" r="1.2" />
-            <circle cx="798" cy="58" r="1.4" />
-            <circle cx="742" cy="214" r="1.3" />
-            <circle cx="786" cy="212" r="1.6" />
-          </g>
-        </svg>
-
-        <!-- 6 Pressed Magnesium-Carbonate Chalk Blocks (with full-colour icons) -->
         <nav class="chalk-bar" aria-label="Primary gym navigation">
-          <a href="#home" class="chalk-block is-active" aria-current="page" data-label="HOME" data-desc="Welcome floor view — grab chalk and check today's lifting blocks.">
+          <a href="#home" class="chalk-block is-active" aria-current="page" data-label="HOME" data-desc="Home page overview.">
             <span class="chalk-face">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2.5 11.4a.8.8 0 0 0 .52 1.4H5v7.4c0 .44.36.8.8.8H10v-5.5c0-.28.22-.5.5-.5h3c.28 0 .5.22.5.5V21h4.2c.44 0 .8-.36.8-.8v-7.4h1.98a.8.8 0 0 0 .52-1.4L12 3Z" /><span class="chalk-icon">HOME</span></svg>
               <span class="chalk-label">HOME</span>
             </span>
           </a>
-          <a href="#programs" class="chalk-block" data-label="PROGRAMS" data-desc="Powerlifting cycles, hypertrophy splits, and Olympic lifting progressions.">
+          <a href="#programs" class="chalk-block" data-label="PROGRAMS" data-desc="Powerlifting cycles overview.">
             <span class="chalk-face">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2M14 18h2" /><span class="chalk-icon">PROGRAMS</span></svg>
               <span class="chalk-label">PROGRAMS</span>
             </span>
           </a>
-          <a href="#trainers" class="chalk-block" data-label="TRAINERS" data-desc="Meet our certified barbell, kettlebell, and conditioning coaches.">
+          <a href="#trainers" class="chalk-block" data-label="TRAINERS" data-desc="Trainers overview.">
             <span class="chalk-face">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.4 2.9-5.8 6.5-5.8s6.5 2.4 6.5 5.8H2.5Z" /><circle cx="16.5" cy="9.5" r="2.6" opacity="0.82" /><path d="M14.8 14.3c3 0 6.2 1.8 6.7 5.2h-4.6c-.2-2-.9-3.9-2.1-5.2Z" opacity="0.82" /></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.4 2.9-5.8 6.5-5.8s6.5 2.4 6.5 5.8H2.5Z" /><circle cx="16.5" cy="9.5" r="2.6" opacity="0.82" /></svg>
               <span class="chalk-icon">TRAINERS</span></svg>
               <span class="chalk-label">TRAINERS</span>
             </span>
           </a>
-          <a href="#plans" class="chalk-block" data-label="PLANS" data-desc="Open-gym memberships, drop-in passes, and 1-on-1 coaching tiers.">
+          <a href="#plans" class="chalk-block" data-label="PLANS" data-desc="Plans overview.">
             <span class="chalk-face">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h4" /><span class="chalk-icon">PLANS</span></svg>
               <span class="chalk-label">PLANS</span>
             </span>
           </a>
-          <a href="#gallery" class="chalk-block" data-label="GALLERY" data-desc="Raw platform shots, chalk sessions, and meet highlights.">
+          <a href="#gallery" class="chalk-block" data-label="GALLERY" data-desc="Gallery overview.">
             <span class="chalk-face">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="6" width="14" height="13" rx="2" /><path d="M7 6V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3" /><path d="m4 16 4-4 3 3 2-2 3 3" /><span class="chalk-icon">GALLERY</span></svg>
               <span class="chalk-label">GALLERY</span>
             </span>
           </a>
-          <a href="#contact" class="chalk-block" data-label="CONTACT" data-desc="Location, hours, phone line, and free intro lifting session booking.">
+          <a href="#contact" class="chalk-block" data-label="CONTACT" data-desc="Contact overview.">
             <span class="chalk-face">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6 8.5 7 8.5-7" /><span class="chalk-icon">CONTACT</span></svg>
               <span class="chalk-label">CONTACT</span>
@@ -127,7 +65,7 @@
     <main id="main-content" class="demo-readout">
       <p class="readout-status" id="activeLabel">HOME</p>
       <p class="readout-desc" id="activeDesc">Welcome floor view — grab chalk and check today's lifting blocks.</p>
-      <p class="readout-hint">Click any chalk block (or use Tab + Enter) to stamp the recessed gold brass plaque onto the active section.</p>
+      <p class="readout-hint">This is a dummy page for testing.</p>
     </main>
   </div>
 
