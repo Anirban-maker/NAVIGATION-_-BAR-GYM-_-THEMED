@@ -1,5 +1,6 @@
 /* =========================================================
-   12. Heart-Rate / EKG Pulse Line — Dummy Style
+   12 | Heart-Rate / EKG Pulse Line — 3-Layer Tokens
+   Source: design-specs/12-heart-rate-ekg-pulse-line.md
    ========================================================= */
 :root {
   --prim-canvas: #12161a;
@@ -10,6 +11,19 @@
 
   --prim-title-gold: #e3b886;
   --prim-title-white: #ffffff;
+
+  --prim-glass-dark: #111214;
+  --prim-glass-mid: #1a1c1f;
+  --prim-rim: #4b4e52;
+  --prim-glint: #bcbcbe;
+
+  --prim-amber: #fdd49a;
+  --prim-amber-deep: #f8c062;
+  --prim-silver: #c8cdd2;
+
+  --prim-ekg-core: #fad9a5;
+  --prim-ekg-glow: #f9a97a;
+  --prim-ink-muted: #9aa6b4;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -32,7 +46,6 @@ body {
   font-family: var(--font-ui);
   line-height: 1.5;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
@@ -45,147 +58,180 @@ body {
   z-index: 2000;
   padding: 10px 16px;
   border-radius: 6px;
-  background: #f8d074;
-  color: #0e1013;
+  background: var(--prim-amber);
+  color: var(--prim-canvas);
   font-weight: 600;
   text-decoration: none;
 }
 
 .skip-link:focus {
   top: 12px;
-  outline: 2px solid #fff;
+  outline: 2px solid var(--prim-title-white);
   outline-offset: 2px;
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--prim-amber);
+  outline-offset: 3px;
 }
 
 .stage {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1040px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.75rem, 4vw, 2.75rem);
+  gap: 2.25rem;
 }
 
 .card-shell {
   width: 100%;
-  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 4vw, 2.75rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(2.4rem, 4.5vw, 3.6rem);
   border-radius: 26px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--prim-card-bg);
+  border: 1px solid var(--prim-card-border);
   box-shadow:
     inset 0 1px 0 var(--prim-card-highlight),
     0 24px 60px var(--prim-card-shadow);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  overflow: hidden;
+  gap: 2.25rem;
 }
 
 .spec-heading {
   display: flex;
   align-items: baseline;
-  gap: 10x;
+  gap: 10px;
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   font-weight: 700;
   letter-spacing: 0.03em;
-  line-height: 1.1;
-  margin-bottom: 0.35rem;
 }
 
 .spec-num { color: var(--prim-title-gold); }
 .spec-title { color: var(--prim-title-white); }
 
-/* EKG Pulse Navigation */
-.ekg-pulse {
+/* Minimalist Smoked Obsidian Glass Capsule */
+.ekg-capsule {
+  position: relative;
   width: 100%;
-  display: grid;
-  gap: 1rem;
+  max-width: 880px;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 40% 55% at 15% 88%, rgba(249, 169, 122, 0.14), transparent 72%),
+    linear-gradient(180deg, #1f2125 0%, var(--prim-glass-dark) 48%, #0c0d0f 100%);
+  border: 1px solid var(--prim-rim);
+  box-shadow:
+    inset 0 1px 0 rgba(188, 188, 190, 0.45),
+    inset 0 -1px 0 rgba(249, 169, 122, 0.18),
+    0 22px 44px rgba(0, 0, 0, 0.72);
+  padding-top: clamp(20px, 3vw, 28px);
 }
 
-/* Smoked Obsidian Glass Capsule */
-.smoked-capsule {
+/* Sharp Diagonal Specular Glass Reflection Plane (top ~55% -> bottom ~45%) */
+.glass-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    114deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.04) 47.5%,
+    rgba(255, 255, 255, 0) 47.8%,
+    transparent 100%
+  );
+}
+
+/* Pure Typography Navigation Row */
+.ekg-nav {
   position: relative;
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  padding: 0 clamp(14px, 3vw, 32px);
+}
+
+.ekg-link {
+  min-height: 44px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 6px;
   text-decoration: none;
-  color: var(--prim-text-dark);
-  background: #111214;
-  border-radius: 30px;
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 140ms var(--ease-out-strong), filter 160ms ease;
-}
-
-.smoked-capsule:active {
-  transform: scale(0.96);
-}
-
-.smoked-capsule.is-active {
-  background: #FDD49A;
-  box-shadow:
-    0 0 0 3px #FDD49A,
-    0 4px 12px rgba(253, 212, 154, 0.4),
-    inset 0 2px 4px rgba(253, 212, 154, 0.3);
-  position: relative;
-}
-
-/* R-wave spike aligned beneath HOME */
-.smoked-capsule.is-active::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 20px;
-  height: 40px;
-  background: #FAD9A5;
-  border-radius: 0 0 40px 40px;
-  box-shadow: 0 0 10px rgba(250, 217, 165, 0.5);
-  pointer-events: none;
-}
-
-.smoked-capsule:hover:not(.is-active) {
-  filter: brightness(1.02);
-  transform: translateY(-2px);
-}
-
-.ekg-icon {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 12px;
-  filter: grayscale(40%);
-}
-
-.ekg-label {
+  color: var(--prim-silver);
   font-family: var(--font-display);
-  font-size: clamp(0.88rem, 1.9vw, 1.38rem);
+  font-size: clamp(0.85rem, 1.8vw, 1.25rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-align: center;
-  color: #fff;
+  letter-spacing: 0.05em;
   white-space: nowrap;
+  transition: color 160ms var(--ease-out-strong), text-shadow 160ms ease;
 }
 
-@media (max-width: 640px) {
-  .smoked-capsule {
-    min-height: 120px;
+.ekg-link.is-active {
+  color: var(--prim-amber);
+  text-shadow: 0 0 14px rgba(248, 192, 98, 0.65), 0 0 4px rgba(253, 212, 154, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ekg-link:hover:not(.is-active) {
+    color: var(--prim-title-white);
+  }
+}
+
+/* Full-Width EKG / Heart-Rate Pulse Trace */
+.ekg-trace-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(58px, 8vw, 76px);
+  margin-top: -4px;
+  padding-bottom: 6px;
+}
+
+.ekg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Readout */
+.demo-readout {
+  max-width: 58ch;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.readout-status {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--prim-amber);
+}
+
+.readout-desc { color: var(--prim-title-white); font-size: 1rem; }
+.readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
+
+@media (max-width: 600px) {
+  .ekg-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0 10px 8px;
+  }
+
+  .ekg-trace-wrap {
+    height: 52px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .smoked-capsule,
-  .ekg-icon {
+  .ekg-link {
     transition-duration: 0.01ms !important;
-    transform: none !important;
   }
 }

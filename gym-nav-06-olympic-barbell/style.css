@@ -1,5 +1,6 @@
 /* =========================================================
-   06. Olympic Barbell — Dummy Style
+   06. Olympic Barbell — 3-Layer Tokens
+   Source: design-specs/06-olympic-barbell.md
    ========================================================= */
 :root {
   --prim-canvas: #12161a;
@@ -10,6 +11,19 @@
 
   --prim-title-gold: #e3b886;
   --prim-title-white: #ffffff;
+
+  --prim-chrome-hi: #fefefe;
+  --prim-chrome-mid: #9ba0a6;
+  --prim-chrome-low: #2d3135;
+
+  --prim-plate-black: #141517;
+  --prim-plate-sheen: #888784;
+
+  --prim-gold: #fbc951;
+  --prim-gold-hi: #ffe694;
+  --prim-gold-deep: #b87e14;
+  --prim-label-silver: #d5d9dd;
+  --prim-ink-muted: #9aa6b4;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -32,7 +46,6 @@ body {
   font-family: var(--font-ui);
   line-height: 1.5;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
@@ -45,21 +58,21 @@ body {
   z-index: 2000;
   padding: 10px 16px;
   border-radius: 6px;
-  background: #f8d074;
-  color: #0e1013;
+  background: var(--prim-gold);
+  color: var(--prim-canvas);
   font-weight: 600;
   text-decoration: none;
 }
 
 .skip-link:focus {
   top: 12px;
-  outline: 2px solid #fff;
+  outline: 2px solid var(--prim-title-white);
   outline-offset: 2px;
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--prim-gold-hi);
+  outline-offset: 3px;
 }
 
 .stage {
@@ -68,22 +81,21 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.75rem, 4vw, 2.75rem);
+  gap: 2.25rem;
 }
 
 .card-shell {
   width: 100%;
-  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 4vw, 2.75rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(2.2rem, 4vw, 3.2rem);
   border-radius: 26px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--prim-card-bg);
+  border: 1px solid var(--prim-card-border);
   box-shadow:
     inset 0 1px 0 var(--prim-card-highlight),
     0 24px 60px var(--prim-card-shadow);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  overflow: hidden;
+  gap: 2rem;
 }
 
 .spec-heading {
@@ -94,80 +106,187 @@ body {
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   font-weight: 700;
   letter-spacing: 0.03em;
-  line-height: 1.1;
-  margin-bottom: 0.35rem;
 }
 
 .spec-num { color: var(--prim-title-gold); }
 .spec-title { color: var(--prim-title-white); }
 
-/* Olympic Barbell Navigation */
-.olympic-barbell {
-  width: 100%;
-  display: grid;
-  gap: 1rem;
-}
-
-/* 6 Cylindrical Collar Sleeves */
-.collar-sleeve {
+/* Barbell Assembly */
+.barbell-assembly {
   position: relative;
-  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-decoration: none;
-  color: var(--prim-text-dark);
-  background: #2a0b08;
-  border-radius: 10px;
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 140ms var(--ease-out-strong), filter 160ms ease;
+  width: 100%;
+  padding: clamp(18px, 3vw, 36px) 0;
 }
 
-.collar-sleeve:active {
+.barbell-end {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+  transform: translateY(-16px);
+}
+
+.loading-sleeve {
+  width: clamp(26px, 4vw, 54px);
+  height: clamp(20px, 2.8vw, 28px);
+  background: linear-gradient(180deg, #4b5056 0%, var(--prim-chrome-hi) 24%, var(--prim-chrome-mid) 56%, var(--prim-chrome-low) 100%);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55);
+}
+
+.end-left .loading-sleeve { border-radius: 4px 0 0 4px; }
+.end-right .loading-sleeve { border-radius: 0 4px 4px 0; }
+
+/* Classic Looped Chrome Spring-Wire Pinch Collars */
+.spring-collar {
+  position: relative;
+  width: 10px;
+  height: clamp(28px, 3.8vw, 36px);
+  background: repeating-linear-gradient(90deg, #e7eaed 0 2px, #585c61 2px 4px);
+  border-radius: 2px;
+}
+
+.spring-collar::after {
+  content: '';
+  position: absolute;
+  top: 70%;
+  width: 11px;
+  height: clamp(28px, 4vw, 40px);
+  border: 3px solid #cfd4d8;
+  border-radius: 999px;
+}
+
+.collar-left::after { left: -6px; transform: rotate(22deg); }
+.collar-right::after { right: -6px; transform: rotate(-22deg); }
+
+.plate {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--prim-plate-sheen) 0%, #3b3d3e 14%, var(--prim-plate-black) 50%, #242629 86%, #0b0c0e 100%);
+  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  border: 1px solid #090a0c;
+}
+
+.plate-inner {
+  width: clamp(18px, 2.4vw, 28px);
+  height: clamp(128px, 18vw, 190px);
+  border-radius: 10px;
+}
+
+.plate-outer {
+  width: clamp(12px, 1.8vw, 20px);
+  height: clamp(102px, 14.5vw, 152px);
+  border-radius: 8px;
+}
+
+/* Central Knurled Shaft + Sleeves */
+.barbell-center {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.bar-shaft {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: clamp(26px, 3.6vw, 38px);
+  height: clamp(20px, 2.8vw, 28px);
+  background:
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.14) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.14) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #4b5055 0%, var(--prim-chrome-hi) 26%, var(--prim-chrome-mid) 56%, var(--prim-chrome-low) 100%);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.sleeves-nav {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1.4vw, 16px);
+  padding: 0 clamp(8px, 1.8vw, 22px);
+}
+
+.sleeve-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 130ms var(--ease-out-strong);
+}
+
+.sleeve-item:active {
   transform: scale(0.96);
 }
 
-.collar-sleeve.is-active {
-  background: #FBC951;
+.sleeve-ring {
+  width: 100%;
+  max-width: 78px;
+  height: clamp(50px, 6.8vw, 68px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #5c6167 0%, var(--prim-chrome-hi) 22%, #aeb3b8 54%, #3c4045 86%, #1f2225 100%);
+  border: 1px solid #2b2f33;
   box-shadow:
-    0 0 0 2px #FBC951,
-    0 4px 12px rgba(251, 201, 81, 0.4),
-    inset 0 2px 4px rgba(251, 201, 81, 0.3);
+    inset 0 2px 2px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.45),
+    0 12px 20px rgba(0, 0, 0, 0.62);
+  color: #1c1f22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 180ms var(--ease-out-strong), box-shadow 180ms ease, color 180ms ease;
 }
 
-.collar-sleeve:hover:not(.is-active) {
-  filter: brightness(1.05);
-  transform: translateY(-2px);
-}
-
-.collar-icon {
-  width: 40px;
-  height: 40px;
-  margin-bottom: 8px;
-}
-
-.collar-label {
+.sleeve-label {
   font-family: var(--font-display);
-  font-size: clamp(0.88rem, 1.9vw, 1.38rem);
+  font-size: clamp(0.76rem, 1.35vw, 1.02rem);
   font-weight: 700;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  color: var(--prim-label-silver);
+  white-space: nowrap;
+  transition: color 160ms ease, text-shadow 160ms ease;
+}
+
+.sleeve-item.is-active .sleeve-ring {
+  background: linear-gradient(180deg, var(--prim-gold-hi) 0%, var(--prim-gold) 38%, #c98f22 76%, var(--prim-gold-deep) 100%);
+  border-color: #7d5207;
+  color: #fff6d6;
+  box-shadow:
+    0 -8px 26px rgba(251, 201, 81, 0.52),
+    0 0 20px rgba(251, 201, 81, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.8),
+    0 12px 20px rgba(0, 0, 0, 0.6);
+}
+
+.sleeve-item.is-active .sleeve-ring svg {
+  filter: drop-shadow(0 1px 4px rgba(105, 65, 0, 0.55));
+}
+
+.sleeve-item.is-active .sleeve-label {
+  color: var(--prim-gold);
+  text-shadow: 0 0 12px rgba(251, 201, 81, 0.48);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sleeve-item:hover:not(.is-active) .sleeve-label {
+    color: var(--prim-title-white);
+  }
+}
+
+/* Readout */
+.demo-readout {
+  max-width: 58ch;
   text-align: center;
-}
-
-/* Active State: HOME with glowing warm gold sleeve ring and bloom halo */
-.collar-sleeve.is-active .collar-icon {
-  filter: drop-shadow(0 0 8px rgba(251, 201, 81, 0.6)) drop-shadow(0 0 4px rgba(248, 192, 65, 0.5));
-}
-
-.collar-sleeve.is-active .collar-label {
-  color: #FBC951;
-}
-
-.collar-sleeve:hover:not(.is-active) {
-  filter: brightness(1.04);
-  transform: translateY(-2px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .readout-status {
@@ -175,21 +294,28 @@ body {
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #FBC951;
+  color: var(--prim-gold);
 }
 
 .readout-desc { color: var(--prim-title-white); font-size: 1rem; }
 .readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
 
-@media (max-width: 640px) {
-  .collar-sleeve {
-    min-height: 80px;
+@media (max-width: 720px) {
+  .barbell-end,
+  .bar-shaft {
+    display: none;
+  }
+
+  .sleeves-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collar-sleeve,
-  .collar-icon {
+  .sleeve-item,
+  .sleeve-ring,
+  .sleeve-label {
     transition-duration: 0.01ms !important;
     transform: none !important;
   }

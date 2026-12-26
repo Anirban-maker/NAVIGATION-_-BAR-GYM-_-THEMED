@@ -1,5 +1,6 @@
 /* =========================================================
-   04. Lifting Belt & Lever Buckle — Dummy Style
+   04. Lifting Belt & Lever Buckle — 3-Layer Tokens
+   Source: design-specs/04-lifting-belt-lever-buckle.md
    ========================================================= */
 :root {
   --prim-canvas: #12161a;
@@ -10,6 +11,20 @@
 
   --prim-title-gold: #e3b886;
   --prim-title-white: #ffffff;
+
+  --prim-leather-dark: #09080c;
+  --prim-leather-mid: #17191d;
+  --prim-leather-sheen: #262930;
+  --prim-stitch: #8f8a7f;
+
+  --prim-steel-hi: #fdfdf9;
+  --prim-steel-mid: #a4a7aa;
+  --prim-steel-low: #686b6e;
+  --prim-engraved: #1e2022;
+
+  --prim-foil-gold: #c59358;
+  --prim-foil-bright: #f0c67b;
+  --prim-ink-muted: #9aa6b4;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -32,7 +47,6 @@ body {
   font-family: var(--font-ui);
   line-height: 1.5;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3rem) clamp(0.9rem, 3vw, 2rem);
@@ -45,45 +59,44 @@ body {
   z-index: 2000;
   padding: 10px 16px;
   border-radius: 6px;
-  background: #f8d074;
-  color: #0e1013;
+  background: var(--prim-foil-bright);
+  color: var(--prim-canvas);
   font-weight: 600;
   text-decoration: none;
 }
 
 .skip-link:focus {
   top: 12px;
-  outline: 2px solid #fff;
+  outline: 2px solid var(--prim-title-white);
   outline-offset: 2px;
 }
 
 :where(a, button):focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: 2px solid var(--prim-foil-bright);
+  outline-offset: 3px;
 }
 
 .stage {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1040px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.75rem, 4vw, 2.75rem);
+  gap: 2.25rem;
 }
 
 .card-shell {
   width: 100%;
-  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(1.8rem, 4vw, 2.75rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3rem);
   border-radius: 26px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--prim-card-bg);
+  border: 1px solid var(--prim-card-border);
   box-shadow:
     inset 0 1px 0 var(--prim-card-highlight),
     0 24px 60px var(--prim-card-shadow);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  overflow: hidden;
+  gap: 1.5rem;
 }
 
 .spec-heading {
@@ -94,131 +107,238 @@ body {
   font-size: clamp(1.15rem, 2.4vw, 1.55rem);
   font-weight: 700;
   letter-spacing: 0.03em;
-  line-height: 1.1;
-  margin-bottom: 0.35rem;
 }
 
 .spec-num { color: var(--prim-title-gold); }
 .spec-title { color: var(--prim-title-white); }
 
-/* Lifting Belt Navigation */
-.leather-belt {
+/* 3/4 Cylindrical Belt Container */
+.belt-wrap {
+  position: relative;
   width: 100%;
-  max-width: 1040px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  padding: clamp(28px, 4.5vw, 48px) 0 clamp(22px, 3vw, 32px);
 }
 
-/* 6 Chalk Blocks with Metallic Gold Active State */
-.chalk-bar {
-  position: relative;
-  z-index: 1;
-  width: min(860px, 100%);
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  border-radius: 16px;
-  background: var(--prim-crevice);
-  gap: 3px;
-  padding: 2px;
-  box-shadow:
-    0 22px 38px rgba(0, 0, 0, 0.72),
-    0 4px 10px rgba(0, 0, 0, 0.55);
+/* Shaded Rear Leather Ring */
+.belt-back {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 4px;
+  height: clamp(68px, 9vw, 96px);
+  border-radius: 50% / 100% 100% 0 0;
+  background: linear-gradient(180deg, #1b1e23 0%, #070709 65%, #040405 100%);
+  border: 3px solid #2b2e33;
+  border-bottom: 0;
+  box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
 }
 
-/* 6 Cast-Iron Weight Plates */
-.chalk-block {
-  position: relative;
-  min-height: clamp(86px, 12vw, 126px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  color: var(--prim-text-dark);
-  background:
-    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.9) 0%, transparent 45%),
-    radial-gradient(circle at 80% 78%, rgba(160, 162, 156, 0.32) 0%, transparent 50%),
-    repeating-radial-gradient(circle at 12% 35%, rgba(91, 92, 89, 0.06) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, var(--prim-chalk-hi) 0%, var(--prim-chalk-mid) 58%, var(--prim-chalk-shade) 88%, var(--prim-chalk-deep) 100%);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -8px 12px rgba(91, 92, 89, 0.25),
-    inset 2px 0 3px rgba(255, 255, 255, 0.5),
-    inset -2px 0 4px rgba(91, 92, 89, 0.34);
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 140ms var(--ease-out-strong), filter 160ms ease;
-}
-
-/* Chipped dry texture & subtle diagonal hairline cracks */
-.chalk-block::before {
+/* Double-stitched interior hint */
+.belt-back::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 7px 14px auto;
+  height: 22px;
+  border-radius: 50% / 100% 100% 0 0;
+  border-top: 1.5px dashed rgba(143, 138, 127, 0.45);
+}
+
+/* Front Thick Full-Grain Leather Strap */
+.belt-front {
+  position: relative;
+  z-index: 2;
+  min-height: clamp(112px, 14vw, 148px);
+  border-radius: 26px / 50%;
+  background:
+    radial-gradient(ellipse 35% 90% at 32% 40%, rgba(255, 255, 255, 0.06), transparent 65%),
+    linear-gradient(180deg, var(--prim-leather-sheen) 0%, var(--prim-leather-mid) 16%, var(--prim-leather-dark) 52%, #131518 88%, #07070a 100%);
+  border-top: 2px solid #3c4047;
+  border-bottom: 2px solid #040405;
+  box-shadow:
+    0 24px 36px rgba(0, 0, 0, 0.78),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(12px, 2.5vw, 28px);
+}
+
+/* Double-Row Perimeter Topstitching */
+.belt-front::before,
+.belt-front::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  height: 0;
+  border-top: 1.5px dashed var(--prim-stitch);
+  opacity: 0.7;
   pointer-events: none;
-  opacity: 0.4;
+}
+
+.belt-front::before { top: 10px; }
+.belt-front::after { bottom: 10px; }
+
+/* Sizing Holes on Left Tail */
+.belt-holes {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 16px);
+  margin-right: clamp(8px, 1.6vw, 18px);
+  flex-shrink: 0;
+}
+
+.belt-holes span {
+  width: clamp(9px, 1.3vw, 13px);
+  height: clamp(13px, 1.8vw, 18px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #000000 0%, #09090c 70%, #2b2f35 100%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.belt-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 34px);
+}
+
+/* Brushed Satin-Steel Lever Buckle */
+.buckle-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out-strong);
+}
+
+.buckle-link:active {
+  transform: scale(0.97);
+}
+
+.buckle-fork {
+  position: absolute;
+  left: clamp(56px, 7.6vw, 84px);
+  top: -18px;
+  bottom: -18px;
+  width: 22px;
+  border-radius: 10px;
+  border: 6px solid transparent;
   background:
-    linear-gradient(132deg, transparent 42%, rgba(91, 92, 89, 0.22) 42.6%, transparent 43.2%),
-    linear-gradient(24deg, transparent 74%, rgba(91, 92, 89, 0.16) 74.5%, transparent 75.2%);
+    linear-gradient(180deg, var(--prim-steel-hi), var(--prim-steel-mid) 50%, var(--prim-steel-low)) border-box;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  z-index: 1;
 }
 
-.chalk-block:nth-child(even)::before {
-  background:
-    linear-gradient(158deg, transparent 28%, rgba(91, 92, 89, 0.18) 28.5%, transparent 29.1%),
-    linear-gradient(-18deg, transparent 68%, rgba(91, 92, 89, 0.2) 68.5%, transparent 69.2%);
-}
-
-.chalk-block:first-child {
-  border-radius: 14px 3px 3px 14px;
-}
-
-.chalk-block:last-child {
-  border-radius: 3px 14px 14px 3px;
-}
-
-.chalk-block:not(:first-child):not(:last-child) {
-  border-radius: 3px;
-}
-
-.chalk-block:active {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .chalk-block:hover:not(.is-active) {
-    filter: brightness(1.04);
-    transform: translateY(-2px);
-  }
-}
-
-.chalk-face {
+.buckle-plate {
   position: relative;
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 6px 10px;
-  border-radius: 3px;
-  border: 2px solid transparent;
-  transition: background 180ms var(--ease-out-strong), border-color 180ms ease, box-shadow 180ms ease;
-}
-
-/* Active Recessed Metallic Gold / Brass Double-Border Plaque */
-.chalk-block.is-active .chalk-face {
-  min-width: 72%;
-  padding: clamp(8px, 1.2vw, 12px) clamp(8px, 1.3vw, 14px);
-  background: linear-gradient(180deg, var(--prim-brass-hi) 0%, var(--prim-brass-mid) 46%, var(--prim-brass-low) 100%);
-  border-color: var(--prim-brass-deep);
+  min-height: clamp(68px, 8.8vw, 96px);
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--prim-steel-hi) 0%, #c8cacc 22%, var(--prim-steel-mid) 60%, var(--prim-steel-low) 100%);
   box-shadow:
-    0 0 0 2px var(--prim-brass-mid),
-    0 3px 8px rgba(0, 0, 0, 0.35),
-    inset 0 2px 3px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 5px rgba(139, 102, 29, 0.45);
+    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.32),
+    0 8px 18px rgba(0, 0, 0, 0.65);
+  border: 1px solid #3c3e40;
 }
 
-.chalk-block.is-active .chalk-label {
-  color: var(--prim-text-dark);
-  text-shadow: 0 1px 0 rgba(255, 240, 195, 0.7);
+.buckle-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px clamp(14px, 2vw, 22px);
+  color: var(--prim-engraved);
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.4vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.buckle-link.is-active .buckle-content {
+  color: #111214;
+}
+
+.buckle-arm {
+  position: relative;
+  width: clamp(58px, 8vw, 96px);
+  height: clamp(40px, 5vw, 56px);
+  margin-left: -4px;
+  margin-right: -28px;
+  border-radius: 4px 8px 8px 4px;
+  background: linear-gradient(180deg, var(--prim-steel-hi) 0%, #c2c5c8 25%, #8d9094 70%, #5a5c5f 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 6px 14px rgba(0, 0, 0, 0.65);
+  border: 1px solid #3a3c3e;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.arm-recess {
+  width: 65%;
+  height: 50%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #7f8285 0%, #c8cacb 100%);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+/* Gold Foil Heat-Stamped Items */
+.belt-stamps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(6px, 1.6vw, 18px);
+  margin-left: clamp(18px, 3vw, 34px);
+}
+
+.stamp-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 56px;
+  padding: 6px 2px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--prim-foil-gold);
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.35vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.85), 0 0 8px rgba(197, 147, 88, 0.18);
+  transition: color 150ms ease, text-shadow 150ms ease, transform 120ms var(--ease-out-strong);
+}
+
+.stamp-link:active {
+  transform: scale(0.95);
+}
+
+.stamp-link.is-active {
+  color: var(--prim-foil-bright);
+  text-shadow: 0 0 12px rgba(240, 198, 123, 0.55);
+}
+
+.stamp-link.is-active svg {
+  filter: drop-shadow(0 0 7px rgba(240, 198, 123, 0.5));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stamp-link:hover:not(.is-active) {
+    color: var(--prim-foil-bright);
+    transform: translateY(-2px);
+  }
 }
 
 /* Readout */
@@ -235,26 +355,39 @@ body {
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--prim-brass-mid);
+  color: var(--prim-foil-bright);
 }
 
 .readout-desc { color: var(--prim-title-white); font-size: 1rem; }
 .readout-hint { color: var(--prim-ink-muted); font-size: 0.88rem; }
 
-@media (max-width: 640px) {
-  .chalk-bar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 760px) {
+  .belt-holes,
+  .buckle-arm,
+  .buckle-fork {
+    display: none;
   }
 
-  .chalk-block:first-child { border-radius: 14px 3px 3px 3px; }
-  .chalk-block:nth-child(3) { border-radius: 3px 14px 3px 3px; }
-  .chalk-block:nth-child(4) { border-radius: 3px 3px 3px 14px; }
-  .chalk-block:last-child { border-radius: 3px 3px 14px 3px; }
+  .belt-front {
+    border-radius: 18px;
+    padding: 16px 12px;
+  }
+
+  .belt-nav {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .belt-stamps {
+    width: 100%;
+    margin-left: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chalk-block,
-  .chalk-face {
+  .buckle-link,
+  .stamp-link {
     transition-duration: 0.01ms !important;
     transform: none !important;
   }
